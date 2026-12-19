@@ -3,7 +3,7 @@ import { S, D, T, tr, $, $$, el, esc, loadData, save, resetAll, on, go, RANKS, r
 import { BUDDIES, buddySVG, monsterSVG, creatureSVG } from './art.js';
 import { Buddy, startIdle } from './buddy.js';
 import { renderMap, stars } from './map.js';
-import { sfx, toast, modal, closeModal, confetti } from './fx.js';
+import { sfx, toast, dropToasts, modal, closeModal, confetti } from './fx.js';
 import { battle, megaBattle, revengeBattle } from './battle.js';
 import { memoryZoo, matchGame, lesson } from './modes.js';
 import { labMode } from './labs.js';
@@ -56,7 +56,7 @@ $('#nav').addEventListener('click', e => { const s = e.target.closest('[data-s]'
 
 const PLAY = ['play', 'check', 'mega', 'revenge', 'lessonPage'];
 function show(name, arg) {
-  closeModal(true);
+  closeModal(true); dropToasts();
   app._stop?.(); app._stop = null;
   screen = name; document.body.className = '';
   document.body.classList.add(name === 'map' ? 'on-map' : 's-' + name);
@@ -90,7 +90,7 @@ function noHearts(level) {
 function levelSheet(i) {
   const l = D.levels[i], p = lv(i), boss = bossOpen(i);
   const modes = [
-    ['lab', '🧪', 'Defense Lab', `${esc(tr(l.lab.name))} ${T('Build the defense, then watch the attack.', 'Bina pertahanan, kemudian lihat serangannya.')}`, p.lab],
+    ['lab', '🧪', 'Defense Lab', `${esc(tr(l.lab.name)).replace(/([^.?!])$/, '$1.')} ${T('Build the defense, then watch the attack.', 'Bina pertahanan, kemudian lihat serangannya.')}`, p.lab],
     ['memory', '🐣', 'Memory Zoo', T('Click creatures and learn the terms', 'Klik makhluk dan belajar istilah'), p.mem],
     ['quiz', '⚔️', 'Monster Quiz', T('Beat the monster with right answers', 'Kalahkan monster dengan jawapan betul'), p.quiz],
     ['match', '🧲', 'Match Game', T('Drag creatures to their meanings', 'Seret makhluk ke maksudnya'), p.match],
@@ -116,9 +116,9 @@ function settings() {
   const seg = (k, opts) => `<div class="seg" data-g="${k}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}" aria-pressed="${String(S[k]) === String(v)}">${t}</button>`).join('')}</div>`;
   const playing = document.body.classList.contains('playing');
   const m = modal(`<h2>${T('Settings', 'Tetapan')}</h2><div class="set">
-    <div><span>${T('Explanations', 'Penerangan')}</span>${seg('lang', [['en', 'English'], ['ms', 'Bahasa Melayu']])}</div>
+    <div><span>${T('Language of explanations', 'Bahasa penerangan')}</span>${seg('lang', [['en', 'English'], ['ms', 'Bahasa Melayu']])}</div>
     <div><span>${T('Theme', 'Tema')}</span>${seg('theme', [['auto', 'Auto'], ['light', '☀️ ' + T('Day', 'Siang')], ['dark', '🌙 ' + T('Night', 'Malam')]])}</div>
-    <div><span>${T('Calm mode (less motion)', 'Mod tenang (kurang gerakan)')}</span>${seg('calm', [[false, 'Off'], [true, 'On']])}</div>
+    <div><span>${T('Calm mode (less motion)', 'Mod tenang (kurang gerakan)')}</span>${seg('calm', [[false, T('Off', 'Tutup')], [true, T('On', 'Hidup')]])}</div>
     <div><span>${T('Buddy', 'Rakan')}</span><span class="row">${Object.keys(BUDDIES).map(k => `<button data-b="${k}" aria-label="${BUDDIES[k].name}" style="width:52px;${S.buddy === k ? 'background:var(--gold);border-radius:12px' : ''}">${buddySVG({ type: k })}</button>`).join('')}</span></div>
     ${S.check.pre != null || D.levels.some((_, i) => lv(i).quiz) ? `<div><span>${T('Before/after check', 'Semakan awal/akhir')}</span><button class="btn" data-check>📋 ${S.check.post == null ? T('Take the after-check', 'Ambil semakan akhir') : T('See my result', 'Lihat keputusan saya')}</button></div>` : ''}
     <div><span>${T('Erase all progress', 'Padam semua kemajuan')}</span><button class="btn bad" data-reset>${T('Reset', 'Padam')}</button></div></div>`);
@@ -135,10 +135,10 @@ function settings() {
 
 /* Big moments */
 on('hud', hud);
-on('toast', t => toast(t));
+on('toast', t => toast(t, '', false));
 on('check', () => checkTrophies());
-on('hatch', t => { sfx('hatch'); toast(`<b>${esc(t.term)}</b> ${T('joined your zoo!', 'menyertai zoo anda!')}`, creatureSVG(t.creature)); checkTrophies(); });
-on('streak', ({ n, gift }) => { toast(T(`Day ${n} streak! +${gift} coins`, `Streak hari ke-${n}! +${gift} syiling`), '🔥'); checkTrophies(); corner.draw(); });
+on('hatch', t => { sfx('hatch'); toast(`<b>${esc(t.term)}</b> ${T('joined your zoo!', 'menyertai zoo anda!')}`, creatureSVG(t.creature), false); checkTrophies(); });
+on('streak', ({ n, gift }) => { toast(T(`Day ${n} streak! +${gift} coins`, `Streak hari ke-${n}! +${gift} syiling`), '🔥', false); checkTrophies(); corner.draw(); });
 on('rank', r => setTimeout(() => {
   corner.draw(); confetti(); sfx('win'); checkTrophies();
   const gear = [null, T('a scarf', 'skarf'), T('a cape and a shield', 'jubah dan perisai'), T('a purple cape and magic stars', 'jubah ungu dan bintang ajaib')][r];

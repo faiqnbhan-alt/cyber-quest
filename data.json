@@ -33,7 +33,7 @@
           { "text": "Only the time of the login" },
           { "text": "Nothing, because Telnet is secure" }
         ],
-        "explain": { "en": "Telnet sends the username, password and data in plaintext. Use SSH.", "ms": "Telnet menghantar username, password dan data dalam plaintext. Gunakan SSH." }
+        "explain": { "en": "Telnet sends the username, password and data in plaintext. Use SSH.", "ms": "Telnet menghantar username, kata laluan dan data dalam plaintext. Gunakan SSH." }
       },
       {
         "id": "pre-range",
@@ -73,14 +73,14 @@
           { "text": "In the VLAN with student records" },
           { "text": "On the database server" }
         ],
-        "explain": { "en": "Mail servers are usually placed in the DMZ, between the private network and the Internet.", "ms": "Mail server biasanya diletak di DMZ, antara rangkaian peribadi dan Internet." }
+        "explain": { "en": "Mail servers are usually placed in the DMZ, between the private network and the Internet.", "ms": "Mail server biasanya diletak di DMZ, antara rangkaian persendirian dan Internet." }
       },
       {
         "id": "post-plaintext",
         "slide": 64,
         "question": "A technician must manage a router from home. Packet sniffers must not be able to read the password. What should the technician use?",
         "options": [{ "text": "SSH", "correct": true }, { "text": "Telnet" }, { "text": "HTTP" }, { "text": "FTP" }],
-        "explain": { "en": "SSH gives an encrypted remote connection. Telnet uses plaintext.", "ms": "SSH memberi sambungan jauh yang disulitkan. Telnet menggunakan plaintext." }
+        "explain": { "en": "SSH gives an encrypted remote connection. Telnet uses plaintext.", "ms": "SSH memberi sambungan jauh yang dienkripsi. Telnet menggunakan plaintext." }
       },
       {
         "id": "post-range",
@@ -136,7 +136,7 @@
         },
         {
           "en": "Using standard hardware makes it faster to replace a broken part.",
-          "ms": "Perkakasan yang standard memudahkan penggantian bahagian yang rosak.",
+          "ms": "Perkakasan yang standard mempercepatkan penggantian bahagian yang rosak.",
           "slide": 8
         }
       ],
@@ -274,6 +274,7 @@
                     "ok": false,
                     "when": { "data": "keep", "sticker": "off" },
                     "end": "hack",
+                    "stamp": "stolen",
                     "mark": "old",
                     "text": [{ "at": "thief", "t": "salary.xlsx" }, { "at": "thief", "t": "staff-list.pdf" }],
                     "say": { "en": "The sticker is gone, but the data is still there. All data must be wiped.", "ms": "Pelekat sudah tiada, tetapi data masih ada. Semua data mesti dipadam." },
@@ -283,6 +284,7 @@
                     "ok": false,
                     "when": { "data": "keep" },
                     "end": "hack",
+                    "stamp": "stolen",
                     "mark": "old",
                     "text": [{ "at": "thief", "t": "salary.xlsx" }, { "at": "thief", "t": "staff-list.pdf" }],
                     "say": { "en": "The thief found HR files. At disposal, all data must be wiped from the asset.", "ms": "Pencuri menjumpai fail HR. Semasa disposal, semua data mesti dipadam daripada asset." },
@@ -301,7 +303,7 @@
                 "id": "env",
                 "icon": "battery",
                 "friend": true,
-                "name": { "en": "The battery arrives at the recycling center", "ms": "Bateri tiba di pusat kitar semula" },
+                "name": { "en": "The harmful parts leave the building", "ms": "Bahagian berbahaya keluar dari bangunan" },
                 "path": ["old", "dump"],
                 "rules": [
                   {
@@ -312,7 +314,7 @@
                   },
                   {
                     "ok": true,
-                    "say": { "en": "The data is wiped, and the harmful parts follow the local guidelines.", "ms": "Data sudah dipadam, dan bahagian berbahaya mengikut garis panduan tempatan." },
+                    "say": { "en": "The data is wiped, and the harmful parts follow the local guidelines. The sticker does not protect any data.", "ms": "Data sudah dipadam, dan bahagian berbahaya mengikut garis panduan tempatan. Pelekat tidak melindungi data." },
                     "slide": 9
                   }
                 ]
@@ -717,7 +719,7 @@
                     "ok": true,
                     "end": "block",
                     "text": [
-                      { "at": "s1", "t": { "en": "rules: allow or deny", "ms": "peraturan: benar atau tolak" } },
+                      { "at": "s1", "t": { "en": "rules: allow or deny", "ms": "peraturan: benarkan atau tolak" } },
                       { "at": "s2", "t": { "en": "connection state: bad", "ms": "state sambungan: salah" } }
                     ],
                     "say": { "en": "R1 checks its rules first. Then the firewall filters more and tracks the connections.", "ms": "R1 memeriksa peraturannya dahulu. Kemudian firewall menapis lagi dan menjejak sambungan." },
@@ -870,7 +872,7 @@
                     "when": { "mdm": "off", "limit": "all", "edge": "strong" },
                     "end": "hack",
                     "crack": ["phone"],
-                    "say": { "en": "The attacker did not even touch the edge router. One weak leaf was enough.", "ms": "Penyerang langsung tidak menyentuh edge router. Satu daun yang lemah sudah cukup." },
+                    "say": { "en": "The attacker did not even touch the edge router. One weak leaf was enough. Protect the phone.", "ms": "Penyerang langsung tidak menyentuh edge router. Satu daun yang lemah sudah cukup. Lindungi telefon itu." },
                     "slide": 15
                   },
                   {
@@ -1014,7 +1016,7 @@
             },
             { "text": "Make the login process very complex", "why": { "en": "Complexity does not guarantee security.", "ms": "Kerumitan tidak menjamin keselamatan." } }
           ],
-          "explain": { "en": "It uses multiple layers at the edge, inside the network, and on endpoints.", "ms": "Ia menggunakan pelbagai lapisan di pinggir, dalam rangkaian dan pada endpoint." }
+          "explain": { "en": "Defense-in-depth uses multiple layers at the edge, inside the network, and on endpoints.", "ms": "Defense-in-depth menggunakan pelbagai lapisan di pinggir, dalam rangkaian dan pada endpoint." }
         },
         {
           "id": "depth-02",
@@ -1356,7 +1358,6 @@
                   },
                   {
                     "ok": true,
-                    "mark": "l5",
                     "say": { "en": "Ben works in Sales, but opened an HR file. This breaks the baseline, so a security breach may have happened.", "ms": "Ben bekerja di Jualan, tetapi membuka fail HR. Ini melanggar baseline, jadi mungkin berlaku pelanggaran keselamatan." },
                     "slide": 24
                   }
@@ -1374,7 +1375,7 @@
             "template": "toggle",
             "slide": 19,
             "title": { "en": "Harden the system", "ms": "Kukuhkan sistem" },
-            "task": { "en": "Stop it next time. Change the settings to create a secure operating system (OS).", "ms": "Halang ia daripada berulang. Ubah tetapan untuk membina operating system (OS) yang selamat." },
+            "task": { "en": "Stop the next attack. Change the settings to create a secure operating system (OS).", "ms": "Halang serangan seterusnya. Ubah tetapan untuk membina operating system (OS) yang selamat." },
             "run": { "en": "Test the settings", "ms": "Uji tetapan" },
             "scene": [
               {
@@ -1942,7 +1943,7 @@
                     "ok": false,
                     "path": ["street", "line", "dc"],
                     "end": "hack",
-                    "say": { "en": "This fence only works for casual trespassers. A determined intruder needs 2.5 m.", "ms": "Pagar ini hanya sesuai untuk penceroboh biasa. Penceroboh yang nekad memerlukan 2.5 m." },
+                    "say": { "en": "This fence only works for casual trespassers. To slow a determined intruder, you need 2.5 m.", "ms": "Pagar ini hanya sesuai untuk penceroboh biasa. Untuk melambatkan penceroboh yang nekad, anda memerlukan 2.5 m." },
                     "slide": 37
                   }
                 ]
@@ -1985,7 +1986,7 @@
             "slide": 136,
             "also": [40],
             "title": { "en": "Set the scanner", "ms": "Laras pengimbas" },
-            "task": { "en": "Move the slider until the two error rates are equal. That point is the Crossover Error Rate (CER).", "ms": "Gerakkan slider sehingga dua kadar ralat itu sama. Titik itu ialah Crossover Error Rate (CER)." },
+            "task": { "en": "Move the slider until the two error rates are equal. That point is the Crossover Error Rate (CER). (Extra: the slides name the CER, but do not explain this point.)", "ms": "Gerakkan slider sehingga dua kadar ralat itu sama. Titik itu ialah Crossover Error Rate (CER). (Tambahan: slaid menyebut CER, tetapi tidak menerangkan titik ini.)" },
             "run": { "en": "Open the door", "ms": "Buka pintu" },
             "scene": [
               {
@@ -2024,7 +2025,7 @@
                   {
                     "ok": false,
                     "when": { "t": { "lt": 5 } },
-                    "say": { "en": "Too strict. Many real users are rejected. This is a Type I error.", "ms": "Terlalu ketat. Ramai pengguna sebenar ditolak. Ini ralat Type I." },
+                    "say": { "en": "The rates are not equal yet. This strict setting rejects many real users. This is a Type I error. Move the slider to the right.", "ms": "Kadar ralat belum sama. Tetapan ketat ini menolak ramai pengguna sebenar. Ini ralat Type I. Gerakkan slider ke kanan." },
                     "slide": 40
                   },
                   { "ok": true, "say": { "en": "Most real users get in.", "ms": "Kebanyakan pengguna sebenar boleh masuk." }, "slide": 40 }
@@ -2040,14 +2041,15 @@
                     "ok": false,
                     "when": { "t": { "gt": 5 } },
                     "end": "hack",
-                    "say": { "en": "Too relaxed. Too many imposters are accepted. This is a Type II error.", "ms": "Terlalu longgar. Terlalu ramai penyamar diterima. Ini ralat Type II." },
+                    "say": { "en": "The rates are not equal yet. This relaxed setting accepts too many imposters. This is a Type II error. Move the slider to the left.", "ms": "Kadar ralat belum sama. Tetapan longgar ini menerima terlalu ramai penyamar. Ini ralat Type II. Gerakkan slider ke kiri." },
                     "slide": 40
                   },
                   {
                     "ok": true,
                     "end": "block",
-                    "say": { "en": "Both error rates are 8%. The CER describes the overall accuracy of the system.", "ms": "Kedua-dua kadar ralat ialah 8%. CER menerangkan ketepatan keseluruhan sistem." },
-                    "slide": 136
+                    "say": { "en": "Both error rates are 8%. This is the CER. It describes the overall accuracy. For a secure door, Type II is still the more important error.", "ms": "Kedua-dua kadar ralat ialah 8%. Inilah CER. Ia menerangkan ketepatan keseluruhan. Bagi pintu yang selamat, Type II masih ralat yang lebih penting." },
+                    "slide": 136,
+                    "also": [40]
                   }
                 ]
               }
@@ -2386,7 +2388,8 @@
         {
           "en": "Write code in development, check it in staging, then deploy to production.",
           "ms": "Tulis kod dalam development, semak dalam staging, kemudian deploy ke production.",
-          "slide": 46
+          "slide": 45,
+          "also": [46]
         },
         {
           "en": "Obfuscation uses random characters. Camouflage uses realistic fake data.",
@@ -2477,6 +2480,7 @@
                     "when": { "name": "none" },
                     "path": ["visitor", "name", "db"],
                     "end": "hack",
+                    "stamp": "bad",
                     "say": { "en": "No rule checked this field, so malformed data reached the database.", "ms": "Tiada rule memeriksa medan ini, jadi data yang rosak sampai ke database." },
                     "slide": 49
                   },
@@ -2491,6 +2495,7 @@
                     "ok": false,
                     "path": ["visitor", "name", "db"],
                     "end": "hack",
+                    "stamp": "bad",
                     "say": { "en": "That rule does not count characters. The Size rule does.", "ms": "Rule itu tidak mengira aksara. Rule Size yang mengiranya." },
                     "slide": 50
                   }
@@ -2508,6 +2513,7 @@
                     "when": { "date": "none" },
                     "path": ["visitor", "date", "db"],
                     "end": "hack",
+                    "stamp": "bad",
                     "say": { "en": "No rule checked this field, so malformed data reached the database.", "ms": "Tiada rule memeriksa medan ini, jadi data yang rosak sampai ke database." },
                     "slide": 49
                   },
@@ -2522,7 +2528,8 @@
                     "ok": false,
                     "path": ["visitor", "date", "db"],
                     "end": "hack",
-                    "say": { "en": "The date has 10 characters, but the form is wrong. The Format rule checks the form.", "ms": "Tarikh itu ada 10 aksara, tetapi bentuknya salah. Rule Format memeriksa bentuk." },
+                    "stamp": "bad",
+                    "say": { "en": "The date has 10 characters, but the format is wrong. The Format rule checks this.", "ms": "Tarikh itu ada 10 aksara, tetapi formatnya salah. Rule Format memeriksanya." },
                     "slide": 50
                   }
                 ]
@@ -2530,8 +2537,8 @@
               {
                 "id": "old",
                 "icon": "bug",
-                "label": "150",
-                "name": { "en": "Age: 150", "ms": "Umur: 150" },
+                "label": "99",
+                "name": { "en": "Age: 99", "ms": "Umur: 99" },
                 "path": ["visitor", "age"],
                 "rules": [
                   {
@@ -2539,6 +2546,7 @@
                     "when": { "age": "none" },
                     "path": ["visitor", "age", "db"],
                     "end": "hack",
+                    "stamp": "bad",
                     "say": { "en": "No rule checked this field, so malformed data reached the database.", "ms": "Tiada rule memeriksa medan ini, jadi data yang rosak sampai ke database." },
                     "slide": 49
                   },
@@ -2546,14 +2554,15 @@
                     "ok": true,
                     "when": { "age": "range" },
                     "end": "block",
-                    "say": { "en": "Range checks the minimum and maximum value. 150 is more than 60.", "ms": "Range memeriksa nilai minimum dan maksimum. 150 melebihi 60." },
+                    "say": { "en": "Range checks the minimum and maximum value. 99 is more than 60.", "ms": "Range memeriksa nilai minimum dan maksimum. 99 melebihi 60." },
                     "slide": 50
                   },
                   {
                     "ok": false,
                     "path": ["visitor", "age", "db"],
                     "end": "hack",
-                    "say": { "en": "150 is too high, and that rule did not see it. Range checks the minimum and maximum.", "ms": "150 terlalu tinggi, tetapi rule itu tidak mengesannya. Range memeriksa minimum dan maksimum." },
+                    "stamp": "bad",
+                    "say": { "en": "99 has the right number of characters, but it is too high. Range checks the minimum and maximum.", "ms": "99 mempunyai bilangan aksara yang betul, tetapi terlalu tinggi. Range memeriksa minimum dan maksimum." },
                     "slide": 50
                   }
                 ]
@@ -2711,14 +2720,16 @@
           "term": "Checksum",
           "def": { "en": "An example of a hash function. It checks if data changed during a transfer.", "ms": "Contoh hash function. Ia menyemak sama ada data berubah semasa pemindahan." },
           "creature": { "shape": "ghost", "color": "#3DBE8B", "feature": "fins", "icon": "🧮" },
-          "slide": 52
+          "slide": 51,
+          "also": [52]
         },
         {
           "id": "versioncontrol",
           "term": "Version control",
           "def": { "en": "It tracks changes, and two users cannot update the same object at the same time.", "ms": "Ia menjejak perubahan, dan dua pengguna tidak boleh mengemas kini objek yang sama serentak." },
           "creature": { "shape": "bell", "color": "#F277B0", "feature": "antenna", "icon": "🔀" },
-          "slide": 53
+          "slide": 45,
+          "also": [53]
         },
         {
           "id": "codesigning",
@@ -2780,7 +2791,7 @@
             { "text": "The data is valid", "why": { "en": "Data is valid only when the two sums are equal.", "ms": "Data hanya sah apabila kedua-dua jumlah sama." } },
             {
               "text": "The data is encrypted",
-              "why": { "en": "A checksum checks integrity. It does not show encryption.", "ms": "Checksum menyemak integriti. Ia tidak menunjukkan encryption." }
+              "why": { "en": "A checksum checks integrity. It does not show encryption.", "ms": "Checksum menyemak integriti. Ia tidak menunjukkan enkripsi." }
             },
             {
               "text": "The author is verified",
@@ -2917,11 +2928,11 @@
           "question": "Your website stores user data in cookies. The cookies must never travel over an unencrypted connection. What should the website use?",
           "options": [
             { "text": "HTTPS", "correct": true },
-            { "text": "HTTP", "why": { "en": "HTTP is unencrypted, so cookies could be exposed.", "ms": "HTTP tidak encrypted, jadi cookie boleh terdedah." } },
+            { "text": "HTTP", "why": { "en": "HTTP is unencrypted, so cookies could be exposed.", "ms": "HTTP tidak dienkripsi, jadi cookie boleh terdedah." } },
             { "text": "Telnet", "term": "telnet" },
             { "text": "FTP", "why": { "en": "FTP transfers files and uses a plaintext login.", "ms": "FTP memindahkan fail dan menggunakan login plaintext." } }
           ],
-          "explain": { "en": "HTTPS stops cookies from being sent over unencrypted HTTP.", "ms": "HTTPS menghalang cookie daripada dihantar melalui HTTP yang tidak encrypted." }
+          "explain": { "en": "HTTPS stops cookies from being sent over unencrypted HTTP.", "ms": "HTTPS menghalang cookie daripada dihantar melalui HTTP yang tidak dienkripsi." }
         },
         {
           "id": "apps-12",
@@ -2961,7 +2972,7 @@
           { "en": "Telnet is my favorite. I can read everything!", "ms": "Telnet kegemaran saya. Semuanya boleh dibaca!" }
         ]
       },
-      "summary": { "en": "Open only the ports you need, and choose the encrypted protocol.", "ms": "Buka port yang perlu sahaja, dan pilih protokol yang encrypted." },
+      "summary": { "en": "Open only the ports you need, and choose the encrypted protocol.", "ms": "Buka port yang perlu sahaja, dan pilih protokol yang dienkripsi." },
       "lesson": [
         {
           "en": "Use a port scanner to find open ports. Criminals use it too.",
@@ -2974,7 +2985,7 @@
           "slide": 59,
           "also": [60]
         },
-        { "en": "SSH (port 22) is encrypted. Telnet (port 23) is plaintext.", "ms": "SSH (port 22) encrypted. Telnet (port 23) plaintext.", "slide": 64 },
+        { "en": "SSH (port 22) is encrypted. Telnet (port 23) is plaintext.", "ms": "SSH (port 22) dienkripsi. Telnet (port 23) plaintext.", "slide": 64 },
         {
           "en": "Secure upgrades: HTTP to HTTPS, FTP to FTPS, SSL to TLS.",
           "ms": "Pilihan lebih selamat: HTTP kepada HTTPS, FTP kepada FTPS, SSL kepada TLS.",
@@ -3047,15 +3058,17 @@
                     "ok": false,
                     "when": { "remote": "telnet" },
                     "end": "hack",
+                    "stamp": "read",
+                    "stampAt": "sniff",
                     "mark": "sniff",
                     "text": [{ "at": "sniff", "t": "user: admin" }, { "at": "sniff", "t": "pass: tiger99" }],
-                    "say": { "en": "Telnet sends the username and password in plaintext. SSH gives strong encryption.", "ms": "Telnet menghantar username dan password dalam plaintext. SSH memberi penyulitan yang kuat." },
+                    "say": { "en": "Telnet sends the username and password in plaintext. SSH gives strong encryption.", "ms": "Telnet menghantar username dan kata laluan dalam plaintext. SSH memberi enkripsi yang kuat." },
                     "slide": 64
                   },
                   {
                     "ok": true,
                     "text": [{ "at": "sniff", "t": "k9$x!Qz#7v" }],
-                    "say": { "en": "SSH encrypts the login, so the sniffer cannot read it.", "ms": "SSH menyulitkan log masuk, jadi sniffer tidak boleh membacanya." },
+                    "say": { "en": "SSH encrypts the login, so the sniffer cannot read it.", "ms": "SSH mengenkripsi log masuk, jadi sniffer tidak boleh membacanya." },
                     "slide": 64
                   }
                 ]
@@ -3071,15 +3084,17 @@
                     "ok": false,
                     "when": { "web": "http" },
                     "end": "hack",
+                    "stamp": "read",
+                    "stampAt": "sniff",
                     "mark": "sniff",
                     "text": [{ "at": "sniff", "t": "name: Aina" }, { "at": "sniff", "t": "card: 4000…" }],
-                    "say": { "en": "HTTP is open to traffic monitoring. With HTTPS, SSL/TLS encrypts the traffic.", "ms": "HTTP terdedah kepada pemantauan trafik. Dengan HTTPS, SSL/TLS menyulitkan trafik." },
+                    "say": { "en": "HTTP is open to traffic monitoring. With HTTPS, SSL/TLS encrypts the traffic.", "ms": "HTTP terdedah kepada pemantauan trafik. Dengan HTTPS, SSL/TLS mengenkripsi trafik." },
                     "slide": 69
                   },
                   {
                     "ok": true,
                     "text": [{ "at": "sniff", "t": "&8dR!m2%w" }],
-                    "say": { "en": "HTTPS means that SSL/TLS encrypts the traffic between client and server.", "ms": "HTTPS bermaksud SSL/TLS menyulitkan trafik antara client dan server." },
+                    "say": { "en": "HTTPS means that SSL/TLS encrypts the traffic between client and server.", "ms": "HTTPS bermaksud SSL/TLS mengenkripsi trafik antara client dan server." },
                     "slide": 69
                   }
                 ]
@@ -3095,15 +3110,17 @@
                     "ok": false,
                     "when": { "files": "ftp" },
                     "end": "hack",
+                    "stamp": "read",
+                    "stampAt": "sniff",
                     "mark": "sniff",
                     "text": [{ "at": "sniff", "t": "USER files" }, { "at": "sniff", "t": "PASS 12345" }],
-                    "say": { "en": "FTP uses a plaintext username and password. FTPS adds support for TLS and SSL.", "ms": "FTP menggunakan username dan password plaintext. FTPS menambah sokongan TLS dan SSL." },
+                    "say": { "en": "FTP uses a plaintext username and password. FTPS adds support for TLS and SSL.", "ms": "FTP menggunakan username dan kata laluan plaintext. FTPS menambah sokongan TLS dan SSL." },
                     "slide": 70
                   },
                   {
                     "ok": true,
                     "text": [{ "at": "sniff", "t": "#zP4@q0&L" }],
-                    "say": { "en": "FTPS prevents eavesdropping and tampering. The sniffer learns nothing.", "ms": "FTPS menghalang eavesdropping dan pengubahan data. Sniffer tidak dapat apa-apa." },
+                    "say": { "en": "FTPS prevents eavesdropping and tampering. The sniffer cannot read the password or the file.", "ms": "FTPS menghalang eavesdropping dan pengubahan data. Sniffer tidak boleh membaca kata laluan atau fail itu." },
                     "slide": 70
                   }
                 ]
@@ -3301,7 +3318,7 @@
         {
           "id": "ssh",
           "term": "SSH",
-          "def": { "en": "Gives a secure, encrypted remote connection to a device. It uses TCP port 22.", "ms": "Memberi sambungan jauh yang selamat dan encrypted ke peranti. Menggunakan TCP port 22." },
+          "def": { "en": "Gives a secure, encrypted remote connection to a device. It uses TCP port 22.", "ms": "Memberi sambungan jauh yang selamat dan dienkripsi ke peranti. Menggunakan TCP port 22." },
           "creature": { "shape": "cube", "color": "#FFB627", "feature": "ears", "icon": "🔐" },
           "slide": 64
         },
@@ -3329,7 +3346,7 @@
         {
           "id": "tls",
           "term": "TLS",
-          "def": { "en": "The updated, more secure replacement for SSL. It encrypts client and server communication.", "ms": "Pengganti SSL yang lebih baharu dan selamat. Ia meng-encrypt komunikasi client dan server." },
+          "def": { "en": "The updated, more secure replacement for SSL. It encrypts client and server communication.", "ms": "Pengganti SSL yang lebih baharu dan selamat. Ia mengenkripsi komunikasi client dan server." },
           "creature": { "shape": "cloud", "color": "#2FA8D8", "feature": "fins", "icon": "🤝" },
           "slide": 69
         },
@@ -3343,7 +3360,7 @@
         {
           "id": "smime",
           "term": "S/MIME",
-          "def": { "en": "Sends digitally signed and encrypted email messages.", "ms": "Menghantar mesej e-mel yang encrypted dan mempunyai digital signature." },
+          "def": { "en": "Sends digitally signed and encrypted email messages.", "ms": "Menghantar mesej e-mel yang dienkripsi dan mempunyai digital signature." },
           "creature": { "shape": "ghost", "color": "#22B5A5", "feature": "spikes", "icon": "💌" },
           "slide": 70
         }
@@ -3371,7 +3388,7 @@
           "scenario": true,
           "question": "An admin still uses Telnet to manage a switch. Anyone on the network can read the password. Which protocol should replace it?",
           "options": [{ "text": "SSH", "correct": true }, { "text": "RIP", "term": "rip" }, { "text": "NTP", "term": "ntp" }, { "text": "ICMP", "term": "icmp" }],
-          "explain": { "en": "SSH gives strong encryption. Telnet sends everything in plaintext.", "ms": "SSH memberi encryption yang kuat. Telnet menghantar semuanya dalam plaintext." }
+          "explain": { "en": "SSH gives strong encryption. Telnet sends everything in plaintext.", "ms": "SSH memberi enkripsi yang kuat. Telnet menghantar semuanya dalam plaintext." }
         },
         {
           "id": "services-03",
@@ -3448,7 +3465,7 @@
           "also": [64, 69],
           "question": "Is it the more secure choice or the less secure choice?",
           "groups": [{ "name": "More secure", "items": ["SSH", "FTPS", "HTTPS"] }, { "name": "Less secure", "items": ["Telnet", "FTP", "HTTP"] }],
-          "explain": { "en": "Telnet and FTP use plaintext logins, and HTTP is open to traffic monitoring. The others use encryption.", "ms": "Telnet dan FTP menggunakan login plaintext, dan trafik HTTP boleh dipantau. Yang lain menggunakan encryption." }
+          "explain": { "en": "Telnet and FTP use plaintext logins, and HTTP is open to traffic monitoring. The others use encryption.", "ms": "Telnet dan FTP menggunakan login plaintext, dan trafik HTTP boleh dipantau. Yang lain menggunakan enkripsi." }
         },
         {
           "id": "services-09",
@@ -3603,7 +3620,7 @@
                     "zone": "dmz",
                     "name": { "en": "DMZ", "ms": "DMZ" },
                     "wide": true,
-                    "sub": { "en": "Between the Internet and the private network", "ms": "Antara Internet dan rangkaian peribadi" }
+                    "sub": { "en": "Between the Internet and the private network", "ms": "Antara Internet dan rangkaian persendirian" }
                   }
                 ]
               },
@@ -3632,13 +3649,14 @@
                   {
                     "ok": true,
                     "when": { "web": "dmz" },
-                    "say": { "en": "Customers reach the web server without entering the private network.", "ms": "Pelanggan sampai ke web server tanpa masuk ke rangkaian peribadi." },
+                    "say": { "en": "Customers reach the web server without entering the private network.", "ms": "Pelanggan sampai ke web server tanpa masuk ke rangkaian persendirian." },
                     "slide": 74
                   },
                   {
                     "ok": false,
                     "end": "hack",
-                    "say": { "en": "Now Internet users come inside your private network. Web servers usually go in the DMZ.", "ms": "Kini pengguna Internet masuk ke rangkaian peribadi anda. Web server biasanya diletak di DMZ." },
+                    "stamp": "open",
+                    "say": { "en": "Now Internet users come inside your private network. Web servers usually go in the DMZ.", "ms": "Kini pengguna Internet masuk ke rangkaian persendirian anda. Web server biasanya diletak di DMZ." },
                     "slide": 74
                   }
                 ]
@@ -3653,13 +3671,14 @@
                   {
                     "ok": true,
                     "when": { "mail": "dmz" },
-                    "say": { "en": "Email arrives in the DMZ, not in the private network.", "ms": "E-mel tiba di DMZ, bukan di rangkaian peribadi." },
+                    "say": { "en": "Email arrives in the DMZ, not in the private network.", "ms": "E-mel tiba di DMZ, bukan di rangkaian persendirian." },
                     "slide": 74
                   },
                   {
                     "ok": false,
                     "end": "hack",
-                    "say": { "en": "Email from the Internet went straight into the private network. Use the DMZ.", "ms": "E-mel dari Internet terus masuk ke rangkaian peribadi. Gunakan DMZ." },
+                    "stamp": "open",
+                    "say": { "en": "Email from the Internet went straight into the private network. Use the DMZ.", "ms": "E-mel dari Internet terus masuk ke rangkaian persendirian. Gunakan DMZ." },
                     "slide": 74
                   }
                 ]
@@ -3682,6 +3701,7 @@
                     "when": { "hrs": "dmz" },
                     "path": ["net", "hrs"],
                     "end": "hack",
+                    "stamp": "stolen",
                     "text": [{ "at": "hrs", "t": "salary.xlsx" }],
                     "say": { "en": "The risk in the DMZ is medium-high. It is a bad place for HR data.", "ms": "Risiko di DMZ ialah sederhana tinggi. Ia bukan tempat yang baik untuk data HR." },
                     "slide": 75
@@ -3690,6 +3710,7 @@
                     "ok": false,
                     "path": ["staff", "hrs"],
                     "end": "hack",
+                    "stamp": "stolen",
                     "text": [{ "at": "hrs", "t": "salary.xlsx" }],
                     "say": { "en": "In the LAN, HR data is not separated from the other devices. Use the HR VLAN.", "ms": "Dalam LAN, data HR tidak dipisahkan daripada peranti lain. Gunakan HR VLAN." },
                     "slide": 73
@@ -3707,11 +3728,10 @@
           },
           {
             "id": "worm",
-            "openWins": true,
             "template": "toggle",
             "slide": 76,
             "title": { "en": "The worm is inside", "ms": "Worm sudah di dalam" },
-            "task": { "en": "A trusted PC has a worm. It moves east-west, from server to server. Which setting stops it?", "ms": "Sebuah PC yang dipercayai ada worm. Ia bergerak east-west, dari server ke server. Tetapan mana menghalangnya?" },
+            "task": { "en": "A trusted PC has a worm. It moves east-west, from server to server. Which setting helps most against it?", "ms": "Sebuah PC yang dipercayai ada worm. Ia bergerak east-west, dari server ke server. Tetapan mana paling membantu menanganinya?" },
             "run": { "en": "Release the worm", "ms": "Lepaskan worm" },
             "scene": [
               {
@@ -3760,23 +3780,23 @@
                     "when": { "zt": "zero" },
                     "path": ["pc", "sv1"],
                     "end": "block",
-                    "say": { "en": "Zero Trust monitors all users all the time. The worm is seen at its first move.", "ms": "Zero Trust memantau semua pengguna sepanjang masa. Worm dikesan pada langkah pertamanya." },
+                    "say": { "en": "Zero Trust trusts nobody automatically and monitors all users all the time. So the worm cannot move around unseen.", "ms": "Zero Trust tidak mempercayai sesiapa secara automatik dan memantau semua pengguna sepanjang masa. Jadi worm tidak boleh bergerak tanpa dikesan." },
                     "slide": 76
                   },
                   {
                     "ok": false,
-                    "when": { "ns": "strong" },
+                    "when": { "ns": "strong", "zt": "trust" },
                     "end": "hack",
                     "crack": ["sv1", "sv2", "sv3"],
-                    "say": { "en": "North-south traffic goes in and out of the network. This worm moved east-west, between servers.", "ms": "Trafik north-south keluar masuk rangkaian. Worm ini bergerak east-west, antara server." },
+                    "say": { "en": "North-south traffic goes in and out of the network. This worm moved east-west, between servers. Look at the inside users.", "ms": "Trafik north-south keluar masuk rangkaian. Worm ini bergerak east-west, antara server. Lihat pengguna dalaman." },
                     "slide": 76
                   },
                   {
                     "ok": false,
-                    "when": { "trunk": "yes" },
+                    "when": { "trunk": "yes", "zt": "trust" },
                     "end": "hack",
                     "crack": ["sv1", "sv2", "sv3"],
-                    "say": { "en": "A trunk port only connects switches and carries VLAN traffic. It does not watch users.", "ms": "Port trunk hanya menyambung switch dan membawa trafik VLAN. Ia tidak memantau pengguna." },
+                    "say": { "en": "A trunk port only connects switches and carries VLAN traffic. It does not watch the inside users.", "ms": "Port trunk hanya menyambung switch dan membawa trafik VLAN. Ia tidak memantau pengguna." },
                     "slide": 72
                   },
                   {
@@ -3789,7 +3809,12 @@
                 ]
               }
             ],
-            "wins": [{ "zt": "zero", "ns": "normal", "trunk": "no" }],
+            "wins": [
+              { "zt": "zero", "ns": "normal", "trunk": "no" },
+              { "zt": "zero", "ns": "strong", "trunk": "no" },
+              { "zt": "zero", "ns": "normal", "trunk": "yes" },
+              { "zt": "zero", "ns": "strong", "trunk": "yes" }
+            ],
             "loses": [{ "zt": "trust", "ns": "strong", "trunk": "no" }, { "zt": "trust", "ns": "normal", "trunk": "yes" }, { "zt": "trust", "ns": "normal", "trunk": "no" }]
           }
         ]
@@ -3914,7 +3939,7 @@
               "why": { "en": "Internal and external DNS servers should be kept separate.", "ms": "DNS server dalaman dan luaran perlu diasingkan." }
             }
           ],
-          "explain": { "en": "Users can reach an untrusted network without compromising the internal network.", "ms": "Pengguna boleh mencapai rangkaian yang tidak dipercayai tanpa menjejaskan rangkaian dalaman." }
+          "explain": { "en": "Users can reach these servers from the Internet, and the internal network is not compromised.", "ms": "Pengguna boleh mencapai server ini dari Internet, dan rangkaian dalaman tidak terjejas." }
         },
         {
           "id": "segment-04",
@@ -3924,7 +3949,7 @@
           "term": "vlan",
           "slide": 73,
           "scenario": true,
-          "question": "A switched network is full of broadcast messages that go to every device. You create VLANs. What do they limit?",
+          "question": "In a switched network, every device receives messages that were sent to all devices. You create VLANs. What do they limit?",
           "options": [
             { "text": "Broadcast traffic", "correct": true },
             { "text": "Hop count", "why": { "en": "RIP limits the number of hops.", "ms": "RIP mengehadkan bilangan hop." } },
@@ -3992,7 +4017,10 @@
               "text": "It checks only new users",
               "why": { "en": "It monitors all users, regardless of status or role.", "ms": "Ia memantau semua pengguna tanpa mengira status atau peranan." }
             },
-            { "text": "It gives managers free access", "why": { "en": "Role does not matter in Zero Trust.", "ms": "Peranan tidak penting dalam Zero Trust." } }
+            {
+              "text": "It gives managers free access",
+              "why": { "en": "Managers are monitored too. Zero Trust does not trust a user because of their role.", "ms": "Pengurus juga dipantau. Zero Trust tidak mempercayai pengguna hanya kerana peranannya." }
+            }
           ],
           "explain": { "en": "It constantly monitors everyone on the network, regardless of their status or role.", "ms": "Ia sentiasa memantau semua orang dalam rangkaian tanpa mengira status atau peranan." }
         },
@@ -4019,7 +4047,7 @@
           "difficulty": "hard",
           "term": "vlan",
           "slide": 73,
-          "question": "HR staff use different switches, but HR data is sensitive. What is the best design?",
+          "question": "HR staff use different switches, and HR data is sensitive. What is the best design?",
           "options": [
             { "text": "One HR VLAN with trunks", "correct": true },
             {
@@ -4027,7 +4055,7 @@
               "why": { "en": "The DMZ has medium-high risk. It is a bad place for HR data.", "ms": "DMZ mempunyai risiko sederhana tinggi. Ia tidak sesuai untuk data HR." }
             },
             {
-              "text": "Put HR on the Internet zone",
+              "text": "Put HR in the Internet zone",
               "why": { "en": "The Internet zone has the highest risk and the lowest trust.", "ms": "Zon Internet mempunyai risiko paling tinggi dan kepercayaan paling rendah." }
             },
             {
@@ -4127,7 +4155,6 @@
             "scene": [
               { "cells": [{ "node": "lap", "icon": "laptop", "name": { "en": "Student laptop", "ms": "Laptop pelajar" } }] },
               {
-                "stack": true,
                 "cells": [
                   {
                     "flag": "a",
@@ -4164,7 +4191,6 @@
                   },
                   {
                     "ok": true,
-                    "mark": "b",
                     "say": { "en": "A rogue access point is unauthorized, and it often imitates a real one.", "ms": "Rogue access point tidak dibenarkan, dan ia sering meniru yang sebenar." },
                     "slide": 83
                   }
@@ -4365,7 +4391,7 @@
         {
           "id": "container",
           "term": "Containerization",
-          "def": { "en": "Keeps work content separate from personal content in an encrypted area on a device.", "ms": "Mengasingkan kandungan kerja daripada kandungan peribadi dalam ruang encrypted pada peranti." },
+          "def": { "en": "Keeps work content separate from personal content in an encrypted area on a device.", "ms": "Mengasingkan kandungan kerja daripada kandungan peribadi dalam ruang dienkripsi pada peranti." },
           "creature": { "shape": "cube", "color": "#FFB627", "feature": "fins", "icon": "🫙" },
           "slide": 87
         },
@@ -4411,10 +4437,11 @@
           "type": "order",
           "difficulty": "easy",
           "term": "wep",
-          "slide": 79,
+          "slide": 78,
+          "also": [79],
           "question": "Put the Wi-Fi security standards in order, from oldest to newest.",
           "steps": ["WEP", "WPA", "WPA2", "WPA3"],
-          "explain": { "en": "WEP was first. WPA fixed its weaknesses, then WPA2 came in 2006, and WPA3 added more.", "ms": "WEP yang pertama. WPA memperbaiki kelemahannya, kemudian WPA2 pada 2006, dan WPA3 menambah lagi ciri." }
+          "explain": { "en": "WEP was first. WPA was the response to its weaknesses, then WPA2 came in 2006, and WPA3 added more.", "ms": "WEP yang pertama. WPA ialah jawapan kepada kelemahannya, kemudian WPA2 pada 2006, dan WPA3 menambah lagi ciri." }
         },
         {
           "id": "wireless-02",
@@ -4542,7 +4569,7 @@
             { "text": "NFC", "term": "nfc" },
             { "text": "Rooting", "term": "rooting" }
           ],
-          "explain": { "en": "It makes an authenticated, encrypted area for company data. IT can delete only that container.", "ms": "Ia membina ruang encrypted untuk data syarikat. IT boleh memadam container itu sahaja." }
+          "explain": { "en": "It makes an authenticated, encrypted area for company data. IT can delete only that container.", "ms": "Ia membina ruang yang disahkan (authenticated) dan dienkripsi untuk data syarikat. IT boleh memadam container itu sahaja." }
         },
         {
           "id": "wireless-10",
@@ -4584,11 +4611,11 @@
             { "text": "Context-aware authentication", "correct": true },
             {
               "text": "Screen lock",
-              "why": { "en": "A screen lock asks for a password, PIN, or pattern. It does not learn your behavior.", "ms": "Screen lock meminta password, PIN atau corak. Ia tidak mempelajari tingkah laku anda." }
+              "why": { "en": "A screen lock asks for a password, PIN, or pattern. It does not learn your behavior.", "ms": "Screen lock meminta kata laluan, PIN atau corak. Ia tidak mempelajari tingkah laku anda." }
             },
             {
               "text": "Full device encryption",
-              "why": { "en": "This encrypts the data on the device. It does not look at your behavior.", "ms": "Ini menyulitkan data pada peranti. Ia tidak melihat tingkah laku anda." }
+              "why": { "en": "This encrypts the data on the device. It does not look at your behavior.", "ms": "Ini mengenkripsi data pada peranti. Ia tidak melihat tingkah laku anda." }
             },
             { "text": "Remote wiping", "term": "remotewipe" }
           ],
@@ -4616,8 +4643,8 @@
         },
         { "en": "Five nines means 99.999% availability.", "ms": "Five nines bermaksud availability 99.999%.", "slide": 96 },
         {
-          "en": "RAID uses mirroring, striping, and parity. RAID 0 cannot recover a lost disk.",
-          "ms": "RAID menggunakan mirroring, striping dan parity. RAID 0 tidak boleh memulihkan disk yang hilang.",
+          "en": "RAID uses mirroring, striping, and parity. RAID 0 cannot recover the data of a failed disk.",
+          "ms": "RAID menggunakan mirroring, striping dan parity. RAID 0 tidak boleh memulihkan data daripada disk yang rosak.",
           "slide": 102,
           "also": [101]
         },
@@ -4692,6 +4719,7 @@
                     "when": { "cable": "back", "stp": { "not": "ctl" } },
                     "path": ["pc", "s1", "s2", "back", "s1", "s2", "back", "s1", "s2"],
                     "end": "loop",
+                    "meter": 30,
                     "say": { "en": "Two open paths made a loop. STP must block the backup path until it is needed.", "ms": "Dua laluan terbuka membentuk loop. STP mesti menyekat laluan sandaran sehingga ia diperlukan." },
                     "slide": 103
                   },
@@ -4793,6 +4821,7 @@
                     "ok": false,
                     "when": { "cond": "off" },
                     "end": "hack",
+                    "stamp": "damage",
                     "say": { "en": "The spike hit the servers. Use power conditioning in your power system.", "ms": "Spike terkena server. Gunakan power conditioning dalam sistem kuasa anda." },
                     "slide": 115,
                     "also": [116]
@@ -4846,6 +4875,7 @@
                     "ok": false,
                     "when": { "ups": "off" },
                     "end": "hack",
+                    "stamp": "power",
                     "say": { "en": "The servers lost power at once. A UPS gives time to shut down gracefully.", "ms": "Server terus kehilangan kuasa. UPS memberi masa untuk shut down dengan teratur." },
                     "slide": 115,
                     "also": [116]
@@ -4854,6 +4884,7 @@
                     "ok": false,
                     "when": { "plan": "keep" },
                     "end": "hack",
+                    "stamp": "power",
                     "text": [{ "at": "srv", "t": { "en": "battery: 0%", "ms": "bateri: 0%" } }],
                     "say": { "en": "The battery ran out. A UPS is not a power station. Use its time to shut down gracefully.", "ms": "Bateri habis. UPS bukan stesen kuasa. Gunakan masanya untuk shut down dengan teratur." },
                     "slide": 115
@@ -4861,6 +4892,7 @@
                   {
                     "ok": true,
                     "end": "block",
+                    "stamp": "safe",
                     "say": { "en": "The UPS gave enough time to shut the systems down gracefully. No data was lost.", "ms": "UPS memberi masa yang cukup untuk shut down sistem dengan teratur. Tiada data hilang." },
                     "slide": 115
                   }
@@ -5024,6 +5056,7 @@
           "difficulty": "easy",
           "term": "nplus1",
           "slide": 99,
+          "also": [100],
           "scenario": true,
           "question": "A data center keeps one extra server, power supply, switch and router on standby. Which idea is this?",
           "options": [
@@ -5061,7 +5094,7 @@
             { "text": "It cannot be recovered from the other disks", "correct": true },
             {
               "text": "It is safe on a second drive",
-              "why": { "en": "That is mirroring. RAID 0 is the exception and cannot recover a lost disk.", "ms": "Itu mirroring. RAID 0 ialah pengecualian dan tidak boleh memulihkan disk yang hilang." }
+              "why": { "en": "That is mirroring. RAID 0 is the exception and cannot recover the data of a failed disk.", "ms": "Itu mirroring. RAID 0 ialah pengecualian dan tidak boleh memulihkan data daripada disk yang rosak." }
             },
             { "text": "STP opens another path to it", "why": { "en": "STP is about network links, not about disks.", "ms": "STP berkaitan link rangkaian, bukan disk." } },
             {
@@ -5082,7 +5115,7 @@
           "options": [
             { "text": "It blocks them until they are needed", "correct": true },
             { "text": "It uses all paths at once", "why": { "en": "That would create loops on the network.", "ms": "Itu akan menyebabkan loop dalam rangkaian." } },
-            { "text": "It encrypts them", "why": { "en": "STP prevents loops. It does not encrypt data.", "ms": "STP mengelakkan loop. Ia tidak meng-encrypt data." } },
+            { "text": "It encrypts them", "why": { "en": "STP prevents loops. It does not encrypt data.", "ms": "STP mengelakkan loop. Ia tidak mengenkripsi data." } },
             {
               "text": "It deletes them",
               "why": { "en": "The paths stay ready. STP unblocks them when a link fails.", "ms": "Laluan itu kekal bersedia. STP membukanya apabila link gagal." }
@@ -5376,6 +5409,7 @@
                     "when": { "evil": "ok" },
                     "path": ["cam", "dns", "bad"],
                     "end": "hack",
+                    "stampAt": "cam",
                     "mark": "cam",
                     "say": { "en": "DNS gave the address, so the camera reached the attacker. A DNS sinkhole can stop this.", "ms": "DNS memberi alamatnya, jadi kamera sampai kepada penyerang. DNS sinkhole boleh menghalangnya." },
                     "slide": 134
@@ -5644,7 +5678,7 @@
               "why": { "en": "This routes a victim's incoming calls to the attacker.", "ms": "Ini menghalakan panggilan masuk mangsa kepada penyerang." }
             }
           ],
-          "explain": { "en": "The response time can reveal vulnerabilities. It is a side-channel attack.", "ms": "Masa tindak balas boleh mendedahkan vulnerability. Ia ialah side-channel attack." }
+          "explain": { "en": "The response time can reveal vulnerabilities. It is a side-channel attack.", "ms": "Masa tindak balas boleh mendedahkan vulnerability. Ini satu side-channel attack." }
         },
         {
           "id": "iot-08",
@@ -5704,7 +5738,7 @@
               "why": { "en": "You should use firewalls that recognize VoIP.", "ms": "Anda perlu menggunakan firewall yang mengenali VoIP." }
             }
           ],
-          "explain": { "en": "If packets are encrypted, an attacker cannot listen to the call.", "ms": "Jika packet encrypted, penyerang tidak boleh mendengar panggilan itu." }
+          "explain": { "en": "If packets are encrypted, an attacker cannot listen to the call.", "ms": "Jika packet dienkripsi, penyerang tidak boleh mendengar panggilan itu." }
         },
         {
           "id": "iot-11",
@@ -5739,7 +5773,7 @@
             { "text": "An attacker floods the device", "why": { "en": "That is a DoS attack.", "ms": "Itu ialah serangan DoS." } },
             { "text": "An attacker adds bad code", "why": { "en": "That is code injection.", "ms": "Itu ialah code injection." } }
           ],
-          "explain": { "en": "A higher priority task is pre-empted by a lower priority task. It is an RTOS vulnerability.", "ms": "Tugas keutamaan tinggi digantikan oleh tugas keutamaan rendah. Ia ialah vulnerability RTOS." }
+          "explain": { "en": "A higher priority task is pre-empted by a lower priority task. It is an RTOS vulnerability.", "ms": "Tugas keutamaan tinggi dipintas oleh tugas keutamaan rendah. Ini satu vulnerability RTOS." }
         },
         {
           "id": "iot-13",

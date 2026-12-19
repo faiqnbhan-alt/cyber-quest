@@ -14,7 +14,7 @@ export function checkMode(root, { phase = 'post', then }) {
     if (i >= list.length) return finish();
     const q = list[i], opts = shuffle(q.options);
     root.innerHTML = `<section class="practice check"><div class="top"><button class="icon" data-quit aria-label="${T('Leave the check', 'Keluar dari semakan')}">✕</button><h1>${phase === 'pre' ? T('Before you play', 'Sebelum bermain') : T('After you play', 'Selepas bermain')}</h1><span class="count">${i + 1}/${list.length}</span></div>
-      <div class="coach"><div class="bud"></div><div class="talk"><div class="defbox">${T('Choose the best answer. If you are not sure, just guess.', 'Pilih jawapan terbaik. Kalau tidak pasti, teka sahaja.')}</div></div></div>
+      <div class="coach"><div class="bud"></div><div class="talk"><div class="defbox">${T('Choose the best answer. If you are not sure, just guess.', 'Pilih jawapan terbaik. Kalau tidak pasti, teka sahaja. Soalan dan jawapan kekal dalam bahasa Inggeris.')}</div></div></div>
       <h2 class="cq" lang="en">${esc(q.question)}</h2><div class="opts" lang="en">${opts.map((o, k) => `<button class="opt"><kbd>${k + 1}</kbd><span>${esc(o.text)}</span></button>`).join('')}</div></section>`;
     new Buddy($('.bud', root)); scrollTo(0, 0);
     $('[data-quit]', root).onclick = () => go('map');

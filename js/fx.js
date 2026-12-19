@@ -70,10 +70,17 @@ export function coinRain(host, n = 4, value = 2) {
   save();
 }
 
-export function toast(html, icon = '') {
-  const t = el(`<div class="toast" role="status">${icon ? `<span class="t-ico">${icon}</span>` : ''}<span>${html}</span></div>`);
-  $('#toasts').append(t); while ($('#toasts').children.length > (innerWidth < 760 ? 1 : 3)) $('#toasts').firstChild.remove();
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 350); }, 3400);
+// News (trophies, streaks, new creatures) waits in a line: one message at a time, and never over a dialog.
+// An answer to something the player just tapped (now = true) shows at once.
+let line = [], showing = null;
+export function toast(html, icon = '', now = true) { if (now) showing?.remove(), showing = null, line.unshift([html, icon]); else line.push([html, icon]); nextToast(); }
+export const dropToasts = () => { line = []; showing?.remove(); showing = null; };
+function nextToast() {
+  if (showing || !line.length) return;
+  if ($('#modals .modal')) return void setTimeout(nextToast, 500);
+  const [html, icon] = line.shift(), t = showing = el(`<div class="toast" role="status">${icon ? `<span class="t-ico">${icon}</span>` : ''}<span>${html}</span></div>`);
+  $('#toasts').append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); if (showing === t) showing = null; nextToast(); }, 350); }, line.length ? 1900 : 3200);
 }
 
 /* One modal at a time, with focus handling */

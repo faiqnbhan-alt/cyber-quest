@@ -14,8 +14,9 @@ import { startSetup, evaluate, ready, firstDifference, cells, cellId, matches } 
 export function playWave(root, { level, wave, index = 0, total = 1, intro, boss, onWin, onQuit }) {
   const l = D.levels[level], foe = monsterSVG(l.monster.art), icon = n => (n === 'foe' ? foe : labIcon(n));
   const setup = startSetup(wave), all = cells(wave), zones = all.filter(c => c.zone), items = wave.items || [];
+  const strip = () => $('.strip', root);
   let fails = 0, busy = false, done = false, sel = null, alive = true;
-  const how = { zone: T('Drag each card to a place. Or tap a card, then tap a place.', 'Seret setiap kad ke tempatnya. Atau ketik kad, kemudian ketik tempat.'), path: T('Drag each card to a place. Or tap a card, then tap a place.', 'Seret setiap kad ke tempatnya. Atau ketik kad, kemudian ketik tempat.') }[wave.template] || '';
+  const put = T('Drag each card to a place. Or tap a card, then tap a place.', 'Seret setiap kad ke tempatnya. Atau ketik kad, kemudian ketik tempat.'), how = !items.length ? (all.some(c => c.flag) ? T('Tap one to flag it. Tap again to remove the flag.', 'Ketik satu untuk menandakannya. Ketik semula untuk membuang tanda.') : '') : put + (wave.extra ? ' ' + T('You do not need every card.', 'Anda tidak perlukan semua kad.') : '');
 
   const cell = c => {
     const id = cellId(c), nm = `<b>${esc(tr(c.name))}</b>`;
@@ -27,14 +28,15 @@ export function playWave(root, { level, wave, index = 0, total = 1, intro, boss,
     return sliderHTML(c);
   };
 
-  root.innerHTML = `<section class="lab t-${wave.template}" data-wave="${wave.id}">
-    <div class="top"><button class="icon" data-quit aria-label="${T('Leave the lab', 'Keluar dari makmal')}">✕</button><h1>${boss ? `${T('Boss phase 1', 'Boss fasa 1')}: ${esc(tr(wave.title))}` : esc(tr(wave.title))}</h1>${total > 1 ? `<span class="waves" role="img" aria-label="${T('Wave', 'Pusingan')} ${index + 1}/${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < index ? 'done' : i === index ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
+  const rows = wave.scene.length, big = !wave.meter && !wave.note && !all.some(c => c.slider) && (rows === 1 || (rows === 2 && !items.length)); // room for bigger parts
+  root.innerHTML = `<section class="lab t-${wave.template} ${big ? 'big' : ''}" data-wave="${wave.id}">
+    <div class="top"><button class="icon" data-quit aria-label="${T('Leave the lab', 'Keluar dari makmal')}">✕</button>${boss ? `<span class="boss-mini">${foe}</span>` : ''}<h1>${boss ? `${T('Boss phase 1', 'Boss fasa 1')}: ${esc(tr(wave.title))}` : esc(tr(wave.title))}</h1>${total > 1 ? `<span class="waves" role="img" aria-label="${T('Wave', 'Pusingan')} ${index + 1}/${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < index ? 'done' : i === index ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
     <div class="coach"><div class="bud"></div><div class="talk"><div class="defbox" aria-live="polite"></div></div></div>
     ${wave.note ? `<div class="lab-note"><b>${esc(tr(wave.note.title))}</b>${wave.note.lines.map(x => `<span>${esc(tr(x))}</span>`).join('')}</div>` : ''}
-    <div class="board"><svg class="wires" aria-hidden="true"></svg>${wave.scene.map(r => `<div class="lr ${r.stack ? 'stack' : ''} ${r.list ? 'list' : ''}" style="--n:${r.cells.length}">${r.cells.map(cell).join('')}</div>`).join('')}<div class="fxs" aria-hidden="true"></div></div>
+    <div class="board"><svg class="wires" aria-hidden="true"></svg>${wave.scene.map(r => `<div class="lr ${r.stack ? 'stack' : ''} ${r.list ? 'list' : ''}" style="--n:${r.cells.length}">${r.cells.map(cell).join('')}</div>`).join('')}<div class="fxs" aria-hidden="true"></div></div><div class="strip"></div>
     ${wave.meter ? `<div class="meter"><b>${esc(tr(wave.meter.name))}: <span>0 min</span></b><div class="bar"><i></i></div><small>${esc(tr(wave.meter.goal))} · Slide 96</small></div>` : ''}
     ${items.length ? `<div class="tray" data-z="" aria-label="${T('Cards', 'Kad')}"></div>` : ''}
-    <div class="lab-go"><button class="btn bad big" data-run>▶ ${esc(tr(wave.run))}</button></div></section>`;
+    <div class="lab-go"><button class="btn bad big" data-run>▶ ${esc(tr(wave.run))}</button><small class="need"></small></div></section>`;
   const box = $('.lab', root), board = $('.board', root), fxs = $('.fxs', root), tray = $('.tray', root), say = $('.defbox', root), run = $('[data-run]', root);
   const buddy = new Buddy($('.bud', root), { onPoke: hint });
   const at = id => board.querySelector(`[data-id="${id}"]`);
@@ -76,10 +78,10 @@ export function playWave(root, { level, wave, index = 0, total = 1, intro, boss,
     $$('[data-cy]', board).forEach(b => { const c = all.find(x => x.cycle === b.dataset.cy), o = c.options.find(x => x.v === setup[c.cycle]); $('.cy', b).innerHTML = labIcon(o.icon); b.setAttribute('aria-label', `${tr(c.name)}: ${tr(o.name)}. ${T('Tap to change.', 'Ketik untuk menukar.')}`); });
     $$('[data-fl]', board).forEach(b => { b.classList.toggle('on', setup[b.dataset.fl]); b.setAttribute('aria-pressed', setup[b.dataset.fl]); });
     all.filter(c => c.slider).forEach(c => drawSlider(at(c.slider), c, setup[c.slider]));
-    run.disabled = busy || !ready(wave, setup);
+    run.disabled = busy || !ready(wave, setup); $('.need', root).textContent = !busy && run.disabled ? (items.length ? T('Place all the cards first.', 'Letak semua kad dahulu.') : T('Flag one first.', 'Tandakan satu dahulu.')) : '';
   }
-  function changed() { clean(); brief(); run.innerHTML = `▶ ${esc(tr(wave.run))}`; draw(); wires(); }
-  function clean() { fxs.innerHTML = ''; links = {}; $$('.hacked,.safe,.cracked,.wrongc', board).forEach(x => x.classList.remove('hacked', 'safe', 'cracked', 'wrongc')); meter(0); }
+  function changed() { clean(); buddy.set('idle'); brief(); run.innerHTML = `▶ ${esc(tr(wave.run))}`; draw(); wires(); }
+  function clean() { fxs.innerHTML = ''; strip().innerHTML = ''; links = {}; $$('.hacked,.safe,.cracked,.wrongc,.guilty', board).forEach(x => x.classList.remove('hacked', 'safe', 'cracked', 'wrongc', 'guilty')); meter(0); }
 
   /* --- links between the parts --- */
   let links = {};
@@ -106,6 +108,7 @@ export function playWave(root, { level, wave, index = 0, total = 1, intro, boss,
   }
   let floats = []; // the space each label takes, so that labels never cover each other
   const float = (id, text, cls = '') => {
+    if (innerWidth <= 760) return void strip().append(el(`<span class="leak ${cls}">${esc(text)}</span>`)); // no room on the board of a phone
     const [x] = centre(at(id)), w = board.clientWidth; let y = at(id).getBoundingClientRect().top - board.getBoundingClientRect().top + 12;
     const f = el(`<span class="leak ${cls}">${esc(text)}</span>`); fxs.append(f); const half = f.offsetWidth / 2 + 4;
     const l = Math.max(half, Math.min(w - half, x)), h = f.offsetHeight + 4;
@@ -115,7 +118,7 @@ export function playWave(root, { level, wave, index = 0, total = 1, intro, boss,
   const stamp = (id, good, text) => { const [x] = centre(at(id)), y = at(id).getBoundingClientRect().bottom - board.getBoundingClientRect().top; fxs.append(el(`<span class="stamp ${good ? 'y' : 'n'}" style="left:${Math.max(52, Math.min(board.clientWidth - 52, x))}px;top:${y}px">${text}</span>`)); };
 
   async function play(event, rule) {
-    floats = [];
+    floats = []; strip().innerHTML = '';
     say.className = 'defbox'; say.innerHTML = `<b>${event.friend ? '📦' : '⚠️'} ${esc(tr(event.name))}</b>`;
     if (event.cut) { links[event.cut] = 'cut'; (rule.open || []).forEach(k => { links[k] = 'open'; }); wires(); sfx('boom'); await wait(500); if (!ok()) return; }
     const key = event.iconOf ? setup[event.iconOf] : null, path = rule.path || event.path;
@@ -129,13 +132,22 @@ export function playWave(root, { level, wave, index = 0, total = 1, intro, boss,
       if (!ok()) return;
     }
     (rule.text || []).filter(t => !path.includes(t.at)).forEach(t => float(t.at, tr2(t.t), rule.ok ? 'y' : 'n'));
-    const end = rule.end || (rule.ok ? 'ok' : 'lost'), last = path.at(-1), word = { block: T('BLOCKED', 'DIHALANG'), hack: T('HACKED!', 'DIGODAM!'), ok: '✓', lost: '✗', loop: T('LOOP!', 'LOOP!'), log: T('LOGGED', 'DIREKOD') }[end];
+    const end = rule.end || (rule.ok ? 'ok' : 'lost'), last = path.at(-1), word = { block: T('BLOCKED', 'DIHALANG'), hack: T('HACKED!', 'DIGODAM!'), ok: '✓', lost: '✗', loop: T('LOOP!', 'LOOP!'), log: T('LOGGED', 'DIREKOD'), damage: T('DAMAGED!', 'ROSAK!'), power: T('POWER LOST!', 'KUASA HILANG!'), bad: T('BAD DATA!', 'DATA ROSAK!'), open: T('EXPOSED!', 'TERDEDAH!'), stolen: T('STOLEN!', 'DICURI!'), read: T('READ!', 'DIBACA!'), safe: T('SAFE', 'SELAMAT') }[rule.stamp || end], where = rule.stampAt || last;
     at(last).classList.add(rule.ok ? 'safe' : end === 'hack' ? 'hacked' : 'wrongc'); if (rule.mark) at(rule.mark)?.classList.add(rule.ok ? 'wrongc' : 'hacked');
-    stamp(last, rule.ok, word); pk.classList.add(end === 'block' ? 'bounce' : end === 'lost' || end === 'loop' ? 'drop' : 'land');
+    if (rule.ok) path.forEach(id => at(id).matches('.sw-c') && at(id).classList.add('safe')); else guilty(event, rule);
+    stamp(where, rule.ok, word); pk.classList.add(end === 'block' ? 'bounce' : end === 'lost' || end === 'loop' ? 'drop' : 'land');
     if (rule.meter != null) meter(rule.meter);
+    const [cx, cy] = centre(at(last)), r0 = at(last).getBoundingClientRect(); pk.style.transition = 'transform .25s'; pk.style.transform = `translate(${cx - r0.width / 2 + 6}px,${cy - r0.height / 2 + 6}px)`; pk.classList.add('parked'); // park it on the corner, so the label stays readable
     sfx(rule.ok ? 'good' : end === 'hack' ? 'boom' : 'bad'); if (end === 'hack') { board.classList.add('quake'); setTimeout(() => board.classList.remove('quake'), 500); }
     buddy.set(rule.ok ? 'happy' : 'shocked'); if (rule.ok) buddy.act('jump');
     say.className = `defbox ${rule.ok ? 'y' : 'n'}`; say.innerHTML = `${esc(tr(rule.say))} ${slideTag(rule)}`;
+  }
+
+  // Marks the choices that let this attack through, so the player knows what to change.
+  function guilty(event, rule) {
+    const keys = r => Object.keys(r.when || {}).flatMap(k => (k === 'same' ? r.when.same : [k])), list = keys(rule).length ? keys(rule) : event.rules.flatMap(keys);
+    const best = [...wave.wins].sort((a, b) => Object.keys(a).filter(k => a[k] !== setup[k]).length - Object.keys(b).filter(k => b[k] !== setup[k]).length)[0];
+    new Set(list.filter(k => setup[k] !== best[k])).forEach(k => { const place = k in toks ? setup[k] || best[k] : k, e = place && at(place); e?.classList.remove('safe'); e?.classList.add('guilty'); });
   }
 
   async function start() {
@@ -199,7 +211,7 @@ export function labMode(root, { level, first }) {
     const st = fails === 0 ? 3 : fails <= 2 ? 2 : 1, p = lv(level), isNew = !p.lab, hatched = [];
     p.lab = Math.max(p.lab, st); if (isNew) lab.reward.forEach(id => { learn(id); if (learn(id)) hatched.push(id); });
     save(); touchStreak(); addCoins(isNew ? 25 : 10); addXP(isNew ? 40 : 15); emit('check');
-    victory(root, { st, xp0, coins0, hatched, tries: fails, title: T('The network is defended!', 'Rangkaian dipertahankan!'), again: { level, mode: 'lab' }, toMap: first });
+    victory(root, { st, xp0, coins0, hatched, tries: fails, title: T('Defense Lab complete!', 'Defense Lab selesai!'), again: { level, mode: 'lab' }, toMap: first });
   };
   next();
 }

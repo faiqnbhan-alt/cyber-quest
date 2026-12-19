@@ -66,7 +66,7 @@ export function megaBattle(root) {
     taunts: [{ en: 'I know every mistake you ever made!', ms: 'Saya tahu setiap kesilapan awak!' }, { en: 'My botnet never sleeps. Do you?', ms: 'Botnet saya tak pernah tidur. Awak?' }],
     onWin: r => {
       const miss = S.mega.missed.length, pct = Math.round((1 - miss / S.mega.total) * 100); S.megaBest = Math.max(S.megaBest || 0, pct); S.mega = null; save(); addCoins(200); addXP(300);
-      victory(root, { ...r, wrong: miss, st: pct >= 90 ? 3 : pct >= 70 ? 2 : 1, art: 'actor', check: S.check.post == null, title: T('The network is safe!', 'Rangkaian kini selamat!'), note: T(`You scored ${pct}% in Recheck all.`, `Anda mendapat ${pct}% dalam Semak semua.`) });
+      victory(root, { ...r, wrong: miss, st: pct >= 90 ? 3 : pct >= 70 ? 2 : 1, art: 'actor', check: S.check.post == null, done: true, title: T('You finished Cyber Quest!', 'Anda tamatkan Cyber Quest!'), note: T(`Lord Threat Actor is defeated. You answered ${pct}% of all questions right the first time.`, `Lord Threat Actor telah dikalahkan. Anda menjawab ${pct}% soalan dengan betul pada kali pertama.`) });
     },
   });
 }
@@ -220,14 +220,14 @@ export function victory(root, r) {
   const s = $('.result', root), b = new Buddy(s); b.set('proud'); b.act('dance', 0); sfx('win'); confetti(innerWidth / 2, innerHeight * 0.3, 120, 12);
   setTimeout(() => b.say(T(pick(['We did it! High five!', 'I knew you could do it!', 'Best. Team. Ever.']), pick(['Kita berjaya! High five!', 'Saya tahu awak boleh!', 'Pasukan terbaik!'])), 5000), 500);
   s.append(el(`<div><div class="bigstars" role="img" aria-label="${r.st}/3">${[1, 2, 3].map(i => `<span class="${i <= r.st ? 'on' : ''}">★</span>`).join('')}</div>
-    ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ''}<div class="tally"><div><b>+${S.xp - r.xp0}</b>XP</div><div><b>+${S.coins - r.coins0}</b>${T('coins', 'syiling')}</div>${r.wrong != null ? `<div><b>${r.wrong}</b>${T('mistakes', 'kesilapan')}</div>` : ''}</div>
+    ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ''}${r.tries ? `<p><small>${T('To get 3 stars, win every wave without a failed try.', 'Untuk 3 bintang, menangi setiap pusingan tanpa gagal.')}</small></p>` : ''}<div class="tally"><div><b>+${S.xp - r.xp0}</b>XP</div><div><b>+${S.coins - r.coins0}</b>${T('coins', 'syiling')}</div>${r.wrong != null ? `<div><b>${r.wrong}</b>${T('mistakes', 'kesilapan')}</div>` : ''}</div>
     ${r.hatched?.length ? `<p>${T('New in your zoo:', 'Baharu di zoo anda:')}</p><div class="newbies">${[...new Set(r.hatched)].slice(0, 12).map(id => `<div>${creatureSVG(TERM[id].creature, 'happy')}${esc(TERM[id].term)}</div>`).join('')}</div>${r.hatched.length > 12 ? `<p style="margin-bottom:18px">${T(`and ${r.hatched.length - 12} more!`, `dan ${r.hatched.length - 12} lagi!`)}</p>` : ''}` : ''}
     <div class="row center">${r.check ? `<button class="btn gold big" data-c>📋 ${T('Take the after-check', 'Ambil semakan akhir')}</button>` : ''}<button class="btn go big" data-n></button>${r.again ? `<button class="btn" data-a>↻ ${T('Play again', 'Main lagi')}</button>` : ''}<button class="btn" data-m>🗺️ ${T('Map', 'Peta')}</button></div></div>`));
   const nx = nextUp(), nb = $('[data-n]', s);
-  nb.textContent = r.toMap ? '🗺️ ' + T('Go to the map', 'Pergi ke peta') : '▶ ' + { lab: T('Next: Defense Lab', 'Seterusnya: Defense Lab'), memory: T('Next: meet the creatures', 'Seterusnya: kenali makhluk'), quiz: T('Next: Monster Quiz', 'Seterusnya: Monster Quiz'), boss: T('Next: Boss Battle', 'Seterusnya: Boss Battle'), mega: T('Next: Mega Boss', 'Seterusnya: Mega Boss') }[nx.mode];
-  nb.onclick = () => { if (r.toMap) return go('map'); if (nx.i != null) { S.pos = nx.i; save(); } nx.mode === 'mega' ? go('mega') : go('play', { level: nx.i, mode: nx.mode }); };
+  nb.textContent = (r.toMap || r.done) ? '🗺️ ' + T('Go to the map', 'Pergi ke peta') : '▶ ' + { lab: T('Next: Defense Lab', 'Seterusnya: Defense Lab'), memory: T('Next: meet the creatures', 'Seterusnya: kenali makhluk'), quiz: T('Next: Monster Quiz', 'Seterusnya: Monster Quiz'), boss: T('Next: Boss Battle', 'Seterusnya: Boss Battle'), mega: T('Next: Mega Boss', 'Seterusnya: Mega Boss') }[nx.mode];
+  nb.onclick = () => { if ((r.toMap || r.done)) return go('map'); if (nx.i != null) { S.pos = nx.i; save(); } nx.mode === 'mega' ? go('mega') : go('play', { level: nx.i, mode: nx.mode }); };
   if (r.check) $('[data-c]', s).onclick = () => go('check', { phase: 'post' });
-  if (r.toMap) $('[data-m]', s).remove();
+  if ((r.toMap || r.done)) $('[data-m]', s).remove();
   if (r.again) $('[data-a]', s).onclick = () => go('play', r.again);
   $('[data-m]', s)?.addEventListener('click', () => go('map')); nb.focus({ preventScroll: true }); emit('check');
 }

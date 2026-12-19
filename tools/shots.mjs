@@ -36,7 +36,7 @@ const audit = () => {
     const box = e.closest('button, .lc, .defbox, .btn, .opt, .mode, .pet, .tok'); if (box && box !== e || e.matches('button')) { const b = (box || e).getBoundingClientRect(); if (t.right > b.right + 1.5 || t.left < b.left - 1.5 || t.bottom > b.bottom + 3) bad.push('text outside its box: ' + name(e)); }
   }
   for (const f of document.querySelectorAll('.fxs .leak, .fxs .stamp')) { const r = f.getBoundingClientRect(); if (r.left < -2 || r.right > W + 2) bad.push('label off the screen: ' + name(f)); }
-  const go = document.querySelector('.lab [data-run]'); if (go) { const r = go.getBoundingClientRect(); if (r.top > innerHeight) bad.push('the Run button is below the screen'); }
+  const go = document.querySelector('.lab [data-run]'); if (go) { const r = go.getBoundingClientRect(); if (r.bottom > innerHeight + 1 && innerWidth > 760 || r.top > innerHeight) bad.push('the Run button is below the screen'); }
   return bad;
 };
 

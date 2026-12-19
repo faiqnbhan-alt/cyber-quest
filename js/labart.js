@@ -54,4 +54,4 @@ const ICONS = {
   bollard: () => [16, 46].map(x => r(x - 8, 16, 16, 42, '#FFC83D', 7) + p(`M${x - 8} 30H${x + 8}M${x - 8} 40H${x + 8}`)).join('') + p('M2 58H62'), car: () => p('M4 44V34Q4 30 10 29L18 16H42L52 29Q60 30 60 36V44Z', '#F26D7A') + p('M18 29L23 20H30V29ZM35 29V20H40L46 29Z', '#CFE7FF') + c(17, 46, 7, '#44506E') + c(47, 46, 7, '#44506E'),
 };
 export const ICON_NAMES = [...Object.keys(ICONS), 'foe'];
-export const labIcon = name => `<svg class="lab-ic" viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">${(ICONS[name] || ICONS.file)()}</g></svg>`;
+export const labIcon = name => `<svg class="lab-ic i-${name}" viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">${(ICONS[name] || ICONS.file)()}</g></svg>`;

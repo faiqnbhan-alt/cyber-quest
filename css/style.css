@@ -411,12 +411,35 @@ body.playing:not(.in-battle) #toasts { top: auto; bottom: 14px; }
 .sw-c > b { min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 761px) { body.in-battle:has(.result) #toasts { left: auto; right: 16px; transform: none; width: 300px; } }
 @media (min-width: 1000px) and (min-height: 680px) {
-  .lab:not(:has(.lr:nth-of-type(3), .meter, .sl-c, .logline)) .lc { font-size: 17.5px; } .lab:not(:has(.lr:nth-of-type(3), .meter, .sl-c)) .board { gap: 24px; padding: 24px 18px; }
-  .lab:not(:has(.lr:nth-of-type(3), .meter, .sl-c)) .node-c { max-width: 164px; padding: 12px 8px; } .lab:not(:has(.lr:nth-of-type(3), .meter, .sl-c)) .node-c svg { width: 78px; height: 78px; }
-  .lab:not(:has(.lr:nth-of-type(3), .meter)) .zone-c { min-height: 138px; } .lab:not(:has(.lr:nth-of-type(3), .meter)) .sw-c > svg { width: 50px; height: 50px; } .lab .sw button { font-size: 16.5px; min-height: 48px; } .lab:not(:has(.lr:nth-of-type(3), .meter)) .zone-c.one .tok.card { max-width: 178px; font-size: 16.5px; } .lab:not(:has(.lr:nth-of-type(3), .meter)) .zone-c.one .tok.card svg { width: 52px; height: 52px; } .lr > .cy-c { max-width: 170px; } .lr > .cy-c svg { width: 62px; height: 62px; }
+  .lab.big .lc { font-size: 17.5px; } .lab.big .board { gap: 24px; padding: 24px 18px; }
+  .lab.big .node-c { max-width: 164px; padding: 12px 8px; } .lab.big .node-c svg { width: 78px; height: 78px; }
+  .lab.big .zone-c { min-height: 138px; } .lab.big .sw-c > svg { width: 50px; height: 50px; } .lab .sw button { font-size: 16.5px; min-height: 48px; } .lab.big .zone-c.one .tok.card { max-width: 178px; font-size: 16.5px; } .lab.big .zone-c.one .tok.card svg { width: 52px; height: 52px; } .lr > .cy-c { max-width: 170px; } .lr > .cy-c svg { width: 62px; height: 62px; }
   .lab .fl-c code { font-size: 17px; } .lab .defbox { font-size: 19px; }
 }
 @media (max-width: 760px) { .sw-c.long { display: grid; grid-template-columns: auto 1fr; } .sw-c.long .sw { grid-column: 1/-1; width: 100%; max-width: none; } }
 @media (max-width: 760px) { .lr[style*=":5"]:not(.stack) .lc { font-size: 12px; letter-spacing: -.2px; } }
 .foe .say { z-index: 6; } .lv-head > div { min-width: 0; }
 @media (max-width: 760px) { body.in-battle .result { padding-top: 74px; } .lv-head h2 { font-size: 22px; } .lv-head .pic { flex-shrink: 1; max-width: 96px; } }
+/* Fixes after the player review */
+[data-theme=dark] .lab-ic { background: #EAF1FF; border-radius: 12px; padding: 3px; } [data-theme=dark] .packet .lab-ic { border-radius: 50%; }
+.lc.guilty { border-color: var(--bad-edge); border-style: solid; box-shadow: 0 0 0 4px var(--bad-edge); background: var(--bad-bg); animation: shake .5s; }
+.flag { opacity: .55; } .lab.won .fl-c.on { background: var(--good-bg); border-color: var(--go-edge); }
+.packet.parked code { display: none; } .packet.parked > svg, .packet.parked > .keyed { width: 38px; height: 38px; left: -19px; top: -19px; padding: 3px; }
+.strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .strip .leak { position: static; transform: none; animation: none; margin-top: 8px; }
+.lab-go { flex-direction: column; align-items: center; gap: 4px; } .need { color: var(--soft); font-size: 15px; min-height: 0; }
+.boss-mini { width: 58px; flex: none; }
+.lab[data-wave=stp] .board { row-gap: 52px; } .lab[data-wave=stp] .zone-c { min-height: 88px; } .lab[data-wave=stp] .lr:first-of-type { column-gap: 44px; }
+#toasts { left: auto; right: 16px; transform: none; width: min(320px, 92vw); } .toast { font-size: 15px; padding: 7px 12px; }
+.foe .say { bottom: 26%; right: 84%; width: max-content; max-width: min(210px, 42vw); }
+.battle .foe .say { bottom: 26%; }
+.meadow .pet em { max-width: 112%; }
+@media (min-width: 761px) { .meadow { grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); } }
+@media (max-height: 800px) and (min-width: 761px) { .result { padding-top: 12px; } .result .buddy { width: 108px; margin-top: 40px; } .result h1 { font-size: 30px; } }
+@media (max-width: 760px) {
+  #toasts { right: 4vw; } body:not(.playing) #toasts { top: auto; bottom: 92px; right: auto; left: 10px; width: min(270px, 70vw); } body.playing:not(.in-battle) #toasts { bottom: 84px; }
+  .lab .tray { display: grid; grid-template-columns: 1fr 1fr; } .lab .tray:empty { display: none; } .lab .tray .tok.card { font-size: 13.5px; width: 100%; } .lab-go:has(button:disabled) { position: static; }
+  .lr:not(.stack):not(.list) .fl-c { flex-direction: column; text-align: center; padding: 8px 5px; } .boss-mini { width: 46px; }
+  .lab[data-wave=stp] .board { row-gap: 40px; } .lab[data-wave=stp] .lr:first-of-type { column-gap: 22px; }
+}
+@media (min-width: 761px) { .lab:has(.meter) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: center; } .lab:has(.meter) > :not(.meter, .tray) { grid-column: 1/-1; } .lab:has(.meter) .meter { width: 100%; } .lab[data-wave=stp] .board { row-gap: 40px; } .lab:has(.meter) .zone-c { min-height: 84px; } }
+@media (max-width: 760px) { .battle .foe { z-index: 5; } .battle .foe .say { right: 74%; max-width: 150px; font-size: 14px; padding: 7px 10px; } }

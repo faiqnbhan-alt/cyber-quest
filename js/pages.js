@@ -77,7 +77,7 @@ const TROPHIES = [
   ['master', '🎓', 'Master', 'Master', 'Reach the Master rank.', 'Capai pangkat Master.', () => rankOf(S.xp) >= 3],
 ];
 export function checkTrophies() {
-  for (const [id, ico, en, ms, , , ok] of TROPHIES) if (!S.trophies[id] && ok()) { S.trophies[id] = Date.now(); save(); setTimeout(() => { sfx('win'); toast(`${T('New trophy:', 'Trofi baharu:')} <b>${T(en, ms)}</b>`, ico); }, 700); }
+  for (const [id, ico, en, ms, , , ok] of TROPHIES) if (!S.trophies[id] && ok()) { S.trophies[id] = Date.now(); save(); setTimeout(() => { sfx('win'); toast(`${T('New trophy:', 'Trofi baharu:')} <b>${T(en, ms)}</b>`, ico, false); }, 700); }
 }
 export function trophyPage(root) {
   checkTrophies(); const n = Object.keys(S.trophies).length;
