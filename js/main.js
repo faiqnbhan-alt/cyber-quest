@@ -1,11 +1,13 @@
 // Start-up, HUD, navigation, and screen changes.
-import { S, D, T, tr, $, $$, el, esc, loadData, save, resetAll, on, go, RANKS, rankOf, hearts, nextHeartMin, MAX_HEARTS, liveStreak, lv, unlocked, megaOpen, revengeList } from './core.js';
+import { S, D, T, tr, $, $$, el, esc, loadData, save, resetAll, on, go, RANKS, rankOf, hearts, nextHeartMin, MAX_HEARTS, liveStreak, lv, unlocked, megaOpen, bossOpen, revengeList, DEMO } from './core.js';
 import { BUDDIES, buddySVG, monsterSVG, creatureSVG } from './art.js';
 import { Buddy, startIdle } from './buddy.js';
 import { renderMap, stars } from './map.js';
 import { sfx, toast, modal, closeModal, confetti } from './fx.js';
 import { battle, megaBattle, revengeBattle } from './battle.js';
 import { memoryZoo, matchGame, lesson } from './modes.js';
+import { labMode } from './labs.js';
+import { checkMode } from './check.js';
 import { zooPage, shopPage, trophyPage, mistakesPage, checkTrophies } from './pages.js';
 
 const app = $('#app');
@@ -52,7 +54,7 @@ function nav() {
 }
 $('#nav').addEventListener('click', e => { const s = e.target.closest('[data-s]')?.dataset.s; if (s) { sfx('tap'); go(s); } });
 
-const PLAY = ['play', 'mega', 'revenge', 'lessonPage'];
+const PLAY = ['play', 'check', 'mega', 'revenge', 'lessonPage'];
 function show(name, arg) {
   closeModal(true);
   app._stop?.(); app._stop = null;
@@ -63,7 +65,7 @@ function show(name, arg) {
   ({
     map: () => renderMap(app), zoo: () => zooPage(app), shop: () => shopPage(app), trophies: () => trophyPage(app), mistakes: () => mistakesPage(app),
     mega: () => megaBattle(app), revenge: () => revengeBattle(app, arg),
-    play: () => ({ memory: memoryZoo, match: matchGame }[arg.mode] || battle)(app, arg),
+    check: () => checkMode(app, arg), play: () => ({ lab: labMode, memory: memoryZoo, match: matchGame }[arg.mode] || battle)(app, arg),
   })[name]?.();
   hud(); nav();
   if (name !== 'map') app.focus({ preventScroll: true });
@@ -86,14 +88,15 @@ function noHearts(level) {
 }
 
 function levelSheet(i) {
-  const l = D.levels[i], p = lv(i), boss = p.quiz > 0;
+  const l = D.levels[i], p = lv(i), boss = bossOpen(i);
   const modes = [
+    ['lab', '🧪', 'Defense Lab', `${esc(tr(l.lab.name))} ${T('Build the defense, then watch the attack.', 'Bina pertahanan, kemudian lihat serangannya.')}`, p.lab],
     ['memory', '🐣', 'Memory Zoo', T('Click creatures and learn the terms', 'Klik makhluk dan belajar istilah'), p.mem],
     ['quiz', '⚔️', 'Monster Quiz', T('Beat the monster with right answers', 'Kalahkan monster dengan jawapan betul'), p.quiz],
     ['match', '🧲', 'Match Game', T('Drag creatures to their meanings', 'Seret makhluk ke maksudnya'), p.match],
-    ['boss', boss ? '👹' : '🔒', 'Boss Battle', boss ? T('Beat the timer. 3 in a row is a critical hit!', 'Lawan masa. 3 betul berturut-turut ialah serangan kritikal!') : T('Win the Monster Quiz first', 'Menangi Monster Quiz dahulu'), p.boss],
+    ['boss', boss ? '👹' : '🔒', 'Boss Battle', boss ? T('Defend the network, then beat the timer!', 'Pertahankan rangkaian, kemudian lawan masa!') : T('Win the Monster Quiz first', 'Menangi Monster Quiz dahulu'), p.boss],
   ];
-  const pickme = !p.mem ? 'memory' : !p.quiz ? 'quiz' : !p.boss ? 'boss' : '';
+  const pickme = !p.lab ? 'lab' : !p.mem ? 'memory' : !p.quiz ? 'quiz' : !p.boss ? 'boss' : '';
   const m = modal(`<div class="lv-head"><button class="pic foe-pic" aria-label="${esc(l.monster.name)}">${monsterSVG(l.monster.art)}</button><div><h2>${i + 1}. ${esc(l.name)}</h2><p>${esc(tr(l.summary))}</p></div></div>
     <p class="taunt" hidden></p>
     <div class="modes">${modes.map(([k, ic, n, t, s]) => `<button class="mode ${k === pickme ? 'pickme' : ''} ${k === 'boss' && !boss ? 'off' : ''}" data-m="${k}"><span>${ic}</span><b>${n}</b>${t}${s ? stars(s) : ''}</button>`).join('')}</div>
@@ -117,12 +120,14 @@ function settings() {
     <div><span>${T('Theme', 'Tema')}</span>${seg('theme', [['auto', 'Auto'], ['light', '☀️ ' + T('Day', 'Siang')], ['dark', '🌙 ' + T('Night', 'Malam')]])}</div>
     <div><span>${T('Calm mode (less motion)', 'Mod tenang (kurang gerakan)')}</span>${seg('calm', [[false, 'Off'], [true, 'On']])}</div>
     <div><span>${T('Buddy', 'Rakan')}</span><span class="row">${Object.keys(BUDDIES).map(k => `<button data-b="${k}" aria-label="${BUDDIES[k].name}" style="width:52px;${S.buddy === k ? 'background:var(--gold);border-radius:12px' : ''}">${buddySVG({ type: k })}</button>`).join('')}</span></div>
+    ${S.check.pre != null || D.levels.some((_, i) => lv(i).quiz) ? `<div><span>${T('Before/after check', 'Semakan awal/akhir')}</span><button class="btn" data-check>📋 ${S.check.post == null ? T('Take the after-check', 'Ambil semakan akhir') : T('See my result', 'Lihat keputusan saya')}</button></div>` : ''}
     <div><span>${T('Erase all progress', 'Padam semua kemajuan')}</span><button class="btn bad" data-reset>${T('Reset', 'Padam')}</button></div></div>`);
   m.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const g = b.closest('[data-g]')?.dataset.g;
     if (g) { let v = b.dataset.v; if (g === 'calm') v = v === 'true'; S[g] = v; save(); applyLook(); redraw(); settings(); }
     else if (b.dataset.b) { S.buddy = b.dataset.b; save(); corner.draw(); redraw(); settings(); }
+    else if ('check' in b.dataset) go('check', { phase: 'post' });
     else if ('reset' in b.dataset) { if (b.dataset.sure) resetAll(); else { b.dataset.sure = 1; b.textContent = T('Click again to erase', 'Klik lagi untuk padam'); } }
   });
   function redraw() { corner.draw(); hud(); nav(); if (!playing) show(screen); }
@@ -144,19 +149,21 @@ on('rank', r => setTimeout(() => {
 function intro() {
   document.body.className = 'intro'; let sel = 'robot';
   const draw = () => {
-    app.innerHTML = `<section class="intro-wrap"><button class="btn lang">${S.lang === 'en' ? 'Bahasa Melayu' : 'English'}</button><h1>Cyber Quest</h1><p class="lead">${T('Choose your study buddy. Then fight monsters and master system and network defense.', 'Pilih rakan belajar anda. Kemudian lawan monster dan kuasai system and network defense.')}</p>
+    app.innerHTML = `<section class="intro-wrap"><button class="btn lang">${S.lang === 'en' ? 'Bahasa Melayu' : 'English'}</button><h1>Cyber Quest</h1><p class="lead">${T('Choose your study buddy. Then build defenses, stop attacks and fight monsters.', 'Pilih rakan belajar anda. Kemudian bina pertahanan, halang serangan dan lawan monster.')}</p>
       <div class="picks">${Object.entries(BUDDIES).map(([k, b]) => `<button class="choice ${k === sel ? 'on' : ''}" data-b="${k}" aria-pressed="${k === sel}">${buddySVG({ type: k, mood: k === sel ? 'happy' : 'idle' })}${b.name}<small>${T(b.en, b.ms)}</small></button>`).join('')}</div>
-      <button class="btn go big" data-start>▶ ${T(`Start with ${BUDDIES[sel].name}`, `Mula dengan ${BUDDIES[sel].name}`)}</button><button class="btn" data-map>${T('See the map first', 'Lihat peta dahulu')}</button></section>`;
+      <button class="btn go big" data-start>▶ ${T(`Start with ${BUDDIES[sel].name}`, `Mula dengan ${BUDDIES[sel].name}`)}</button><button class="btn" data-check>📋 ${T('Take the 1-minute check first', 'Ambil semakan 1 minit dahulu')}</button><button class="link" data-map>${T('Skip to the map', 'Terus ke peta')}</button></section>`;
     $$('[data-b]', app).forEach(b => b.onclick = () => { sel = b.dataset.b; sfx('giggle'); draw(); $(`[data-b=${sel}]`, app).focus(); });
     $('.lang', app).onclick = () => { S.lang = S.lang === 'en' ? 'ms' : 'en'; save(); applyLook(); draw(); };
     const begin = f => () => { S.buddy = sel; save(); corner = new Buddy($('#corner')); sfx('win'); f(); };
-    $('[data-start]', app).onclick = begin(() => show('play', { level: 0, mode: 'memory' }));
+    const firstLab = () => show('play', { level: Math.max(0, D.levels.findIndex(l => l.id === D.firstLab)), mode: 'lab', first: true });
+    $('[data-start]', app).onclick = begin(firstLab);
+    $('[data-check]', app).onclick = begin(() => show('check', { phase: 'pre', then: firstLab }));
     $('[data-map]', app).onclick = begin(() => show('map'));
   };
   draw();
 }
 
-applyLook();
+applyLook(); if (DEMO) document.title += ' (demo)';
 try {
   await loadData();
   if (S.buddy && BUDDIES[S.buddy]) { corner = new Buddy($('#corner')); show('map'); } else intro();

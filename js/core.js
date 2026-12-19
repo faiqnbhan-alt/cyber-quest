@@ -1,4 +1,5 @@
 // Saved progress, language, XP, hearts, streak and spaced repetition.
+import { fresh, freshLevel, migrate } from './save.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15,26 +16,21 @@ export const emit = (e, d) => (subs[e] || []).forEach(f => f(d));
 export const go = (screen, arg) => emit('go', { screen, arg });
 
 /* Save file */
-const KEY = 'cyber-quest-save-v1';
-const fresh = () => ({
-  buddy: null, lang: 'en', theme: 'auto', mute: false, calm: false,
-  xp: 0, coins: 0, hearts: 5, heartAt: 0, streak: { n: 0, last: '', best: 0 },
-  levels: {}, q: {}, terms: {}, own: { hat: ['none'], color: ['classic'], bg: ['meadow'] },
-  wear: { hat: 'none', color: 'classic', bg: 'meadow' }, trophies: {}, stats: { pokes: 0, revenge: 0, caught: 0, perfect: 0, fastMatch: 0 },
-  mega: null, megaBest: null, pos: 0,
-});
+// ?demo=1 opens every level for a video. It uses its own save, so your real progress is safe.
+export const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const KEY = DEMO ? 'cyber-quest-demo' : 'cyber-quest-save-v1'; // the key stays the same; the version is inside (see save.js)
+const store = () => (DEMO ? sessionStorage : localStorage);
 export let S = fresh();
-try {
-  const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-  if (raw) { const f = fresh(); S = { ...f, ...raw, own: { ...f.own, ...raw.own }, wear: { ...f.wear, ...raw.wear }, stats: { ...f.stats, ...raw.stats }, streak: { ...f.streak, ...raw.streak } }; }
-} catch { /* broken or blocked storage: start fresh */ }
+try { S = migrate(JSON.parse(store().getItem(KEY) || 'null')); } catch { /* broken or blocked storage: start fresh */ }
 let storageOk = true;
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { if (storageOk) { storageOk = false; emit('toast', T('This browser blocks saving. Progress will be lost when you close the page.', 'Browser ini menghalang simpanan. Kemajuan akan hilang apabila halaman ditutup.')); } } };
-export const resetAll = () => { try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ } location.reload(); };
+export const save = () => { try { store().setItem(KEY, JSON.stringify(S)); } catch { if (storageOk) { storageOk = false; emit('toast', T('This browser blocks saving. Progress will be lost when you close the page.', 'Browser ini menghalang simpanan. Kemajuan akan hilang apabila halaman ditutup.')); } } };
+export const resetAll = () => { try { store().removeItem(KEY); } catch { /* nothing to remove */ } location.reload(); };
 
 /* Language */
 export const T = (en, ms) => (S.lang === 'ms' ? ms : en);
 export const tr = o => (o ? o[S.lang] || o.en : '');
+// Shows where a fact comes from, so a teacher can check it.
+export const slideTag = o => (o?.slide ? `<span class="slide">Slide ${[o.slide, ...(o.also || [])].join(', ')}</span>` : '');
 
 /* Content */
 export let D = null;
@@ -51,9 +47,10 @@ export async function loadData() {
 }
 
 /* Level progress */
-export const lv = i => (S.levels[D.levels[i].id] ||= { quiz: 0, boss: 0, mem: 0, match: 0 });
-export const unlocked = i => i === 0 || (i < D.levels.length ? lv(i - 1).quiz > 0 || lv(i).quiz > 0 : megaOpen());
-export const megaOpen = () => D.levels.every((_, i) => lv(i).quiz > 0);
+export const lv = i => (S.levels[D.levels[i].id] ||= freshLevel());
+export const bossOpen = i => DEMO || lv(i).quiz > 0;
+export const unlocked = i => DEMO || i === 0 || (i < D.levels.length ? lv(i - 1).quiz > 0 || lv(i).quiz > 0 : megaOpen());
+export const megaOpen = () => DEMO || D.levels.every((_, i) => lv(i).quiz > 0);
 
 /* Ranks */
 export const RANKS = [
@@ -107,3 +104,7 @@ export function learn(id) {
   if (m + 1 === 2) { emit('hatch', TERM[id]); return true; }
   return false;
 }
+
+// Long words get a soft break point, so a label never breaks in the middle of a syllable.
+const SOFT = { classification: 'classi\u00ADfication', vulnerability: 'vulner\u00ADability', configuration: 'configu\u00ADration', management: 'manage\u00ADment', authentication: 'authenti\u00ADcation', containerization: 'container\u00ADization', normalization: 'normal\u00ADization', provisioning: 'provi\u00ADsioning', procurement: 'procure\u00ADment', surveillance: 'surveil\u00ADlance', synchronous: 'synchro\u00ADnous', asynchronous: 'asyn\u00ADchronous', replication: 'repli\u00ADcation', redundancy: 'redun\u00ADdancy', availability: 'avail\u00ADability', jailbreaking: 'jail\u00ADbreaking', maintenance: 'mainte\u00ADnance', obfuscation: 'obfus\u00ADcation' };
+export const breakable = s => esc(s).replace(/[A-Za-z]{11,}/g, w => { const b = SOFT[w.toLowerCase()]; return b ? w[0] + b.slice(1) : w; });

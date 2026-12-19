@@ -1,10 +1,11 @@
 // Monster Quiz, Boss Battle, Revenge, and the final "Recheck all" Mega Boss.
-import { S, D, Q, TERM, T, tr, $, $$, el, esc, shuffle, pick, lv, hearts, loseHeart, MAX_HEARTS, addXP, addCoins, record, learn, revengeList, save, go, emit, unlocked, reduced } from './core.js';
+import { S, D, Q, TERM, T, tr, $, $$, el, esc, shuffle, pick, lv, hearts, loseHeart, MAX_HEARTS, addXP, addCoins, record, learn, revengeList, save, go, emit, unlocked, reduced, slideTag } from './core.js';
 import { monsterSVG, buddySVG, neutralCreature, creatureSVG } from './art.js';
 import { Buddy, look } from './buddy.js';
 import { sfx, confetti, coinRain, modal } from './fx.js';
 import { stars, nextUp } from './map.js';
 import { sortUI, orderUI } from './drag.js';
+import { playWave } from './labs.js';
 
 const XP = { easy: 10, medium: 15, hard: 20 };
 const ORDER = { easy: 0, medium: 1, hard: 2 };
@@ -17,8 +18,14 @@ function choose(level, n) {
   return list.sort((a, b) => ORDER[a.difficulty] - ORDER[b.difficulty]);
 }
 
-export function battle(root, { level, mode }) {
+export function battle(root, { level, mode, hit }) {
   const l = D.levels[level], boss = mode === 'boss';
+  if (boss && hit == null) { // phase 1: the boss attacks the network, and the player defends it in the lab
+    return playWave(root, {
+      level, wave: l.lab.waves[l.lab.boss], boss: true, intro: T(`${l.monster.name} attacks the network!`, `${l.monster.name} menyerang rangkaian!`),
+      onWin: ({ fails }) => { scrollTo(0, 0); battle(root, { level, mode, hit: fails ? 2 : 4 }); },
+    });
+  }
   const main = boss ? shuffle(l.questions) : choose(level, 8);
   const queue = main.map(q => ({ q, rev: !!(S.q[q.id]?.wrong && S.q[q.id].box < 2) }));
   if (!boss) { // up to 2 old mistakes from other levels come back as revenge monsters
@@ -27,7 +34,7 @@ export function battle(root, { level, mode }) {
       .forEach((id, i) => queue.splice(3 + i * 3, 0, { q: Q[id], rev: true }));
   }
   run(root, {
-    queue, boss, art: l.monster.art, name: l.monster.name, taunts: l.monster.taunts, useHearts: true, time: boss ? 30 : 0, level,
+    queue, boss, art: l.monster.art, name: l.monster.name, taunts: l.monster.taunts, useHearts: true, time: boss ? 30 : 0, level, hit: hit || 0,
     title: boss ? 'Boss Battle' : 'Monster Quiz',
     onWin: r => {
       const st = r.wrong === 0 ? 3 : r.wrong <= 2 ? 2 : 1, p = lv(level), first = !p[mode];
@@ -59,7 +66,7 @@ export function megaBattle(root) {
     taunts: [{ en: 'I know every mistake you ever made!', ms: 'Saya tahu setiap kesilapan awak!' }, { en: 'My botnet never sleeps. Do you?', ms: 'Botnet saya tak pernah tidur. Awak?' }],
     onWin: r => {
       const miss = S.mega.missed.length, pct = Math.round((1 - miss / S.mega.total) * 100); S.megaBest = Math.max(S.megaBest || 0, pct); S.mega = null; save(); addCoins(200); addXP(300);
-      victory(root, { ...r, wrong: miss, st: pct >= 90 ? 3 : pct >= 70 ? 2 : 1, art: 'actor', title: T('The network is safe!', 'Rangkaian kini selamat!'), note: T(`You scored ${pct}% in Recheck all.`, `Anda mendapat ${pct}% dalam Semak semua.`) });
+      victory(root, { ...r, wrong: miss, st: pct >= 90 ? 3 : pct >= 70 ? 2 : 1, art: 'actor', check: S.check.post == null, title: T('The network is safe!', 'Rangkaian kini selamat!'), note: T(`You scored ${pct}% in Recheck all.`, `Anda mendapat ${pct}% dalam Semak semua.`) });
     },
   });
 }
@@ -86,7 +93,7 @@ export const rightAnswer = q => q.type === 'choice' ? esc(q.options.find(o => o.
 
 function run(root, cfg) {
   document.body.classList.add('in-battle');
-  const hpMax = cfg.hpMax || cfg.queue.length; let hp = cfg.queue.length, combo = 0, wrong = 0, right = 0, xp0 = S.xp, coins0 = S.coins, cur, timer, ended = false, hinted = false, live = null;
+  const hpMax = cfg.hpMax || cfg.queue.length; let hp = cfg.queue.length - (cfg.hit || 0), combo = 0, wrong = 0, right = 0, xp0 = S.xp, coins0 = S.coins, cur, timer, ended = false, hinted = false, live = null;
   const hatched = []; const tried = new Set();
   root.innerHTML = `<section class="battle ${cfg.boss ? 'boss' : ''}"><div class="arena" data-bg="${S.wear.bg}">${decor(S.wear.bg)}
     <div class="plate"><button class="icon" data-quit aria-label="${T('Leave the battle', 'Keluar dari pertarungan')}">✕</button><div class="hp"><b><span class="fname">${esc(cfg.name)}</span><span class="n"></span></b><div class="bar"><i></i></div></div></div>
@@ -105,7 +112,7 @@ function run(root, cfg) {
   $('.b-btn', foe).onclick = () => { sfx('growl'); anim(foe, 'poked', 600); foeSay(tr(pick(cfg.taunts))); };
   const foeSay = t => { const s = $('.say', foe); s.textContent = t; s.hidden = false; clearTimeout(s._t); s._t = setTimeout(() => { s.hidden = true; }, 3200); };
   const hpBar = () => { const p = Math.max(0, hp / hpMax); $('.hp .bar i', root).style.width = p * 100 + '%'; $('.hp .n', root).textContent = `${Math.max(0, hp)} HP`; if (cfg.art === 'onion') foe.className = foe.className.replace(/ ?peel\d/g, '') + (p <= 0.25 ? ' peel3' : p <= 0.5 ? ' peel2' : p <= 0.75 ? ' peel1' : ''); };
-  hpBar(); setTimeout(() => !ended && foeSay(tr(cfg.taunts[0])), 500);
+  hpBar(); setTimeout(() => !ended && foeSay(cfg.hit ? T(`Ouch! Your defense cost me ${cfg.hit} HP!`, `Aduh! Pertahanan awak buat saya hilang ${cfg.hit} HP!`) : tr(cfg.taunts[0])), 500);
   setTimeout(() => !ended && !S.stats.hintSeen && buddy.say(T('Click me if you need a hint!', 'Klik saya kalau perlukan petunjuk!'), 5000), 3400);
 
   function keys(e) {
@@ -171,7 +178,7 @@ function run(root, cfg) {
     const dead = cfg.useHearts && hearts() === 0, end = ok && (hp <= 0 || !cfg.queue.length), head = pick(ok ? CHEER : OOPS);
     const f = el(`<div class="fb ${ok ? '' : 'no'}" role="alertdialog" aria-label="${ok ? T('Correct', 'Betul') : T('Wrong', 'Salah')}"><div class="fb-in">${buddySVG(look({ mood: ok ? 'happy' : 'sad' }))}<div><h3>${T(head[0], head[1])}</h3>
       ${ok ? '' : `<div class="why n">${explainWrong(q, given)}</div>`}
-      <div class="why y"><p class="tagline">✓ ${T('Right answer', 'Jawapan betul')}: ${rightAnswer(q)}</p><p>${esc(tr(q.explain))}</p></div>
+      <div class="why y"><p class="tagline">✓ ${T('Right answer', 'Jawapan betul')}: ${rightAnswer(q)}</p><p>${esc(tr(q.explain))} ${slideTag(q)}</p></div>
       ${ok ? '' : `<p>${T('This question will come back as a revenge monster. We will be ready!', 'Soalan ini akan kembali sebagai monster balas dendam. Kita akan bersedia!')}</p>`}</div>
       <button class="btn ${ok ? 'go' : 'bad'} big">${dead ? T('Oh no...', 'Alamak...') : end ? T('Finish it!', 'Tamatkan!') : T('Next', 'Seterusnya')}</button></div></div>`);
     document.querySelector('.battle').append(f);
@@ -192,7 +199,7 @@ function run(root, cfg) {
     root.innerHTML = `<section class="result"><h1>${T('The monster won this time', 'Monster menang kali ini')}</h1></section>`;
     const s = $('.result', root), b = new Buddy(s); b.set('sad'); setTimeout(() => b.say(T('It is okay! Let us read, then fight again.', 'Tak apa! Jom baca, kemudian lawan semula.'), 0), 400);
     s.append(el(`<div><p>${T(`You have no hearts. Read the lesson and get all ${MAX_HEARTS} back.`, `Hati anda habis. Baca pelajaran dan dapatkan semula semua ${MAX_HEARTS} hati.`)}</p><div class="row center" style="margin-top:18px"><button class="btn go big" data-l>📖 ${T('Read the lesson', 'Baca pelajaran')}</button><button class="btn" data-m>${T('Back to map', 'Kembali ke peta')}</button></div></div>`));
-    $('[data-l]', s).onclick = () => go('lesson', { level: i, then: () => go(cfg.multi ? 'revenge' : 'play', { level: i, mode: cfg.boss ? 'boss' : 'quiz' }) }); $('[data-m]', s).onclick = () => go('map');
+    $('[data-l]', s).onclick = () => go('lesson', { level: i, then: () => go(cfg.multi ? 'revenge' : 'play', { level: i, mode: cfg.boss ? 'boss' : 'quiz', hit: cfg.hit || undefined }) }); $('[data-m]', s).onclick = () => go('map');
   }
   next();
 }
@@ -215,10 +222,12 @@ export function victory(root, r) {
   s.append(el(`<div><div class="bigstars" role="img" aria-label="${r.st}/3">${[1, 2, 3].map(i => `<span class="${i <= r.st ? 'on' : ''}">★</span>`).join('')}</div>
     ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ''}<div class="tally"><div><b>+${S.xp - r.xp0}</b>XP</div><div><b>+${S.coins - r.coins0}</b>${T('coins', 'syiling')}</div>${r.wrong != null ? `<div><b>${r.wrong}</b>${T('mistakes', 'kesilapan')}</div>` : ''}</div>
     ${r.hatched?.length ? `<p>${T('New in your zoo:', 'Baharu di zoo anda:')}</p><div class="newbies">${[...new Set(r.hatched)].slice(0, 12).map(id => `<div>${creatureSVG(TERM[id].creature, 'happy')}${esc(TERM[id].term)}</div>`).join('')}</div>${r.hatched.length > 12 ? `<p style="margin-bottom:18px">${T(`and ${r.hatched.length - 12} more!`, `dan ${r.hatched.length - 12} lagi!`)}</p>` : ''}` : ''}
-    <div class="row center"><button class="btn go big" data-n></button>${r.again ? `<button class="btn" data-a>↻ ${T('Play again', 'Main lagi')}</button>` : ''}<button class="btn" data-m>🗺️ ${T('Map', 'Peta')}</button></div></div>`));
+    <div class="row center">${r.check ? `<button class="btn gold big" data-c>📋 ${T('Take the after-check', 'Ambil semakan akhir')}</button>` : ''}<button class="btn go big" data-n></button>${r.again ? `<button class="btn" data-a>↻ ${T('Play again', 'Main lagi')}</button>` : ''}<button class="btn" data-m>🗺️ ${T('Map', 'Peta')}</button></div></div>`));
   const nx = nextUp(), nb = $('[data-n]', s);
-  nb.textContent = '▶ ' + { memory: T('Next: meet the creatures', 'Seterusnya: kenali makhluk'), quiz: T('Next: Monster Quiz', 'Seterusnya: Monster Quiz'), boss: T('Next: Boss Battle', 'Seterusnya: Boss Battle'), mega: T('Next: Mega Boss', 'Seterusnya: Mega Boss') }[nx.mode];
-  nb.onclick = () => { if (nx.i != null) { S.pos = nx.i; save(); } nx.mode === 'mega' ? go('mega') : go('play', { level: nx.i, mode: nx.mode }); };
+  nb.textContent = r.toMap ? '🗺️ ' + T('Go to the map', 'Pergi ke peta') : '▶ ' + { lab: T('Next: Defense Lab', 'Seterusnya: Defense Lab'), memory: T('Next: meet the creatures', 'Seterusnya: kenali makhluk'), quiz: T('Next: Monster Quiz', 'Seterusnya: Monster Quiz'), boss: T('Next: Boss Battle', 'Seterusnya: Boss Battle'), mega: T('Next: Mega Boss', 'Seterusnya: Mega Boss') }[nx.mode];
+  nb.onclick = () => { if (r.toMap) return go('map'); if (nx.i != null) { S.pos = nx.i; save(); } nx.mode === 'mega' ? go('mega') : go('play', { level: nx.i, mode: nx.mode }); };
+  if (r.check) $('[data-c]', s).onclick = () => go('check', { phase: 'post' });
+  if (r.toMap) $('[data-m]', s).remove();
   if (r.again) $('[data-a]', s).onclick = () => go('play', r.again);
-  $('[data-m]', s).onclick = () => go('map'); nb.focus({ preventScroll: true }); emit('check');
+  $('[data-m]', s)?.addEventListener('click', () => go('map')); nb.focus({ preventScroll: true }); emit('check');
 }

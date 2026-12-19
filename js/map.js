@@ -10,7 +10,9 @@ export { stars };
 // What should the player do next? Used for the one-tap button.
 export function nextUp() {
   const i = D.levels.findIndex((_, k) => !lv(k).quiz);
-  if (i >= 0) return { i, mode: lv(i).mem ? 'quiz' : 'memory' };
+  if (i >= 0) return { i, mode: !lv(i).lab ? 'lab' : !lv(i).mem ? 'memory' : 'quiz' };
+  const a = D.levels.findIndex((_, k) => !lv(k).lab);
+  if (a >= 0) return { i: a, mode: 'lab' };
   const b = D.levels.findIndex((_, k) => !lv(k).boss);
   if (b >= 0) return { i: b, mode: 'boss' };
   return { mode: 'mega' };
@@ -19,7 +21,7 @@ export function nextUp() {
 let walking = false, ro;
 export function renderMap(root) {
   const N = D.levels.length, nx = nextUp(), rev = revengeList().length;
-  const modeName = { memory: T('Meet the creatures', 'Kenali makhluk'), quiz: 'Monster Quiz', boss: 'Boss Battle', mega: T('Final Mega Boss', 'Mega Boss Terakhir') }[nx.mode];
+  const modeName = { lab: 'Defense Lab', memory: T('Meet the creatures', 'Kenali makhluk'), quiz: 'Monster Quiz', boss: 'Boss Battle', mega: T('Final Mega Boss', 'Mega Boss Terakhir') }[nx.mode];
   root.innerHTML = `<section class="map">
     <header class="sky"><button class="sun" aria-label="${T('Change between day and night', 'Tukar siang dan malam')}"></button>
       <span class="cloud c1">${SCENE.cloud}</span><span class="cloud c2">${SCENE.cloud}</span><span class="cloud c3">${SCENE.cloud}</span>

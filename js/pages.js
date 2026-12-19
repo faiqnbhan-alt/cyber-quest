@@ -1,5 +1,5 @@
 // My Zoo, Shop, Trophy Room, and Review Mistakes.
-import { S, D, Q, TERM, T, tr, $, $$, el, esc, lv, mastery, zooCount, mistakes, revengeList, save, emit, go, liveStreak, rankOf, addCoins } from './core.js';
+import { S, D, Q, TERM, T, tr, $, $$, el, esc, lv, mastery, zooCount, mistakes, revengeList, save, emit, go, liveStreak, rankOf, addCoins, slideTag, breakable } from './core.js';
 import { creatureSVG, eggSVG, trophySVG, HATS, buddySVG, BUDDIES } from './art.js';
 import { Buddy, COLORS, look } from './buddy.js';
 import { sfx, modal, toast, confetti } from './fx.js';
@@ -9,7 +9,7 @@ import { explainWrong, rightAnswer, decor } from './battle.js';
 export function zooPage(root) {
   const total = Object.keys(TERM).length;
   root.innerHTML = `<section class="page"><h1>${T('My Zoo', 'Zoo Saya')}</h1><p class="lead">${T(`You have ${zooCount()} of ${total} creatures. Each egg is a term. Get it right twice to hatch it.`, `Anda ada ${zooCount()} daripada ${total} makhluk. Setiap telur ialah satu istilah. Jawab betul dua kali untuk menetaskannya.`)}</p>
-    ${D.levels.map((l, i) => `<div class="zoo-sec"><h2>${i + 1}. ${esc(l.name)} <span>${l.terms.filter(t => mastery(t.id) >= 2).length}/${l.terms.length}</span></h2><div class="meadow">${l.terms.map(t => { const m = mastery(t.id); return `<button class="pet ${m >= 2 ? 'met' : ''}" data-t="${t.id}">${m >= 2 ? creatureSVG(t.creature) : eggSVG(t.creature.color, m === 1)}<em>${m >= 2 ? esc(t.term) : m ? T('Almost!', 'Hampir!') : '???'}</em></button>`; }).join('')}</div></div>`).join('')}</section>`;
+    ${D.levels.map((l, i) => `<div class="zoo-sec"><h2>${i + 1}. ${esc(l.name)} <span>${l.terms.filter(t => mastery(t.id) >= 2).length}/${l.terms.length}</span></h2><div class="meadow">${l.terms.map(t => { const m = mastery(t.id); return `<button class="pet ${m >= 2 ? 'met' : ''}" data-t="${t.id}">${m >= 2 ? creatureSVG(t.creature) : eggSVG(t.creature.color, m === 1)}<em lang="en">${m >= 2 ? breakable(t.term) : m ? T('Almost!', 'Hampir!') : '???'}</em></button>`; }).join('')}</div></div>`).join('')}</section>`;
   $$('.pet', root).forEach(b => b.onclick = () => card(TERM[b.dataset.t]));
 }
 function card(t) {
@@ -54,9 +54,12 @@ export function shopPage(root) {
 }
 
 /* ---------- Trophies ---------- */
+const labs = () => D.levels.filter((_, i) => lv(i).lab).length;
 const bosses = () => D.levels.filter((_, i) => lv(i).boss).length, quizzes = () => D.levels.filter((_, i) => lv(i).quiz).length;
 const TROPHIES = [
   ['first', '⚔️', 'First Victory', 'Kemenangan Pertama', 'Win one Monster Quiz.', 'Menangi satu Monster Quiz.', () => quizzes() >= 1],
+  ['lab1', '🧪', 'Lab Defender', 'Pembela Makmal', 'Win one Defense Lab.', 'Menangi satu Defense Lab.', () => labs() >= 1],
+  ['laball', '🏰', 'Network Architect', 'Arkitek Rangkaian', 'Win all Defense Labs.', 'Menangi semua Defense Lab.', () => labs() >= D.levels.length],
   ['perfect', '💯', 'No Mistakes', 'Tanpa Silap', 'Win a battle with zero mistakes.', 'Menang tanpa sebarang kesilapan.', () => S.stats.perfect >= 1],
   ['hatch1', '🐣', 'Zoo Keeper', 'Penjaga Zoo', 'Hatch your first creature.', 'Tetaskan makhluk pertama.', () => zooCount() >= 1],
   ['hatch25', '🦁', 'Wild Zoo', 'Zoo Meriah', 'Hatch 25 creatures.', 'Tetaskan 25 makhluk.', () => zooCount() >= 25],
@@ -90,7 +93,7 @@ export function mistakesPage(root) {
   const ids = mistakes(), due = revengeList();
   root.innerHTML = `<section class="page"><h1>${T('Review Mistakes', 'Semak Kesilapan')}</h1>${ids.length ? `<p class="lead">${T('Every question you got wrong is here. Questions you beat come back later to check your memory.', 'Semua soalan yang anda salah ada di sini. Soalan yang sudah dikalahkan akan kembali kemudian untuk menguji ingatan anda.')}</p>
     ${due.length ? `<p style="margin-bottom:18px"><button class="btn bad big" data-go>👹 ${T(`Fight ${Math.min(10, due.length)} revenge monster${due.length > 1 ? 's' : ''}`, `Lawan ${Math.min(10, due.length)} monster balas dendam`)}</button></p>` : ''}
-    ${ids.map(id => { const q = Q[id], r = S.q[id]; return `<article class="miss"><div class="meta"><span>${T('Level', 'Tahap')} ${q.level + 1}: ${esc(D.levels[q.level].name)}</span><span class="state ${r.box ? 'ok' : ''}">${r.box ? `✓ ${T('Beaten', 'Dikalahkan')}${r.box < 4 && r.due > Date.now() ? ', ' + T(`back in ${Math.ceil((r.due - Date.now()) / 864e5)} day(s)`, `kembali dalam ${Math.ceil((r.due - Date.now()) / 864e5)} hari`) : ''}` : T('Still to beat', 'Belum dikalahkan')}</span><span>${T(`Wrong ${r.wrong}×`, `Salah ${r.wrong}×`)}</span></div><h3>${esc(q.question)}</h3><div class="why n">${explainWrong(q, r.answer)}</div><div class="why y"><b>✓ ${rightAnswer(q)}</b><br>${esc(tr(q.explain))}</div></article>`; }).join('')}`
+    ${ids.map(id => { const q = Q[id], r = S.q[id]; return `<article class="miss"><div class="meta"><span>${T('Level', 'Tahap')} ${q.level + 1}: ${esc(D.levels[q.level].name)}</span><span class="state ${r.box ? 'ok' : ''}">${r.box ? `✓ ${T('Beaten', 'Dikalahkan')}${r.box < 4 && r.due > Date.now() ? ', ' + T(`back in ${Math.ceil((r.due - Date.now()) / 864e5)} day(s)`, `kembali dalam ${Math.ceil((r.due - Date.now()) / 864e5)} hari`) : ''}` : T('Still to beat', 'Belum dikalahkan')}</span><span>${T(`Wrong ${r.wrong}×`, `Salah ${r.wrong}×`)}</span></div><h3>${esc(q.question)}</h3><div class="why n">${explainWrong(q, r.answer)}</div><div class="why y"><b>✓ ${rightAnswer(q)}</b><br>${esc(tr(q.explain))} ${slideTag(q)}</div></article>`; }).join('')}`
     : `<div class="empty"><div style="width:150px;margin:0 auto">${buddySVG(look({ mood: 'proud' }))}</div><h2>${T('No mistakes yet', 'Belum ada kesilapan')}</h2><p>${T('When you get a question wrong, it appears here with an explanation.', 'Apabila anda salah menjawab, soalan itu muncul di sini dengan penerangan.')}</p><p style="margin-top:14px"><button class="btn go" data-map>${T('Go to the map', 'Pergi ke peta')}</button></p></div>`}</section>`;
   $('[data-go]', root)?.addEventListener('click', () => go('revenge')); $('[data-map]', root)?.addEventListener('click', () => go('map'));
 }

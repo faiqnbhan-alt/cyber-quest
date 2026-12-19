@@ -1,5 +1,5 @@
 // Practice modes: Memory Zoo, Match Game, and the short lesson.
-import { S, D, T, tr, $, $$, el, esc, shuffle, pick, lv, learn, mastery, addXP, addCoins, refillHearts, touchStreak, save, go, emit, MAX_HEARTS } from './core.js';
+import { S, D, T, tr, $, $$, el, esc, shuffle, pick, lv, learn, mastery, addXP, addCoins, refillHearts, touchStreak, save, go, emit, MAX_HEARTS, slideTag, breakable } from './core.js';
 import { creatureSVG, monsterSVG } from './art.js';
 import { Buddy } from './buddy.js';
 import { sfx, modal, closeModal, coinRain } from './fx.js';
@@ -17,7 +17,7 @@ export function memoryZoo(root, { level }) {
   const l = D.levels[level], met = new Set(), terms = shuffle(l.terms);
   root.innerHTML = `<section class="practice">${head('Memory Zoo', `0/${terms.length}`)}<p class="lead">${T('Click each creature to learn its term. Then play the catch game.', 'Klik setiap makhluk untuk belajar istilahnya. Kemudian main permainan tangkap.')}</p>
     ${coach(`<div class="defbox" aria-live="polite">${esc(tr(l.summary))}<small>${T('Level', 'Tahap')} ${level + 1}: ${esc(l.name)}</small></div>`)}
-    <div class="meadow">${terms.map(t => `<button class="pet" data-t="${t.id}">${creatureSVG(t.creature)}<em>${esc(t.term)}</em></button>`).join('')}</div>
+    <div class="meadow">${terms.map(t => `<button class="pet" data-t="${t.id}">${creatureSVG(t.creature)}<em lang="en">${breakable(t.term)}</em></button>`).join('')}</div>
     <div class="actions"><button class="btn go big" data-catch>🥅 ${T('Play the catch game', 'Main permainan tangkap')}</button></div></section>`;
   const buddy = seat(root);
   $('[data-quit]', root).onclick = () => go('map');
@@ -25,7 +25,7 @@ export function memoryZoo(root, { level }) {
     const t = l.terms.find(t => t.id === b.dataset.t); sfx('giggle'); hop(b);
     met.add(t.id); b.classList.add('met'); if (!$('.tick', b)) b.append(el('<span class="tick">✅</span>'));
     $('.count', root).textContent = `${met.size}/${terms.length}`;
-    $('.defbox', root).innerHTML = `<b>${t.creature.icon} ${esc(t.term)}</b><small style="color:inherit;font-size:18px">${esc(tr(t.def))}</small>`;
+    $('.defbox', root).innerHTML = `<b>${t.creature.icon} ${esc(t.term)}</b><small style="color:inherit;font-size:18px">${esc(tr(t.def))} ${slideTag(t)}</small>`;
     buddy.set('happy', 1200);
     if (met.size === terms.length) $('[data-catch]', root).classList.add('shake');
   });
@@ -44,7 +44,7 @@ function catchGame(root, level) {
     const t = queue.shift(), choices = shuffle([t, ...shuffle(l.terms.filter(x => x.id !== t.id)).slice(0, 5)]);
     $('.count', root).textContent = `${got}/${total}`;
     $('.defbox', root).innerHTML = `${esc(tr(t.def))}<small>${T('Which creature is this? Click it!', 'Makhluk apakah ini? Klik!')}</small>`;
-    const m = $('.meadow', root); m.innerHTML = choices.map(c => `<button class="pet" data-t="${c.id}">${creatureSVG({ ...c.creature, icon: '' })}<em>${esc(c.term)}</em></button>`).join('');
+    const m = $('.meadow', root); m.innerHTML = choices.map(c => `<button class="pet" data-t="${c.id}">${creatureSVG({ ...c.creature, icon: '' })}<em lang="en">${breakable(c.term)}</em></button>`).join('');
     $$('.pet', m).forEach(b => b.onclick = () => {
       if (m.dataset.lock) return;
       const c = l.terms.find(x => x.id === b.dataset.t); note.hidden = false;
@@ -92,7 +92,7 @@ export function lesson(level, then) {
   const m = modal(`<div class="lv-head"><div class="pic" style="width:92px">${monsterSVG(l.monster.art)}</div><div><h2>${esc(l.name)}</h2><p>${esc(tr(l.summary))}</p></div></div><ul class="points" aria-live="polite"></ul><button class="btn go big wide"></button>`);
   const ul = $('.points', m), b = $('.btn', m);
   const step = () => {
-    if (i < l.lesson.length) { ul.append(el(`<li>${esc(tr(l.lesson[i]))}</li>`)); i++; sfx('tap'); b.textContent = i < l.lesson.length ? T(`Got it (${i}/${l.lesson.length})`, `Faham (${i}/${l.lesson.length})`) : `❤️ ${T('Done! Refill my hearts', 'Siap! Isi hati saya')}`; b.scrollIntoView({ block: 'nearest' }); return; }
+    if (i < l.lesson.length) { ul.append(el(`<li>${esc(tr(l.lesson[i]))} ${slideTag(l.lesson[i])}</li>`)); i++; sfx('tap'); b.textContent = i < l.lesson.length ? T(`Got it (${i}/${l.lesson.length})`, `Faham (${i}/${l.lesson.length})`) : `❤️ ${T('Done! Refill my hearts', 'Siap! Isi hati saya')}`; b.scrollIntoView({ block: 'nearest' }); return; }
     refillHearts(); sfx('hatch'); closeModal();
     if (then) return then();
     emit('toast', T(`All ${MAX_HEARTS} hearts are back!`, `Semua ${MAX_HEARTS} hati sudah kembali!`));

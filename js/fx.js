@@ -72,7 +72,7 @@ export function coinRain(host, n = 4, value = 2) {
 
 export function toast(html, icon = '') {
   const t = el(`<div class="toast" role="status">${icon ? `<span class="t-ico">${icon}</span>` : ''}<span>${html}</span></div>`);
-  $('#toasts').append(t); while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+  $('#toasts').append(t); while ($('#toasts').children.length > (innerWidth < 760 ? 1 : 3)) $('#toasts').firstChild.remove();
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 350); }, 3400);
 }
 
