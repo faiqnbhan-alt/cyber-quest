@@ -346,3 +346,4 @@ body.playing:not(.in-battle) #toasts { top: auto; bottom: 14px; }
 @media (max-width: 640px) {
   .bin .tok { flex-direction: column; gap: 1px; width: 100%; padding: 3px 4px 4px; font-size: 13px; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
 }
+@media (max-width: 1000px), (max-height: 700px) { .intro .lang { position: static; display: block; margin: 0 0 10px auto; } }
