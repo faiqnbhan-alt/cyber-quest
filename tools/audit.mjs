@@ -17,7 +17,7 @@ out.push('', '## Simplifications in the labs', '', 'The labs are models. These a
   '- **Defense-in-Depth, "The open leaf".** The slides describe the artichoke with borderless networks. The lab shows one leaf, an employee phone, and protects it with MDM (slide 28) and limiting (slide 16).',
   '- **Physical Security, fences.** The intruder always fails at 2.5 m with a top guard. The slides only promise a limited delay, so the feedback says "delay".',
   '- **Physical Security, scanner.** The curves and the 8% value are example numbers. Slide 40 defines Type I and Type II errors. Slide 136 names the Crossover Error Rate (CER) as a measure of overall accuracy. The slides do not say that the CER is the point where the two rates are equal. That is the standard definition, and the game uses it.',
-  '- **Segmentation, "The worm is inside".** Zero Trust stops the worm at its first move. In real life, it monitors and limits, and it is not one switch.',
+  '- **Segmentation, "The worm is inside".** The board shows the worm stopped at its first move. In real life, Zero Trust is a way to design access and monitoring. It is not one switch, and it does not promise to stop every worm.',
   '- **Services, "The sniffer is listening".** The encrypted text is random characters, not real ciphertext.',
   '- **Resilience, "One link is not enough".** STP is shown as a card. In a real network, it runs on the switches. The 0.5 and 60 minutes are example numbers. Slide 108 says that the change to the new path may not be immediate.',
   '- **Resilience, "Power trouble".** The slides recommend a power system with conditioning in general. The lab uses one conditioning switch for spikes, sags and brownouts.',

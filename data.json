@@ -1441,7 +1441,7 @@
                 "id": "open",
                 "icon": "user",
                 "label": "HR/salary.xlsx",
-                "name": { "en": "Someone from Sales opens the HR file", "ms": "Seseorang dari Jualan membuka fail HR" },
+                "name": { "en": "Someone from Sales tries to open the HR file", "ms": "Seseorang dari Jualan cuba membuka fail HR" },
                 "path": ["who", "os"],
                 "rules": [
                   {
@@ -3583,7 +3583,7 @@
           { "en": "I trust nobody. Not even you, cutie.", "ms": "Saya tak percaya sesiapa. Awak pun tidak, si comel." }
         ]
       },
-      "summary": { "en": "Split the network into zones, so an attacker cannot go everywhere.", "ms": "Bahagikan rangkaian kepada zon supaya penyerang tidak boleh pergi ke mana-mana sahaja." },
+      "summary": { "en": "Split the network into zones, so an attacker cannot go everywhere.", "ms": "Bahagikan rangkaian kepada zon supaya penyerang tidak bebas bergerak ke semua bahagian rangkaian." },
       "lesson": [
         {
           "en": "A VLAN uses logical connections. A LAN uses physical connections.",
@@ -5337,7 +5337,7 @@
                     "when": { "hfile": "prod" },
                     "path": ["net", "edge"],
                     "end": "lost",
-                    "say": { "en": "A honeyfile attracts an attacker, but it has no real information. Put it where the attacker looks.", "ms": "Honeyfile menarik penyerang, tetapi tiada maklumat sebenar. Letak di tempat penyerang mencari." },
+                    "say": { "en": "A honeyfile is a dummy file that attracts an attacker. This attacker is still outside the protected network, so put the file where they can find it.", "ms": "Honeyfile ialah fail palsu yang menarik penyerang. Penyerang ini masih di luar rangkaian dilindungi, jadi letak fail itu di tempat yang boleh dijumpainya." },
                     "slide": 134
                   },
                   {
@@ -5600,7 +5600,7 @@
             { "text": "It gets smaller", "why": { "en": "More devices mean more targets, not fewer.", "ms": "Lebih banyak peranti bermaksud lebih banyak sasaran." } },
             {
               "text": "It stays the same",
-              "why": { "en": "Thousands of new devices need network access, so it changes a lot.", "ms": "Beribu-ribu peranti baharu memerlukan akses rangkaian, jadi perubahannya besar." }
+              "why": { "en": "All 500 new devices need network access, so it changes a lot.", "ms": "Kesemua 500 peranti baharu memerlukan akses rangkaian, jadi perubahannya besar." }
             },
             {
               "text": "It disappears",

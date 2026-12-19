@@ -6,30 +6,30 @@ Source: `reference/Cybersecurity Week 4.pdf` (local only, never committed). PDF 
 ## Phase 1: foundations
 - [x] Read the code, `data.json` and all 140 slides
 - [x] Ignore `reference/`
-- [ ] Save version and migration (`js/save.js`)
-- [ ] `slide` on every question, lesson line and term; `Slide N` in feedback
+- [x] Save version and migration (`js/save.js`)
+- [x] `slide` on every question, lesson line and term; `Slide N` in feedback
 
 ## Phase 2: lab engine and the first four labs
-- [ ] Rules engine with no page code (`js/labrules.js`), so tests can run it
-- [ ] Lab screen: zone, toggle and path boards (`js/labs.js`), icons (`js/labart.js`)
-- [ ] Labs: Defense-in-Depth, Segmentation, Assets, Application Security
-- [ ] First 60 seconds: title, buddy, Lab 1, map
+- [x] Rules engine with no page code (`js/labrules.js`), so tests can run it
+- [x] Lab screen: zone, toggle and path boards (`js/labs.js`), icons (`js/labart.js`)
+- [x] Labs: Defense-in-Depth, Segmentation, Assets, Application Security
+- [x] First 60 seconds: title, buddy, Lab 1, map
 
 ## Phase 3: the other labs
-- [ ] Labs: Services, Physical, Resilience, IoT, Policies, Wireless
-- [ ] Boss Battle phase 1 is the lab
+- [x] Labs: Services, Physical, Resilience, IoT, Policies, Wireless
+- [x] Boss Battle phase 1 is the lab
 
 ## Phase 4: questions and evidence
-- [ ] At least 4 scenario rewrites per level
-- [ ] Before/after check, `Copy my result`, `tools/summarise.mjs`
+- [x] At least 4 scenario rewrites per level
+- [x] Before/after check, `Copy my result`, `tools/summarise.mjs`
 
 ## Phase 5: polish and review
-- [ ] Memory Zoo labels, reduced motion, tap + drag + keyboard
-- [ ] Lecturer review (twice) and screenshot-only review, recorded in `docs/EVIDENCE.md`
-- [ ] README, DOKUMENTASI, CONCEPT_AUDIT, VIDEO_SCRIPT, `?demo=1`
+- [x] Memory Zoo labels, reduced motion, tap + drag + keyboard
+- [x] Lecturer review (twice) and screenshot-only review, recorded in `docs/EVIDENCE.md`
+- [x] README, DOKUMENTASI, CONCEPT_AUDIT, VIDEO_SCRIPT, `?demo=1`
 
 ## Phase 6: final check
-- [ ] `npm test` and `npm run shots` pass; nothing from `reference/` in git
+- [x] `npm test` and `npm run shots` pass; nothing from `reference/` in git
 
 ## For the author to do
 - [ ] Collect real before/after lines from classmates and fill in `docs/DOKUMENTASI.md`
