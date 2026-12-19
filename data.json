@@ -1,0 +1,3039 @@
+{
+  "title": "Cyber Quest",
+  "source": "Cybersecurity Week 4.pdf (Module 11: Understanding Defense, Module 12: System and Network Defense)",
+  "levels": [
+    {
+      "id": "assets",
+      "name": "Assets & Threats",
+      "monster": {
+        "art": "mimic",
+        "name": "Loot Mimic",
+        "taunts": [
+          { "en": "Every chest has a weak lock. Can you find mine?", "ms": "Setiap peti ada kunci yang lemah. Boleh cari kelemahan saya?" },
+          { "en": "Your data looks delicious!", "ms": "Data awak nampak sedap!" }
+        ]
+      },
+      "summary": { "en": "Know what you must protect, where it is weak, and what could hurt it.", "ms": "Kenal pasti apa yang perlu dilindungi, di mana kelemahannya, dan apa yang boleh mengancamnya." },
+      "lesson": [
+        { "en": "First, identify three things: assets, vulnerabilities, and threats.", "ms": "Mula-mula, kenal pasti tiga perkara: asset, vulnerability dan threat." },
+        { "en": "Data is the greatest asset of an organization.", "ms": "Data ialah asset paling berharga bagi organisasi." },
+        { "en": "Classify assets in 4 steps: find the category, find the owner, choose the criteria, then use one schema.", "ms": "Kelaskan asset dalam 4 langkah: tentukan kategori, kenal pasti pemilik, pilih kriteria, kemudian guna satu skema." },
+        { "en": "The asset lifecycle is: procurement, deployment, utilization, maintenance, disposal.", "ms": "Kitaran hayat asset ialah: procurement, deployment, utilization, maintenance, disposal." },
+        { "en": "Using standard hardware makes it faster to replace a broken part.", "ms": "Perkakasan yang standard memudahkan penggantian bahagian yang rosak." }
+      ],
+      "terms": [
+        {
+          "id": "asset",
+          "term": "Asset",
+          "def": { "en": "Anything of value that an organization must protect, such as servers, devices, and data.", "ms": "Apa-apa yang bernilai dan mesti dilindungi oleh organisasi, seperti server, peranti dan data." },
+          "creature": { "shape": "blob", "color": "#FF6B5E", "feature": "ears", "icon": "💎" }
+        },
+        {
+          "id": "vulnerability",
+          "term": "Vulnerability",
+          "def": { "en": "A weakness in a system or its design that a threat actor could exploit.", "ms": "Kelemahan dalam sistem atau reka bentuknya yang boleh dieksploitasi oleh threat actor." },
+          "creature": { "shape": "star", "color": "#2FA8D8", "feature": "fins", "icon": "🕳️" }
+        },
+        {
+          "id": "threat",
+          "term": "Threat",
+          "def": { "en": "Any potential danger to an asset.", "ms": "Apa-apa bahaya yang mungkin menimpa asset." },
+          "creature": { "shape": "cloud", "color": "#9CCB3B", "feature": "antenna", "icon": "⚡" }
+        },
+        {
+          "id": "attacksurface",
+          "term": "Attack surface",
+          "def": { "en": "All the assets that threat actors could target.", "ms": "Semua asset yang boleh menjadi sasaran threat actor." },
+          "creature": { "shape": "drop", "color": "#22B5A5", "feature": "spikes", "icon": "🎯" }
+        },
+        {
+          "id": "assetmgmt",
+          "term": "Asset management",
+          "def": { "en": "Making a list of all assets, then creating and using policies to protect them.", "ms": "Menyenaraikan semua asset, kemudian membina dan melaksanakan polisi untuk melindunginya." },
+          "creature": { "shape": "ghost", "color": "#3DBE8B", "feature": "tuft", "icon": "📋" }
+        },
+        {
+          "id": "classification",
+          "term": "Asset classification",
+          "def": { "en": "Putting an organization's resources into groups based on common characteristics.", "ms": "Mengumpulkan sumber organisasi dalam kumpulan mengikut ciri yang sama." },
+          "creature": { "shape": "bell", "color": "#F277B0", "feature": "horns", "icon": "🗂️" }
+        },
+        {
+          "id": "standards",
+          "term": "Asset standards",
+          "def": { "en": "They name the specific hardware and software products that an organization uses.", "ms": "Menetapkan produk perkakasan dan perisian tertentu yang digunakan oleh organisasi." },
+          "creature": { "shape": "cube", "color": "#4C7DF0", "feature": "bow", "icon": "📐" }
+        },
+        {
+          "id": "procurement",
+          "term": "Procurement",
+          "def": { "en": "The stage where the organization buys the asset and adds it to the inventory.", "ms": "Peringkat apabila organisasi membeli asset dan memasukkannya ke dalam inventori." },
+          "creature": { "shape": "egg", "color": "#FFB627", "feature": "leaf", "icon": "🛒" }
+        },
+        {
+          "id": "deployment",
+          "term": "Deployment",
+          "def": { "en": "The stage where staff assemble, inspect, test, and tag the asset before use.", "ms": "Peringkat apabila staf memasang, memeriksa, menguji dan melabel asset sebelum digunakan." },
+          "creature": { "shape": "blob", "color": "#8E6BE8", "feature": "horns", "icon": "📦" }
+        },
+        {
+          "id": "utilization",
+          "term": "Utilization",
+          "def": { "en": "The longest stage. The asset is in use, checked all the time, and gets upgrades and patches.", "ms": "Peringkat paling lama. Asset digunakan, sentiasa dipantau, dan menerima upgrade serta patch." },
+          "creature": { "shape": "star", "color": "#F28C38", "feature": "bow", "icon": "⏳" }
+        },
+        {
+          "id": "maintenance",
+          "term": "Maintenance",
+          "def": { "en": "The stage that extends an asset's productive life. Staff may modify or upgrade it.", "ms": "Peringkat yang memanjangkan hayat asset. Staf mungkin mengubah suai atau menaik tarafnya." },
+          "creature": { "shape": "cloud", "color": "#FF6B5E", "feature": "leaf", "icon": "🔧" }
+        },
+        {
+          "id": "disposal",
+          "term": "Disposal",
+          "def": { "en": "The last stage. All data must be wiped, and dangerous parts need safe disposal.", "ms": "Peringkat terakhir. Semua data mesti dipadam, dan bahagian berbahaya mesti dilupuskan dengan selamat." },
+          "creature": { "shape": "drop", "color": "#2FA8D8", "feature": "ears", "icon": "♻️" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "assets-01",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "vulnerability",
+          "question": "A server has a design weakness that an attacker could use. What do we call this weakness?",
+          "options": [
+            { "text": "Vulnerability", "correct": true },
+            { "text": "Threat", "term": "threat" },
+            { "text": "Asset", "term": "asset" },
+            { "text": "Attack surface", "term": "attacksurface" }
+          ],
+          "explain": { "en": "A vulnerability is a weakness that someone could exploit.", "ms": "Vulnerability ialah kelemahan yang boleh dieksploitasi." }
+        },
+        {
+          "id": "assets-02",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "asset",
+          "question": "What is the greatest asset of an organization?",
+          "options": [
+            { "text": "Data", "correct": true },
+            { "text": "Servers", "why": { "en": "Servers are assets too, but data is named as the greatest one.", "ms": "Server juga asset, tetapi data dinyatakan sebagai yang paling berharga." } },
+            { "text": "End devices", "why": { "en": "End devices are assets too, but they are not the greatest one.", "ms": "End device juga asset, tetapi bukan yang paling berharga." } },
+            { "text": "Infrastructure devices", "why": { "en": "These are assets too, but data is worth more.", "ms": "Ini juga asset, tetapi data lebih bernilai." } }
+          ],
+          "explain": { "en": "Assets include servers and devices, but the greatest asset is data.", "ms": "Asset termasuk server dan peranti, tetapi asset paling berharga ialah data." }
+        },
+        {
+          "id": "assets-03",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "threat",
+          "question": "Which word means \"any potential danger to an asset\"?",
+          "options": [
+            { "text": "Threat", "correct": true },
+            { "text": "Vulnerability", "term": "vulnerability" },
+            { "text": "Attack surface", "term": "attacksurface" },
+            { "text": "Disposal", "term": "disposal" }
+          ],
+          "explain": { "en": "A threat is the danger. A vulnerability is the weak spot it can use.", "ms": "Threat ialah bahaya itu. Vulnerability ialah titik lemah yang boleh digunakannya." }
+        },
+        {
+          "id": "assets-04",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "assetmgmt",
+          "question": "What is the first job in asset management?",
+          "options": [
+            { "text": "Make an inventory of all assets", "correct": true },
+            { "text": "Write the protection policies", "why": { "en": "Policies come after the inventory. You cannot protect what you have not listed.", "ms": "Polisi dibuat selepas inventori. Kita tidak boleh melindungi apa yang belum disenaraikan." } },
+            { "text": "Wipe all data from old devices", "why": { "en": "That happens in the disposal stage.", "ms": "Itu berlaku pada peringkat disposal." } },
+            { "text": "Upgrade every device", "why": { "en": "Upgrades are part of the utilization and maintenance stages.", "ms": "Upgrade ialah sebahagian daripada peringkat utilization dan maintenance." } }
+          ],
+          "explain": { "en": "Asset management starts with an inventory. Then you build policies and procedures to protect the assets.", "ms": "Asset management bermula dengan inventori. Selepas itu barulah polisi dan prosedur dibina." }
+        },
+        {
+          "id": "assets-05",
+          "type": "order",
+          "difficulty": "medium",
+          "term": "procurement",
+          "question": "Put the asset lifecycle stages in the right order.",
+          "steps": [
+            "Procurement",
+            "Deployment",
+            "Utilization",
+            "Maintenance",
+            "Disposal"
+          ],
+          "explain": { "en": "You buy it, set it up, use it, keep it healthy, and then remove it safely.", "ms": "Beli, pasang, guna, jaga, kemudian lupuskan dengan selamat." }
+        },
+        {
+          "id": "assets-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "utilization",
+          "question": "Which lifecycle stage is the longest?",
+          "options": [
+            { "text": "Utilization", "correct": true },
+            { "text": "Procurement", "term": "procurement" },
+            { "text": "Deployment", "term": "deployment" },
+            { "text": "Disposal", "term": "disposal" }
+          ],
+          "explain": { "en": "Utilization is the longest stage, because this is when the asset is in use.", "ms": "Utilization paling lama kerana pada peringkat inilah asset digunakan." }
+        },
+        {
+          "id": "assets-07",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "deployment",
+          "question": "Staff test a new laptop and put a barcode on it. Which stage is this?",
+          "options": [
+            { "text": "Deployment", "correct": true },
+            { "text": "Procurement", "term": "procurement" },
+            { "text": "Utilization", "term": "utilization" },
+            { "text": "Maintenance", "term": "maintenance" }
+          ],
+          "explain": { "en": "In deployment, the asset is inspected, tested, and tagged. Then it moves from inventory to in-use.", "ms": "Dalam deployment, asset diperiksa, diuji dan dilabel. Kemudian statusnya bertukar daripada inventori kepada sedang digunakan." }
+        },
+        {
+          "id": "assets-08",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "disposal",
+          "question": "Send each job to the right lifecycle stage.",
+          "groups": [
+            {
+              "name": "Procurement",
+              "items": [
+                "Justify the purchase",
+                "Add it to the inventory"
+              ]
+            },
+            {
+              "name": "Utilization",
+              "items": [
+                "Run compliance audits",
+                "Install patch fixes"
+              ]
+            },
+            {
+              "name": "Disposal",
+              "items": [
+                "Wipe all data",
+                "Take it apart for parts"
+              ]
+            }
+          ],
+          "explain": { "en": "Buying is procurement, daily use and checks are utilization, and the safe end is disposal.", "ms": "Pembelian ialah procurement, penggunaan dan pemeriksaan harian ialah utilization, dan penamat yang selamat ialah disposal." }
+        },
+        {
+          "id": "assets-09",
+          "type": "order",
+          "difficulty": "hard",
+          "term": "classification",
+          "question": "Put the 4 asset classification steps in order.",
+          "steps": [
+            "Choose the asset category",
+            "Identify the owner",
+            "Set the criteria",
+            "Implement the schema"
+          ],
+          "explain": { "en": "First the category, then the owner, then the criteria, and last one consistent schema.", "ms": "Mula-mula kategori, kemudian pemilik, kemudian kriteria, dan akhir sekali satu skema yang konsisten." }
+        },
+        {
+          "id": "assets-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "classification",
+          "question": "Which one is NOT a criterion for classifying assets?",
+          "options": [
+            { "text": "Procurement", "correct": true },
+            { "text": "Confidentiality", "why": { "en": "Confidentiality is on the list of criteria.", "ms": "Confidentiality ada dalam senarai kriteria." } },
+            { "text": "Access rights", "why": { "en": "Access rights are on the list of criteria.", "ms": "Access rights ada dalam senarai kriteria." } },
+            { "text": "Destruction", "why": { "en": "Destruction is on the list of criteria.", "ms": "Destruction ada dalam senarai kriteria." } }
+          ],
+          "explain": { "en": "The criteria are confidentiality, value, time, access rights, and destruction. Procurement is a lifecycle stage.", "ms": "Kriterianya ialah confidentiality, value, time, access rights dan destruction. Procurement ialah peringkat kitaran hayat." }
+        },
+        {
+          "id": "assets-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "threat",
+          "question": "An attacker changes the code of an e-banking app and pretends to be a real user to make transactions. Which threat is this?",
+          "options": [
+            { "text": "Phony transactions from an external server", "correct": true },
+            { "text": "Phony transactions with a stolen PIN", "why": { "en": "Here the attacker changed the code. They did not steal a PIN or smart card.", "ms": "Di sini penyerang mengubah kod, bukan mencuri PIN atau smart card." } },
+            { "text": "Internal system compromise", "why": { "en": "That means using exposed e-banking servers to break into an internal bank system.", "ms": "Itu bermaksud menggunakan server e-banking yang terdedah untuk memecah masuk sistem dalaman bank." } },
+            { "text": "Insider attack", "why": { "en": "An insider attack comes from a bank employee who finds a flaw.", "ms": "Insider attack datang daripada pekerja bank yang menemui kelemahan." } }
+          ],
+          "explain": { "en": "The attacker alters the app code and impersonates a legitimate user. Your notes call this \"phony transactions from an external server\".", "ms": "Penyerang mengubah kod aplikasi dan menyamar sebagai pengguna sah. Nota memanggilnya \"phony transactions from an external server\"." }
+        },
+        {
+          "id": "assets-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "standards",
+          "question": "Why is non-standard hardware a problem when something fails?",
+          "options": [
+            { "text": "Staff may struggle to find a replacement part", "correct": true },
+            { "text": "It costs less to maintain", "why": { "en": "It is the opposite. Contracts and inventory cost more.", "ms": "Sebaliknya. Kos kontrak dan inventori meningkat." } },
+            { "text": "Staff need less expertise", "why": { "en": "It is the opposite. Non-standard environments need more expertise.", "ms": "Sebaliknya. Persekitaran yang tidak standard memerlukan lebih banyak kepakaran." } },
+            { "text": "The asset has no owner", "why": { "en": "Finding the owner is a classification step. It is not about standard hardware.", "ms": "Mengenal pasti pemilik ialah langkah classification, bukan isu perkakasan standard." } }
+          ],
+          "explain": { "en": "Fast action keeps access and security. Without standards, finding the right part takes time.", "ms": "Tindakan pantas mengekalkan akses dan keselamatan. Tanpa standard, mencari bahagian yang betul mengambil masa." }
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "name": "Defense-in-Depth",
+      "monster": {
+        "art": "onion",
+        "name": "Onion Ogre",
+        "taunts": [
+          { "en": "Peel me if you can. You will cry first!", "ms": "Kupaslah saya kalau berani. Awak yang menangis dulu!" },
+          { "en": "I have more layers than your homework.", "ms": "Lapisan saya lebih banyak daripada tugasan awak." }
+        ]
+      },
+      "summary": { "en": "Use many different layers, so one failure does not open the whole network.", "ms": "Guna banyak lapisan yang berbeza supaya satu kegagalan tidak mendedahkan seluruh rangkaian." },
+      "lesson": [
+        { "en": "Security layers sit at the network edge, inside the network, and on endpoints.", "ms": "Lapisan keselamatan terletak di pinggir rangkaian, dalam rangkaian, dan pada endpoint." },
+        { "en": "Traffic path: edge router, then firewall, then internal router.", "ms": "Laluan trafik: edge router, kemudian firewall, kemudian internal router." },
+        { "en": "Security onion: the attacker must peel every layer.", "ms": "Security onion: penyerang mesti mengupas setiap lapisan." },
+        { "en": "Security artichoke: the attacker removes only some leaves. Borderless networks caused this change.", "ms": "Security artichoke: penyerang hanya perlu membuang beberapa helai daun. Perubahan ini berpunca daripada borderless network." },
+        { "en": "Five strategies: layering, limiting, diversity, obscurity, simplicity.", "ms": "Lima strategi: layering, limiting, diversity, obscurity, simplicity." }
+      ],
+      "terms": [
+        {
+          "id": "did",
+          "term": "Defense-in-depth",
+          "def": { "en": "Using multiple layers of security at the network edge, within the network, and on endpoints.", "ms": "Menggunakan pelbagai lapisan keselamatan di pinggir rangkaian, dalam rangkaian dan pada endpoint." },
+          "creature": { "shape": "drop", "color": "#3DBE8B", "feature": "horns", "icon": "🧅" }
+        },
+        {
+          "id": "edgerouter",
+          "term": "Edge router",
+          "def": { "en": "The first line of defense. Its rules say which traffic is allowed or denied.", "ms": "Barisan pertahanan pertama. Peraturannya menentukan trafik yang dibenarkan atau ditolak." },
+          "creature": { "shape": "ghost", "color": "#F277B0", "feature": "bow", "icon": "🚪" }
+        },
+        {
+          "id": "firewall",
+          "term": "Firewall",
+          "def": { "en": "The second line of defense. It does extra filtering and tracks the state of connections.", "ms": "Barisan pertahanan kedua. Ia membuat penapisan tambahan dan menjejak keadaan sambungan." },
+          "creature": { "shape": "bell", "color": "#4C7DF0", "feature": "leaf", "icon": "🧱" }
+        },
+        {
+          "id": "introuter",
+          "term": "Internal router",
+          "def": { "en": "Applies final filtering rules before traffic goes to its destination.", "ms": "Mengenakan peraturan penapisan terakhir sebelum trafik sampai ke destinasi." },
+          "creature": { "shape": "cube", "color": "#FFB627", "feature": "ears", "icon": "🛂" }
+        },
+        {
+          "id": "onion",
+          "term": "Security onion",
+          "def": { "en": "An analogy: the attacker must peel away the defenses layer by layer.", "ms": "Satu analogi: penyerang mesti mengupas pertahanan lapis demi lapis." },
+          "creature": { "shape": "egg", "color": "#8E6BE8", "feature": "fins", "icon": "😭" }
+        },
+        {
+          "id": "artichoke",
+          "term": "Security artichoke",
+          "def": { "en": "An analogy: the attacker needs to remove only certain leaves to reach the heart.", "ms": "Satu analogi: penyerang hanya perlu membuang daun tertentu untuk sampai ke tengah." },
+          "creature": { "shape": "blob", "color": "#F28C38", "feature": "antenna", "icon": "🥬" }
+        },
+        {
+          "id": "layering",
+          "term": "Layering",
+          "def": { "en": "Setting up a barrier of multiple defenses that work together to prevent attacks.", "ms": "Membina beberapa lapisan pertahanan yang bekerjasama untuk menghalang serangan." },
+          "creature": { "shape": "star", "color": "#FF6B5E", "feature": "spikes", "icon": "🍰" }
+        },
+        {
+          "id": "limiting",
+          "term": "Limiting",
+          "def": { "en": "Giving each user only the level of access needed to do their job.", "ms": "Memberi setiap pengguna hanya tahap akses yang diperlukan untuk kerjanya." },
+          "creature": { "shape": "cloud", "color": "#2FA8D8", "feature": "tuft", "icon": "🤏" }
+        },
+        {
+          "id": "diversity",
+          "term": "Diversity",
+          "def": { "en": "Using different kinds of layers, so one attack technique does not work on all of them.", "ms": "Menggunakan lapisan yang berbeza supaya satu teknik serangan tidak berkesan pada semuanya." },
+          "creature": { "shape": "drop", "color": "#9CCB3B", "feature": "antenna", "icon": "🌈" }
+        },
+        {
+          "id": "obscurity",
+          "term": "Obscurity",
+          "def": { "en": "Not revealing details such as the server's OS or the type of equipment.", "ms": "Tidak mendedahkan maklumat seperti OS server atau jenis peralatan." },
+          "creature": { "shape": "ghost", "color": "#22B5A5", "feature": "spikes", "icon": "🙈" }
+        },
+        {
+          "id": "simplicity",
+          "term": "Simplicity",
+          "def": { "en": "Keeping security easy to configure, because too much complexity causes mistakes.", "ms": "Memastikan keselamatan mudah dikonfigurasi kerana terlalu rumit boleh menyebabkan kesilapan." },
+          "creature": { "shape": "bell", "color": "#3DBE8B", "feature": "tuft", "icon": "✨" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "depth-01",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "did",
+          "question": "What is defense-in-depth?",
+          "options": [
+            { "text": "Many security layers that work together", "correct": true },
+            { "text": "One very strong firewall", "why": { "en": "A firewall is only one layer. Defense-in-depth uses many.", "ms": "Firewall hanya satu lapisan. Defense-in-depth menggunakan banyak lapisan." } },
+            { "text": "The same tool in every place", "why": { "en": "Layers should be different. If they are the same, one technique breaks them all.", "ms": "Lapisan perlu berbeza. Jika sama, satu teknik boleh menembusi semuanya." } },
+            { "text": "A very complex login process", "why": { "en": "Complexity does not guarantee security.", "ms": "Kerumitan tidak menjamin keselamatan." } }
+          ],
+          "explain": { "en": "It uses multiple layers at the edge, inside the network, and on endpoints.", "ms": "Ia menggunakan pelbagai lapisan di pinggir, dalam rangkaian dan pada endpoint." }
+        },
+        {
+          "id": "depth-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "edgerouter",
+          "question": "Which device is the first line of defense?",
+          "options": [
+            { "text": "Edge router", "correct": true },
+            { "text": "Firewall", "term": "firewall" },
+            { "text": "Internal router", "term": "introuter" },
+            { "text": "IPS", "why": { "en": "An IPS is another device used in the layers, but it is not the first line.", "ms": "IPS ialah peranti lain dalam lapisan, tetapi bukan barisan pertama." } }
+          ],
+          "explain": { "en": "The edge router checks traffic first. Its rules allow or deny traffic.", "ms": "Edge router memeriksa trafik dahulu. Peraturannya membenarkan atau menolak trafik." }
+        },
+        {
+          "id": "depth-03",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "onion",
+          "question": "An attacker must peel away every defense, one by one. Which analogy is this?",
+          "options": [
+            { "text": "Security onion", "correct": true },
+            { "text": "Security artichoke", "term": "artichoke" },
+            { "text": "Simplicity", "term": "simplicity" },
+            { "text": "Obscurity", "term": "obscurity" }
+          ],
+          "explain": { "en": "With an onion, you must go through each layer to reach the target.", "ms": "Seperti bawang, setiap lapisan mesti dilalui untuk sampai ke sasaran." }
+        },
+        {
+          "id": "depth-04",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "firewall",
+          "question": "Which device tracks the state of the connections?",
+          "options": [
+            { "text": "Firewall", "correct": true },
+            { "text": "Edge router", "term": "edgerouter" },
+            { "text": "Internal router", "term": "introuter" },
+            { "text": "Barcode reader", "why": { "en": "Barcodes are for tracking physical assets.", "ms": "Barcode digunakan untuk menjejak asset fizikal." } }
+          ],
+          "explain": { "en": "The firewall is a checkpoint. It filters again and tracks the connection state.", "ms": "Firewall ialah tempat pemeriksaan. Ia menapis sekali lagi dan menjejak keadaan sambungan." }
+        },
+        {
+          "id": "depth-05",
+          "type": "order",
+          "difficulty": "medium",
+          "term": "introuter",
+          "question": "Traffic comes from the Internet to the LAN. Put the stops in order.",
+          "steps": [
+            "Edge router (R1)",
+            "Firewall",
+            "Internal router (R2)",
+            "Destination in the LAN"
+          ],
+          "explain": { "en": "R1 filters first, the firewall filters more, and R2 applies the final rules.", "ms": "R1 menapis dahulu, firewall menapis lagi, dan R2 mengenakan peraturan terakhir." }
+        },
+        {
+          "id": "depth-06",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "artichoke",
+          "question": "Why does the security artichoke help the threat actor?",
+          "options": [
+            { "text": "They need to remove only some leaves", "correct": true },
+            { "text": "They must break every layer", "why": { "en": "That is the security onion.", "ms": "Itu ialah security onion." } },
+            { "text": "The leaves hide no data", "why": { "en": "Each leaf may reveal sensitive data that is not well secured.", "ms": "Setiap daun mungkin mendedahkan data sensitif yang kurang dilindungi." } },
+            { "text": "They start at the heart", "why": { "en": "They chip away at the perimeter first to get to the heart.", "ms": "Mereka mengikis bahagian pinggir dahulu untuk sampai ke tengah." } }
+          ],
+          "explain": { "en": "Attackers do not need every layer now. A few weak leaves can lead to the heart of the enterprise.", "ms": "Penyerang tidak perlu menembusi semua lapisan. Beberapa daun yang lemah sudah cukup untuk sampai ke tengah." }
+        },
+        {
+          "id": "depth-07",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "limiting",
+          "question": "Send each example to the right strategy.",
+          "groups": [
+            {
+              "name": "Limiting",
+              "items": [
+                "Only HR staff can open HR files",
+                "Access matches the job"
+              ]
+            },
+            {
+              "name": "Diversity",
+              "items": [
+                "Each layer works in a different way",
+                "One technique cannot break all layers"
+              ]
+            },
+            {
+              "name": "Obscurity",
+              "items": [
+                "Hide which OS the server runs",
+                "Do not reveal the equipment type"
+              ]
+            }
+          ],
+          "explain": { "en": "Limiting is about access, diversity is about different layers, and obscurity is about hiding details.", "ms": "Limiting berkaitan akses, diversity berkaitan lapisan yang berbeza, dan obscurity berkaitan menyembunyikan maklumat." }
+        },
+        {
+          "id": "depth-08",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "diversity",
+          "question": "All your defense layers are the same. Which strategy is missing?",
+          "options": [
+            { "text": "Diversity", "correct": true },
+            { "text": "Limiting", "term": "limiting" },
+            { "text": "Obscurity", "term": "obscurity" },
+            { "text": "Simplicity", "term": "simplicity" }
+          ],
+          "explain": { "en": "If one layer is broken, the same technique must not work on the others. So the layers must be different.", "ms": "Jika satu lapisan ditembusi, teknik yang sama tidak patut berkesan pada lapisan lain. Jadi lapisan mesti berbeza." }
+        },
+        {
+          "id": "depth-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "simplicity",
+          "question": "Employees make setup mistakes because the process is too complex. Which strategy was ignored?",
+          "options": [
+            { "text": "Simplicity", "correct": true },
+            { "text": "Diversity", "term": "diversity" },
+            { "text": "Layering", "term": "layering" },
+            { "text": "Limiting", "term": "limiting" }
+          ],
+          "explain": { "en": "Complexity does not guarantee security. If people do not understand it, criminals can use the mistakes.", "ms": "Kerumitan tidak menjamin keselamatan. Jika pengguna tidak faham, penjenayah boleh mengambil kesempatan." }
+        },
+        {
+          "id": "depth-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "obscurity",
+          "question": "An error page shows the server's operating system to everyone. Which strategy does this break?",
+          "options": [
+            { "text": "Obscurity", "correct": true },
+            { "text": "Limiting", "term": "limiting" },
+            { "text": "Layering", "term": "layering" },
+            { "text": "Diversity", "term": "diversity" }
+          ],
+          "explain": { "en": "An organization should not reveal which OS a server is running. Criminals can use that information.", "ms": "Organisasi tidak patut mendedahkan OS yang digunakan oleh server. Penjenayah boleh menggunakan maklumat itu." }
+        },
+        {
+          "id": "depth-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "layering",
+          "question": "One safeguard fails in a good layered design. What happens to the other safeguards?",
+          "options": [
+            { "text": "They still work well", "correct": true },
+            { "text": "They all fail too", "why": { "en": "That would be a weak design. Layers should not depend on one safeguard.", "ms": "Itu reka bentuk yang lemah. Lapisan tidak patut bergantung pada satu perlindungan." } },
+            { "text": "They switch off until it is fixed", "why": { "en": "The other layers keep working while one is down.", "ms": "Lapisan lain terus berfungsi walaupun satu gagal." } },
+            { "text": "They become one single layer", "why": { "en": "Layers stay separate and work together.", "ms": "Lapisan kekal berasingan dan bekerjasama." } }
+          ],
+          "explain": { "en": "The failure of one safeguard does not affect how well the others work.", "ms": "Kegagalan satu perlindungan tidak menjejaskan keberkesanan yang lain." }
+        },
+        {
+          "id": "depth-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "artichoke",
+          "question": "What changed the onion analogy into the artichoke analogy?",
+          "options": [
+            { "text": "Borderless networks", "correct": true },
+            { "text": "Longer passwords", "why": { "en": "Passwords are not the reason for this change.", "ms": "Kata laluan bukan punca perubahan ini." } },
+            { "text": "Standard hardware", "why": { "en": "Standard hardware helps with replacements. It did not change the analogy.", "ms": "Perkakasan standard membantu penggantian. Ia tidak mengubah analogi ini." } },
+            { "text": "Stronger firewalls", "why": { "en": "The change helps the attacker, so stronger defense is not the reason.", "ms": "Perubahan ini menguntungkan penyerang, jadi pertahanan yang lebih kuat bukan puncanya." } }
+          ],
+          "explain": { "en": "The networking landscape changed. With borderless networks, attackers do not have to peel every layer.", "ms": "Landskap rangkaian telah berubah. Dengan borderless network, penyerang tidak perlu mengupas setiap lapisan." }
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "name": "Operations & Policies",
+      "monster": {
+        "art": "scroll",
+        "name": "Scroll Worm",
+        "taunts": [
+          { "en": "I have logged every mistake you made.", "ms": "Saya sudah log setiap kesilapan awak." },
+          { "en": "Read page 9,000 of my policy, please!", "ms": "Sila baca muka surat 9,000 polisi saya!" }
+        ]
+      },
+      "summary": { "en": "Keep systems on a known baseline, record events in logs, and set clear rules.", "ms": "Kekalkan sistem pada baseline yang diketahui, rekod peristiwa dalam log, dan tetapkan peraturan yang jelas." },
+      "lesson": [
+        { "en": "A baseline configuration is like a template for similar systems.", "ms": "Baseline configuration ibarat templat untuk sistem yang serupa." },
+        { "en": "Logs need procedures to generate, transmit, store, analyze, and dispose of them.", "ms": "Log memerlukan prosedur untuk dijana, dihantar, disimpan, dianalisis dan dilupuskan." },
+        { "en": "Packet analyzers capture traffic on wired and wireless networks.", "ms": "Packet analyzer menangkap trafik pada rangkaian berwayar dan tanpa wayar." },
+        { "en": "Organizations have company, employee, and security policies.", "ms": "Organisasi mempunyai company policy, employee policy dan security policy." },
+        { "en": "BYOD needs clear rules, updates, backups, and MDM software.", "ms": "BYOD memerlukan peraturan yang jelas, kemas kini, backup dan perisian MDM." }
+      ],
+      "terms": [
+        {
+          "id": "configmgmt",
+          "term": "Configuration management",
+          "def": { "en": "Identifying, controlling, and auditing changes to a system's established baseline.", "ms": "Mengenal pasti, mengawal dan mengaudit perubahan pada baseline sesuatu sistem." },
+          "creature": { "shape": "cube", "color": "#8E6BE8", "feature": "antenna", "icon": "⚙️" }
+        },
+        {
+          "id": "baseline",
+          "term": "Baseline configuration",
+          "def": { "en": "All the settings that give a foundation for similar systems, like a template.", "ms": "Semua tetapan yang menjadi asas bagi sistem serupa, seperti templat." },
+          "creature": { "shape": "egg", "color": "#F28C38", "feature": "spikes", "icon": "📏" }
+        },
+        {
+          "id": "logfile",
+          "term": "Log file",
+          "def": { "en": "A file made of log entries. Each entry has the information about one specific event.", "ms": "Fail yang mengandungi log entry. Setiap entry menyimpan maklumat tentang satu peristiwa." },
+          "creature": { "shape": "blob", "color": "#FF6B5E", "feature": "tuft", "icon": "📜" }
+        },
+        {
+          "id": "oslog",
+          "term": "Operating system logs",
+          "def": { "en": "Records of OS events, such as successful user authentication and usage information.", "ms": "Rekod peristiwa OS, seperti user authentication yang berjaya dan maklumat penggunaan." },
+          "creature": { "shape": "star", "color": "#2FA8D8", "feature": "horns", "icon": "💻" }
+        },
+        {
+          "id": "seclog",
+          "term": "Application security logs",
+          "def": { "en": "Logs made by security software that detects malicious activity.", "ms": "Log yang dihasilkan oleh perisian keselamatan yang mengesan aktiviti berniat jahat." },
+          "creature": { "shape": "cloud", "color": "#9CCB3B", "feature": "bow", "icon": "🚨" }
+        },
+        {
+          "id": "packetanalyzer",
+          "term": "Packet analyzer",
+          "def": { "en": "A tool that intercepts and logs network traffic. It is also called a packet sniffer.", "ms": "Alat yang memintas dan merekod trafik rangkaian. Juga dipanggil packet sniffer." },
+          "creature": { "shape": "drop", "color": "#22B5A5", "feature": "leaf", "icon": "🔍" }
+        },
+        {
+          "id": "companypol",
+          "term": "Company policies",
+          "def": { "en": "Rules of conduct and the responsibilities of employees and employers.", "ms": "Peraturan tingkah laku dan tanggungjawab pekerja serta majikan." },
+          "creature": { "shape": "ghost", "color": "#3DBE8B", "feature": "ears", "icon": "🏢" }
+        },
+        {
+          "id": "employeepol",
+          "term": "Employee policies",
+          "def": { "en": "Policies from human resources about salary, pay schedule, benefits, and vacations.", "ms": "Polisi daripada human resources tentang gaji, jadual bayaran, faedah dan cuti." },
+          "creature": { "shape": "bell", "color": "#F277B0", "feature": "fins", "icon": "🧑‍💼" }
+        },
+        {
+          "id": "securitypol",
+          "term": "Security policies",
+          "def": { "en": "Security objectives, rules of behavior, and system requirements for a company.", "ms": "Objektif keselamatan, peraturan tingkah laku dan keperluan sistem bagi syarikat." },
+          "creature": { "shape": "cube", "color": "#4C7DF0", "feature": "leaf", "icon": "🛡️" }
+        },
+        {
+          "id": "aup",
+          "term": "Acceptable Use Policy (AUP)",
+          "def": { "en": "Says which network applications and uses are acceptable to the organization.", "ms": "Menyatakan aplikasi dan penggunaan rangkaian yang boleh diterima oleh organisasi." },
+          "creature": { "shape": "egg", "color": "#FFB627", "feature": "ears", "icon": "✅" }
+        },
+        {
+          "id": "remotepol",
+          "term": "Remote access policy",
+          "def": { "en": "Says how remote users can access the network and what they can reach.", "ms": "Menyatakan cara remote user mengakses rangkaian dan apa yang boleh dicapai." },
+          "creature": { "shape": "blob", "color": "#8E6BE8", "feature": "fins", "icon": "🏡" }
+        },
+        {
+          "id": "byod",
+          "term": "BYOD",
+          "def": { "en": "Bring Your Own Device: employees use their own mobile devices for company systems.", "ms": "Bring Your Own Device: pekerja menggunakan peranti mudah alih sendiri untuk sistem syarikat." },
+          "creature": { "shape": "star", "color": "#F28C38", "feature": "antenna", "icon": "📱" }
+        },
+        {
+          "id": "mdm",
+          "term": "Mobile Device Management (MDM)",
+          "def": { "en": "Software that lets IT teams apply security settings on all devices that connect to company networks.", "ms": "Perisian yang membolehkan pasukan IT menetapkan keselamatan pada semua peranti yang bersambung ke rangkaian syarikat." },
+          "creature": { "shape": "cloud", "color": "#FF6B5E", "feature": "spikes", "icon": "🎛️" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "policies-01",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "baseline",
+          "question": "What is a baseline configuration like?",
+          "options": [
+            { "text": "A template for similar systems", "correct": true },
+            { "text": "A list of user passwords", "why": { "en": "A baseline holds system settings, not password lists.", "ms": "Baseline mengandungi tetapan sistem, bukan senarai kata laluan." } },
+            { "text": "A copy of yesterday's data", "why": { "en": "That is closer to a backup.", "ms": "Itu lebih kepada backup." } },
+            { "text": "A record of every event", "why": { "en": "That is a log.", "ms": "Itu ialah log." } }
+          ],
+          "explain": { "en": "It includes the settings that form the foundation for all similar systems.", "ms": "Ia mengandungi tetapan yang menjadi asas bagi semua sistem yang serupa." }
+        },
+        {
+          "id": "policies-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "packetanalyzer",
+          "question": "What is another name for a packet sniffer?",
+          "options": [
+            { "text": "Packet analyzer", "correct": true },
+            { "text": "Log file", "term": "logfile" },
+            { "text": "Mobile Device Management (MDM)", "term": "mdm" },
+            { "text": "Baseline configuration", "term": "baseline" }
+          ],
+          "explain": { "en": "Both names mean a tool that intercepts and logs network traffic.", "ms": "Kedua-dua nama merujuk alat yang memintas dan merekod trafik rangkaian." }
+        },
+        {
+          "id": "policies-03",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "aup",
+          "question": "Which policy says which network uses are acceptable?",
+          "options": [
+            { "text": "Acceptable Use Policy (AUP)", "correct": true },
+            { "text": "Remote access policy", "term": "remotepol" },
+            { "text": "Employee policy", "term": "employeepol" },
+            { "text": "Password policy", "why": { "en": "A password policy sets minimum requirements for passwords and regular changes.", "ms": "Password policy menetapkan keperluan minimum kata laluan dan pertukaran berkala." } }
+          ],
+          "explain": { "en": "The AUP identifies the applications and uses that are acceptable to the organization.", "ms": "AUP mengenal pasti aplikasi dan penggunaan yang boleh diterima oleh organisasi." }
+        },
+        {
+          "id": "policies-04",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "oslog",
+          "question": "Which log records a successful user authentication?",
+          "options": [
+            { "text": "Operating system log", "correct": true },
+            { "text": "Application security log", "term": "seclog" },
+            { "text": "Network map", "why": { "en": "A network map is a configuration document, not a log.", "ms": "Network map ialah dokumen konfigurasi, bukan log." } },
+            { "text": "IP schema", "why": { "en": "An IP schema tracks IP addresses. It does not record events.", "ms": "IP schema menjejak alamat IP. Ia tidak merekod peristiwa." } }
+          ],
+          "explain": { "en": "OS logs record client requests and server responses, such as successful user authentications.", "ms": "Log OS merekod client request dan server response, seperti user authentication yang berjaya." }
+        },
+        {
+          "id": "policies-05",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "companypol",
+          "question": "Send each topic to the right policy.",
+          "groups": [
+            {
+              "name": "Company policy",
+              "items": [
+                "Rules of conduct",
+                "Protects workers' rights"
+              ]
+            },
+            {
+              "name": "Employee policy",
+              "items": [
+                "Salary and benefits",
+                "Work schedule and vacations"
+              ]
+            },
+            {
+              "name": "Security policy",
+              "items": [
+                "Security objectives",
+                "System requirements"
+              ]
+            }
+          ],
+          "explain": { "en": "Company policies set conduct, employee policies cover pay and work, and security policies protect systems.", "ms": "Company policy menetapkan tingkah laku, employee policy merangkumi gaji dan kerja, dan security policy melindungi sistem." }
+        },
+        {
+          "id": "policies-06",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "mdm",
+          "question": "IT wants to apply security settings to every phone on the company network. What should they use?",
+          "options": [
+            { "text": "MDM software", "correct": true },
+            { "text": "Packet analyzer", "term": "packetanalyzer" },
+            { "text": "Log file", "term": "logfile" },
+            { "text": "Acceptable Use Policy", "term": "aup" }
+          ],
+          "explain": { "en": "MDM lets IT teams implement security settings and software configurations on all connected devices.", "ms": "MDM membolehkan pasukan IT melaksanakan tetapan keselamatan dan konfigurasi perisian pada semua peranti yang bersambung." }
+        },
+        {
+          "id": "policies-07",
+          "type": "order",
+          "difficulty": "medium",
+          "term": "logfile",
+          "question": "Follow a log from its birth to its end. Put the steps in order.",
+          "steps": [
+            "Generate the log file",
+            "Transmit the log file",
+            "Store the log file",
+            "Analyze the log data",
+            "Dispose of the log data"
+          ],
+          "explain": { "en": "Log management covers the full life of a log: generate, transmit, store, analyze, dispose.", "ms": "Pengurusan log merangkumi seluruh hayat log: jana, hantar, simpan, analisis, lupus." }
+        },
+        {
+          "id": "policies-08",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "byod",
+          "question": "You use your own phone for work. You are not using Bluetooth now. What is the best practice?",
+          "options": [
+            { "text": "Turn Bluetooth off", "correct": true },
+            { "text": "Leave it on to save time", "why": { "en": "Wireless connections should be off when you do not use them.", "ms": "Sambungan tanpa wayar perlu dimatikan apabila tidak digunakan." } },
+            { "text": "Connect to any open network", "why": { "en": "You should connect only to trusted networks.", "ms": "Anda hanya patut bersambung ke rangkaian yang dipercayai." } },
+            { "text": "Use one password everywhere", "why": { "en": "Each device and account needs a unique password.", "ms": "Setiap peranti dan akaun memerlukan kata laluan yang unik." } }
+          ],
+          "explain": { "en": "Turn off Wi-Fi and Bluetooth when they are not in use.", "ms": "Matikan Wi-Fi dan Bluetooth apabila tidak digunakan." }
+        },
+        {
+          "id": "policies-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "packetanalyzer",
+          "question": "What can a packet analyzer do?",
+          "options": [
+            { "text": "Detect network intrusion attempts", "correct": true },
+            { "text": "Assign IP addresses", "why": { "en": "A DHCP server does that.", "ms": "Itu tugas DHCP server." } },
+            { "text": "Set work schedules", "why": { "en": "Employee policies cover work schedules.", "ms": "Jadual kerja terletak dalam employee policy." } },
+            { "text": "Wipe a lost phone", "why": { "en": "Remote wipe does that. A packet analyzer only looks at traffic.", "ms": "Itu fungsi remote wipe. Packet analyzer hanya memeriksa trafik." } }
+          ],
+          "explain": { "en": "It also logs traffic, analyzes network problems, detects misuse, and helps isolate exploited systems.", "ms": "Ia juga merekod trafik, menganalisis masalah rangkaian, mengesan penyalahgunaan dan membantu mengasingkan sistem yang dieksploitasi." }
+        },
+        {
+          "id": "policies-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "securitypol",
+          "question": "The network shows behavior that breaks the business policy baseline. What could this mean?",
+          "options": [
+            { "text": "A security breach may have happened", "correct": true },
+            { "text": "The policy must be deleted", "why": { "en": "The policy did its job. It helped you notice a problem.", "ms": "Polisi itu berfungsi. Ia membantu anda mengesan masalah." } },
+            { "text": "The log files are full", "why": { "en": "Full logs are a storage matter. This is about behavior on the network.", "ms": "Log penuh ialah isu storan. Ini berkaitan tingkah laku dalam rangkaian." } },
+            { "text": "The network is working normally", "why": { "en": "The baseline shows normal behavior, so breaking it is not normal.", "ms": "Baseline menunjukkan tingkah laku normal, jadi pelanggarannya tidak normal." } }
+          ],
+          "explain": { "en": "Policies set a baseline of correct behavior. Breaking it can be a sign of a breach.", "ms": "Polisi menetapkan baseline tingkah laku yang betul. Pelanggaran mungkin tanda berlakunya breach." }
+        },
+        {
+          "id": "policies-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "configmgmt",
+          "question": "Which action does NOT help to create a secure OS?",
+          "options": [
+            { "text": "Keep the default account names", "correct": true },
+            { "text": "Configure log files with auditing", "why": { "en": "This is one of the ways to harden an OS.", "ms": "Ini salah satu cara untuk harden OS." } },
+            { "text": "Use file-level access control", "why": { "en": "This is one of the ways to harden an OS.", "ms": "Ini salah satu cara untuk harden OS." } },
+            { "text": "Implement account policies", "why": { "en": "This is one of the ways to harden an OS.", "ms": "Ini salah satu cara untuk harden OS." } }
+          ],
+          "explain": { "en": "Default account names and passwords should be changed. Keeping them is a risk.", "ms": "Nama akaun dan kata laluan default perlu ditukar. Mengekalkannya adalah berisiko." }
+        },
+        {
+          "id": "policies-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "securitypol",
+          "question": "What does a comprehensive security policy give to the security staff?",
+          "options": [
+            { "text": "The backing of management", "correct": true },
+            { "text": "A better salary", "why": { "en": "Salary is part of employee policies.", "ms": "Gaji ialah sebahagian daripada employee policy." } },
+            { "text": "Freedom from audits", "why": { "en": "It is the opposite. The policy gives a baseline for audits.", "ms": "Sebaliknya. Polisi menyediakan baseline untuk audit." } },
+            { "text": "A list of network bugs", "why": { "en": "A policy sets rules and requirements. It is not a bug list.", "ms": "Polisi menetapkan peraturan dan keperluan. Ia bukan senarai pepijat." } }
+          ],
+          "explain": { "en": "A security policy also shows commitment, sets expected behavior, and defines legal consequences.", "ms": "Security policy juga menunjukkan komitmen, menetapkan tingkah laku yang dijangka dan menentukan akibat undang-undang." }
+        }
+      ]
+    },
+    {
+      "id": "physical",
+      "name": "Physical Security",
+      "monster": {
+        "art": "crab",
+        "name": "Padlock Crab",
+        "taunts": [
+          { "en": "Snip snip! Nobody passes my gate.", "ms": "Snip snip! Tiada siapa boleh melepasi pagar saya." },
+          { "en": "Show me your fingerprint. I only have claws!", "ms": "Tunjukkan cap jari awak. Saya cuma ada sepit!" }
+        ]
+      },
+      "summary": { "en": "Fences, guards, cameras, and biometrics protect the real equipment.", "ms": "Pagar, pengawal, kamera dan biometrics melindungi peralatan sebenar." },
+      "lesson": [
+        { "en": "Fence height matters: 1 m, 2 m, and 2.5 m give different protection.", "ms": "Ketinggian pagar penting: 1 m, 2 m dan 2.5 m memberi perlindungan berbeza." },
+        { "en": "Biometrics use the body or behavior, such as a fingerprint, iris, or voice.", "ms": "Biometrics menggunakan badan atau tingkah laku, seperti cap jari, iris atau suara." },
+        { "en": "Type I error: a real user is rejected. Type II error: an imposter is accepted.", "ms": "Type I error: pengguna sah ditolak. Type II error: penyamar diterima." },
+        { "en": "Guards can adapt. Cameras can record for long periods.", "ms": "Pengawal boleh menyesuaikan diri. Kamera boleh merakam untuk tempoh yang lama." },
+        { "en": "RFID tags do not need line-of-sight, and many can be read at a time.", "ms": "RFID tag tidak memerlukan line-of-sight, dan banyak tag boleh dibaca serentak." }
+      ],
+      "terms": [
+        {
+          "id": "fence",
+          "term": "Fence",
+          "def": { "en": "A barrier that encloses secure areas and marks boundaries.", "ms": "Penghalang yang mengelilingi kawasan selamat dan menandakan sempadan." },
+          "creature": { "shape": "star", "color": "#9CCB3B", "feature": "leaf", "icon": "🚧" }
+        },
+        {
+          "id": "bollard",
+          "term": "Bollards",
+          "def": { "en": "Short posts that stop vehicle intrusions.", "ms": "Tiang pendek yang menghalang pencerobohan kenderaan." },
+          "creature": { "shape": "cloud", "color": "#22B5A5", "feature": "ears", "icon": "🛑" }
+        },
+        {
+          "id": "topguard",
+          "term": "Top guard",
+          "def": { "en": "Barbed wire or concertina wire on a fence in a high-security area.", "ms": "Kawat berduri atau concertina wire pada pagar di kawasan keselamatan tinggi." },
+          "creature": { "shape": "drop", "color": "#3DBE8B", "feature": "fins", "icon": "🌵" }
+        },
+        {
+          "id": "biometrics",
+          "term": "Biometrics",
+          "def": { "en": "Physiological or behavioral characteristics of a person, used to identify them.", "ms": "Ciri fisiologi atau tingkah laku seseorang yang digunakan untuk mengenal pastinya." },
+          "creature": { "shape": "ghost", "color": "#F277B0", "feature": "antenna", "icon": "👁️" }
+        },
+        {
+          "id": "type1",
+          "term": "False rejection (Type I)",
+          "def": { "en": "The system rejects a person who should be allowed in.", "ms": "Sistem menolak orang yang sepatutnya dibenarkan masuk." },
+          "creature": { "shape": "bell", "color": "#4C7DF0", "feature": "spikes", "icon": "😤" }
+        },
+        {
+          "id": "type2",
+          "term": "False acceptance (Type II)",
+          "def": { "en": "The system accepts a person who should not be allowed in.", "ms": "Sistem menerima orang yang tidak sepatutnya dibenarkan masuk." },
+          "creature": { "shape": "cube", "color": "#FFB627", "feature": "tuft", "icon": "🥸" }
+        },
+        {
+          "id": "cer",
+          "term": "Crossover Error Rate (CER)",
+          "def": { "en": "The most common metric for the overall accuracy of a biometric system.", "ms": "Metrik paling biasa untuk ketepatan keseluruhan sistem biometrics." },
+          "creature": { "shape": "egg", "color": "#8E6BE8", "feature": "horns", "icon": "📊" }
+        },
+        {
+          "id": "video",
+          "term": "Video surveillance",
+          "def": { "en": "Cameras that can monitor empty areas and record for long periods.", "ms": "Kamera yang boleh memantau kawasan kosong dan merakam untuk tempoh yang lama." },
+          "creature": { "shape": "blob", "color": "#F28C38", "feature": "bow", "icon": "📹" }
+        },
+        {
+          "id": "guards",
+          "term": "Security guards",
+          "def": { "en": "People who control access, adapt to situations, and decide on the spot.", "ms": "Orang yang mengawal akses, menyesuaikan diri dengan keadaan dan membuat keputusan serta-merta." },
+          "creature": { "shape": "star", "color": "#FF6B5E", "feature": "tuft", "icon": "💂" }
+        },
+        {
+          "id": "rfid",
+          "term": "RFID asset tags",
+          "def": { "en": "Tags that track assets leaving a secure area. They do not need to be visible.", "ms": "Tag yang menjejak asset yang keluar dari kawasan selamat. Ia tidak perlu kelihatan." },
+          "creature": { "shape": "cloud", "color": "#2FA8D8", "feature": "horns", "icon": "🏷️" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "physical-01",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "bollard",
+          "question": "Which short posts stop vehicles from driving in?",
+          "options": [
+            { "text": "Bollards", "correct": true },
+            { "text": "Fence", "term": "fence" },
+            { "text": "Top guard", "term": "topguard" },
+            { "text": "RFID asset tags", "term": "rfid" }
+          ],
+          "explain": { "en": "Bollards are short posts used to stop vehicle intrusions.", "ms": "Bollard ialah tiang pendek yang menghalang pencerobohan kenderaan." }
+        },
+        {
+          "id": "physical-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "biometrics",
+          "question": "Which one can a biometric system measure?",
+          "options": [
+            { "text": "Iris", "correct": true },
+            { "text": "Password", "why": { "en": "A password is not a feature of your body or behavior.", "ms": "Kata laluan bukan ciri badan atau tingkah laku anda." } },
+            { "text": "Smart card", "why": { "en": "A smart card is an object, not a personal characteristic.", "ms": "Smart card ialah objek, bukan ciri peribadi." } },
+            { "text": "RFID tag", "why": { "en": "An RFID tag tracks assets, not body features.", "ms": "RFID tag menjejak asset, bukan ciri badan." } }
+          ],
+          "explain": { "en": "Biometrics can use the face, fingerprint, hand geometry, iris, retina, signature, and voice.", "ms": "Biometrics boleh menggunakan wajah, cap jari, hand geometry, iris, retina, tandatangan dan suara." }
+        },
+        {
+          "id": "physical-03",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "topguard",
+          "question": "A high-security area needs barbed wire on its fence. What is this called?",
+          "options": [
+            { "text": "Top guard", "correct": true },
+            { "text": "Bollards", "term": "bollard" },
+            { "text": "Security guards", "term": "guards" },
+            { "text": "Biometrics", "term": "biometrics" }
+          ],
+          "explain": { "en": "High-security areas often need a top guard, such as barbed wire or concertina wire.", "ms": "Kawasan keselamatan tinggi sering memerlukan top guard seperti kawat berduri atau concertina wire." }
+        },
+        {
+          "id": "physical-04",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "fence",
+          "question": "Match each fence height with its effect.",
+          "groups": [
+            {
+              "name": "Only deters casual trespassers",
+              "items": [
+                "1 meter"
+              ]
+            },
+            {
+              "name": "Too high for casual trespassers to climb",
+              "items": [
+                "2 meters"
+              ]
+            },
+            {
+              "name": "Slows a determined intruder a little",
+              "items": [
+                "2.5 meters"
+              ]
+            }
+          ],
+          "explain": { "en": "Higher fences do more. But even 2.5 meters gives only a limited delay to a determined intruder.", "ms": "Pagar lebih tinggi lebih berkesan. Namun 2.5 meter pun hanya melambatkan penceroboh yang nekad buat seketika." }
+        },
+        {
+          "id": "physical-05",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "biometrics",
+          "question": "What is the most important factor when you choose a biometric system?",
+          "options": [
+            { "text": "Accuracy", "correct": true },
+            { "text": "Speed", "why": { "en": "Speed is a factor, but accuracy is the most important.", "ms": "Kelajuan ialah satu faktor, tetapi ketepatan paling penting." } },
+            { "text": "Enrollment time", "why": { "en": "Enrollment time is a factor, but accuracy is the most important.", "ms": "Enrollment time ialah satu faktor, tetapi ketepatan paling penting." } },
+            { "text": "User acceptability", "why": { "en": "This is a factor, but accuracy is the most important.", "ms": "Ini satu faktor, tetapi ketepatan paling penting." } }
+          ],
+          "explain": { "en": "Accuracy is the most important factor. It is shown as error types and rates.", "ms": "Ketepatan ialah faktor paling penting. Ia dinyatakan melalui jenis dan kadar ralat." }
+        },
+        {
+          "id": "physical-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "type1",
+          "question": "A fingerprint reader refuses a real employee. What is this error?",
+          "options": [
+            { "text": "False rejection (Type I)", "correct": true },
+            { "text": "False acceptance (Type II)", "term": "type2" },
+            { "text": "Crossover Error Rate (CER)", "term": "cer" },
+            { "text": "Counterfeiting", "why": { "en": "Counterfeiting means faking a biometric. Here the user is real.", "ms": "Counterfeiting bermaksud memalsukan biometrics. Di sini pengguna itu sah." } }
+          ],
+          "explain": { "en": "A Type I error rejects a real user. In retail or banking, this can lose a sale.", "ms": "Type I error menolak pengguna sah. Dalam runcit atau perbankan, ini boleh menyebabkan kehilangan jualan." }
+        },
+        {
+          "id": "physical-07",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "guards",
+          "question": "What is the main benefit of security guards over automated systems?",
+          "options": [
+            { "text": "They adapt and decide on the spot", "correct": true },
+            { "text": "They never make mistakes", "why": { "en": "Human error is a risk with guards.", "ms": "Human error ialah satu risiko apabila menggunakan pengawal." } },
+            { "text": "They cost very little", "why": { "en": "Cost is a disadvantage of guards.", "ms": "Kos ialah satu kelemahan menggunakan pengawal." } },
+            { "text": "They record high volumes of traffic", "why": { "en": "Guards cannot monitor and record high volumes of traffic.", "ms": "Pengawal tidak mampu memantau dan merekod trafik yang banyak." } }
+          ],
+          "explain": { "en": "Guards can learn, notice different situations, and make decisions at once.", "ms": "Pengawal boleh belajar, mengenali situasi berbeza dan membuat keputusan serta-merta." }
+        },
+        {
+          "id": "physical-08",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "rfid",
+          "question": "How is an RFID tag better than a barcode?",
+          "options": [
+            { "text": "It does not need line-of-sight", "correct": true },
+            { "text": "It must be openly displayed", "why": { "en": "That is true for barcodes, not for RFID tags.", "ms": "Itu benar untuk barcode, bukan RFID tag." } },
+            { "text": "Only one can be read at a time", "why": { "en": "New RFID systems can read multiple tags at the same time.", "ms": "Sistem RFID baharu boleh membaca banyak tag serentak." } },
+            { "text": "A guard must type the code", "why": { "en": "A reader scans the tag. Nobody needs to type it.", "ms": "Reader mengimbas tag. Tiada siapa perlu menaipnya." } }
+          ],
+          "explain": { "en": "RFID readers can scan tags that are hidden, and many tags at once.", "ms": "RFID reader boleh mengimbas tag yang tersembunyi, dan banyak tag serentak." }
+        },
+        {
+          "id": "physical-09",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "video",
+          "question": "Who does it best? Send each job to the right control.",
+          "groups": [
+            {
+              "name": "Guards",
+              "items": [
+                "Decide on the spot",
+                "Adapt to a new situation"
+              ]
+            },
+            {
+              "name": "Video surveillance",
+              "items": [
+                "Record for long periods",
+                "Link to motion detection"
+              ]
+            },
+            {
+              "name": "RFID tags",
+              "items": [
+                "Track an asset that leaves the area"
+              ]
+            }
+          ],
+          "explain": { "en": "Guards think, cameras record, and RFID tags follow assets.", "ms": "Pengawal berfikir, kamera merakam, dan RFID tag menjejak asset." }
+        },
+        {
+          "id": "physical-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "type2",
+          "question": "Why is a Type II error normally the most important biometric error?",
+          "options": [
+            { "text": "It lets in people who should stay out", "correct": true },
+            { "text": "It can lose a sale to a real customer", "why": { "en": "That is a problem of Type I errors (false rejection).", "ms": "Itu masalah Type I error (false rejection)." } },
+            { "text": "It makes the scan slower", "why": { "en": "Speed is a separate factor. It is not an error type.", "ms": "Kelajuan ialah faktor berasingan, bukan jenis ralat." } },
+            { "text": "It needs more data storage", "why": { "en": "Storage is a separate factor. It is not an error type.", "ms": "Storan ialah faktor berasingan, bukan jenis ralat." } }
+          ],
+          "explain": { "en": "False acceptance means a cybercriminal could gain access.", "ms": "False acceptance bermaksud penjenayah siber mungkin mendapat akses." }
+        },
+        {
+          "id": "physical-11",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "hard",
+          "term": "cer",
+          "question": "Which metric describes the overall accuracy of a biometric system?",
+          "options": [
+            { "text": "Crossover Error Rate (CER)", "correct": true },
+            { "text": "False rejection (Type I)", "term": "type1" },
+            { "text": "False acceptance (Type II)", "term": "type2" },
+            { "text": "Enrollment time", "why": { "en": "This is how long it takes to register. It is not an accuracy metric.", "ms": "Ini tempoh untuk mendaftar, bukan metrik ketepatan." } }
+          ],
+          "explain": { "en": "CER is the most common metric for overall accuracy.", "ms": "CER ialah metrik paling biasa untuk ketepatan keseluruhan." }
+        },
+        {
+          "id": "physical-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "fence",
+          "question": "Why should cars never be parked near a security fence?",
+          "options": [
+            { "text": "An intruder could use the car to climb over", "correct": true },
+            { "text": "The car blocks the RFID reader", "why": { "en": "RFID does not need line-of-sight, and this is not the reason.", "ms": "RFID tidak memerlukan line-of-sight, dan ini bukan sebabnya." } },
+            { "text": "The bollards need that space", "why": { "en": "Bollards stop vehicles from entering. They are not the reason here.", "ms": "Bollard menghalang kenderaan masuk. Ia bukan sebab di sini." } },
+            { "text": "Local rules ban all fences", "why": { "en": "Local regulations may restrict the fence type. They do not ban all fences.", "ms": "Peraturan tempatan mungkin mengehadkan jenis pagar, bukan melarang semua pagar." } }
+          ],
+          "explain": { "en": "A car near the fence could help an intruder climb over, or it could damage the fence.", "ms": "Kereta berhampiran pagar boleh membantu penceroboh memanjat, atau merosakkan pagar." }
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "name": "Application Security",
+      "monster": {
+        "art": "beetle",
+        "name": "Code Beetle",
+        "taunts": [
+          { "en": "I am not a bug. I am a feature!", "ms": "Saya bukan bug. Saya feature!" },
+          { "en": "Did you validate that input? No? Yum!", "ms": "Dah validate input itu? Belum? Sedapnya!" }
+        ]
+      },
+      "summary": { "en": "Build, test, and check software safely at every stage.", "ms": "Bina, uji dan semak perisian dengan selamat pada setiap peringkat." },
+      "lesson": [
+        { "en": "Write code in development, check it in staging, then deploy to production.", "ms": "Tulis kod dalam development, semak dalam staging, kemudian deploy ke production." },
+        { "en": "Obfuscation uses random characters. Camouflage uses realistic fake data.", "ms": "Obfuscation menggunakan aksara rawak. Camouflage menggunakan data palsu yang realistik." },
+        { "en": "Validation rules check size, format, consistency, range, and check digit.", "ms": "Validation rule menyemak size, format, consistency, range dan check digit." },
+        { "en": "If two checksums are equal, the data is valid.", "ms": "Jika dua checksum sama, data itu sah." },
+        { "en": "Code signing proves who wrote the software and that it has not changed.", "ms": "Code signing membuktikan siapa penulis perisian dan bahawa ia tidak berubah." }
+      ],
+      "terms": [
+        {
+          "id": "sandbox",
+          "term": "Sandbox environment",
+          "def": { "en": "A place where developers work so that code is not overwritten while they develop it.", "ms": "Tempat developer bekerja supaya kod tidak ditulis ganti semasa pembangunan." },
+          "creature": { "shape": "ghost", "color": "#4C7DF0", "feature": "tuft", "icon": "🏖️" }
+        },
+        {
+          "id": "staging",
+          "term": "Staging environment",
+          "def": { "en": "A test place that closely matches production, used to check the security settings.", "ms": "Tempat ujian yang hampir sama dengan production, untuk menyemak tetapan keselamatan." },
+          "creature": { "shape": "bell", "color": "#FFB627", "feature": "horns", "icon": "🎭" }
+        },
+        {
+          "id": "provisioning",
+          "term": "Provisioning",
+          "def": { "en": "Creating or updating software. Removing it is called deprovisioning.", "ms": "Mencipta atau mengemas kini perisian. Pembuangannya dipanggil deprovisioning." },
+          "creature": { "shape": "cube", "color": "#8E6BE8", "feature": "bow", "icon": "🎁" }
+        },
+        {
+          "id": "normalization",
+          "term": "Normalization",
+          "def": { "en": "Converting an input string to its simplest known form, so malicious input can be found.", "ms": "Menukar input string kepada bentuk paling ringkas supaya input berniat jahat dapat dikenal pasti." },
+          "creature": { "shape": "egg", "color": "#F28C38", "feature": "leaf", "icon": "🧹" }
+        },
+        {
+          "id": "storedproc",
+          "term": "Stored procedure",
+          "def": { "en": "A group of precompiled SQL statements stored in a database that execute a task.", "ms": "Sekumpulan SQL statement yang precompiled dan disimpan dalam database untuk melaksanakan tugas." },
+          "creature": { "shape": "blob", "color": "#FF6B5E", "feature": "ears", "icon": "🗄️" }
+        },
+        {
+          "id": "obfuscation",
+          "term": "Obfuscation",
+          "def": { "en": "Hiding original data with random characters or data.", "ms": "Menyembunyikan data asal dengan aksara atau data rawak." },
+          "creature": { "shape": "star", "color": "#2FA8D8", "feature": "fins", "icon": "🌀" }
+        },
+        {
+          "id": "camouflage",
+          "term": "Camouflage",
+          "def": { "en": "Replacing sensitive data with realistic fictional data.", "ms": "Menggantikan data sensitif dengan data rekaan yang realistik." },
+          "creature": { "shape": "cloud", "color": "#9CCB3B", "feature": "antenna", "icon": "🦎" }
+        },
+        {
+          "id": "validation",
+          "term": "Validation rule",
+          "def": { "en": "A rule that checks that data falls within the limits set by the database designer.", "ms": "Peraturan yang menyemak data berada dalam had yang ditetapkan oleh pereka database." },
+          "creature": { "shape": "drop", "color": "#22B5A5", "feature": "spikes", "icon": "☑️" }
+        },
+        {
+          "id": "checksum",
+          "term": "Checksum",
+          "def": { "en": "An example of a hash function. It checks if data changed during a transfer.", "ms": "Contoh hash function. Ia menyemak sama ada data berubah semasa pemindahan." },
+          "creature": { "shape": "ghost", "color": "#3DBE8B", "feature": "fins", "icon": "🧮" }
+        },
+        {
+          "id": "versioncontrol",
+          "term": "Version control",
+          "def": { "en": "It tracks changes, and two users cannot update the same object at the same time.", "ms": "Ia menjejak perubahan, dan dua pengguna tidak boleh mengemas kini objek yang sama serentak." },
+          "creature": { "shape": "bell", "color": "#F277B0", "feature": "antenna", "icon": "🔀" }
+        },
+        {
+          "id": "codesigning",
+          "term": "Code signing",
+          "def": { "en": "A digital signature that proves the author's identity and that the code has not changed.", "ms": "Digital signature yang membuktikan identiti penulis dan bahawa kod tidak berubah." },
+          "creature": { "shape": "cube", "color": "#4C7DF0", "feature": "spikes", "icon": "✍️" }
+        },
+        {
+          "id": "cookies",
+          "term": "Secure cookies",
+          "def": { "en": "Cookies used with HTTPS, so the stored information is protected from hackers.", "ms": "Cookie yang digunakan dengan HTTPS supaya maklumat di dalamnya dilindungi daripada hacker." },
+          "creature": { "shape": "egg", "color": "#FFB627", "feature": "tuft", "icon": "🍪" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "apps-01",
+          "type": "order",
+          "difficulty": "easy",
+          "term": "staging",
+          "question": "Put the life of an application in order.",
+          "steps": [
+            "Develop and test the code",
+            "Verify it in staging",
+            "Deploy it to production",
+            "Deprovision (remove) it"
+          ],
+          "explain": { "en": "Code is developed and tested, checked in staging, deployed to production, and removed at the end.", "ms": "Kod dibangunkan dan diuji, disemak dalam staging, di-deploy ke production, dan dibuang pada akhirnya." }
+        },
+        {
+          "id": "apps-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "sandbox",
+          "question": "Where can developers work so their code is not overwritten?",
+          "options": [
+            { "text": "Sandbox", "correct": true },
+            { "text": "Staging", "term": "staging" },
+            { "text": "Production", "why": { "en": "Production is the live environment, not a place to try things.", "ms": "Production ialah persekitaran sebenar, bukan tempat mencuba." } },
+            { "text": "Secure cookies", "term": "cookies" }
+          ],
+          "explain": { "en": "A sandbox keeps code safe while developers work on it.", "ms": "Sandbox menjaga kod semasa developer sedang membangunkannya." }
+        },
+        {
+          "id": "apps-03",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "checksum",
+          "question": "The receiver's checksum is different from the sender's checksum. What does this mean?",
+          "options": [
+            { "text": "The data has changed", "correct": true },
+            { "text": "The data is valid", "why": { "en": "Data is valid only when the two sums are equal.", "ms": "Data hanya sah apabila kedua-dua jumlah sama." } },
+            { "text": "The data is encrypted", "why": { "en": "A checksum checks integrity. It does not show encryption.", "ms": "Checksum menyemak integriti. Ia tidak menunjukkan encryption." } },
+            { "text": "The author is verified", "why": { "en": "Code signing verifies the author, not a checksum.", "ms": "Code signing mengesahkan penulis, bukan checksum." } }
+          ],
+          "explain": { "en": "If the sums are not equal, a change has happened somewhere along the line.", "ms": "Jika jumlah tidak sama, perubahan telah berlaku di mana-mana sepanjang penghantaran." }
+        },
+        {
+          "id": "apps-04",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "staging",
+          "question": "Which environment should closely match production?",
+          "options": [
+            { "text": "Staging", "correct": true },
+            { "text": "Sandbox", "term": "sandbox" },
+            { "text": "Development", "why": { "en": "Development is less restrictive and has a lower security level.", "ms": "Development kurang ketat dan mempunyai tahap keselamatan lebih rendah." } },
+            { "text": "Self-service portal", "why": { "en": "A portal automates provisioning and deprovisioning. It is not a test environment.", "ms": "Portal mengautomasikan provisioning dan deprovisioning. Ia bukan persekitaran ujian." } }
+          ],
+          "explain": { "en": "In staging, developers verify that the software runs under the required security settings.", "ms": "Dalam staging, developer mengesahkan perisian berjalan di bawah tetapan keselamatan yang diperlukan." }
+        },
+        {
+          "id": "apps-05",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "validation",
+          "question": "Which validation rule checks each example?",
+          "groups": [
+            {
+              "name": "Size",
+              "items": [
+                "The name has 20 characters or fewer",
+                "The code has exactly 6 characters"
+              ]
+            },
+            {
+              "name": "Format",
+              "items": [
+                "The date looks like DD/MM/YYYY"
+              ]
+            },
+            {
+              "name": "Range",
+              "items": [
+                "The age is between 18 and 60",
+                "The score is from 0 to 100"
+              ]
+            }
+          ],
+          "explain": { "en": "Size counts characters, format checks the shape, and range checks the minimum and maximum.", "ms": "Size mengira aksara, format menyemak bentuk, dan range menyemak minimum serta maksimum." }
+        },
+        {
+          "id": "apps-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "camouflage",
+          "question": "A developer replaces real names with realistic fake names. Which technique is this?",
+          "options": [
+            { "text": "Camouflage", "correct": true },
+            { "text": "Obfuscation", "term": "obfuscation" },
+            { "text": "Normalization", "term": "normalization" },
+            { "text": "Code signing", "term": "codesigning" }
+          ],
+          "explain": { "en": "Camouflage uses realistic fictional data. Obfuscation uses random characters.", "ms": "Camouflage menggunakan data rekaan yang realistik. Obfuscation menggunakan aksara rawak." }
+        },
+        {
+          "id": "apps-07",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "checksum",
+          "question": "Which one is a common hash function?",
+          "options": [
+            { "text": "SHA-256", "correct": true },
+            { "text": "Telnet", "term": "telnet" },
+            { "text": "Sandbox", "term": "sandbox" },
+            { "text": "VLAN", "term": "vlan" }
+          ],
+          "explain": { "en": "Common hash functions are MD5, SHA-1, SHA-256, and SHA-512.", "ms": "Hash function yang biasa ialah MD5, SHA-1, SHA-256 dan SHA-512." }
+        },
+        {
+          "id": "apps-08",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "codesigning",
+          "question": "Which method proves who made a piece of software?",
+          "options": [
+            { "text": "Code signing", "correct": true },
+            { "text": "Checksum", "term": "checksum" },
+            { "text": "Secure cookies", "term": "cookies" },
+            { "text": "Stored procedure", "term": "storedproc" }
+          ],
+          "explain": { "en": "Executables are digitally signed to validate the author's identity.", "ms": "Executable ditandatangani secara digital untuk mengesahkan identiti penulis." }
+        },
+        {
+          "id": "apps-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "versioncontrol",
+          "question": "Two users try to update the same record at the same moment. What prevents this?",
+          "options": [
+            { "text": "Version control", "correct": true },
+            { "text": "Validation rule", "term": "validation" },
+            { "text": "Camouflage", "term": "camouflage" },
+            { "text": "Provisioning", "term": "provisioning" }
+          ],
+          "explain": { "en": "With version control, two users cannot update the same object at the exact same time.", "ms": "Dengan version control, dua pengguna tidak boleh mengemas kini objek yang sama pada masa yang sama." }
+        },
+        {
+          "id": "apps-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "normalization",
+          "question": "How does normalization help to find malicious input?",
+          "options": [
+            { "text": "It converts input to its simplest known form", "correct": true },
+            { "text": "It hides input with random characters", "why": { "en": "That is obfuscation.", "ms": "Itu ialah obfuscation." } },
+            { "text": "It adds a digital signature to input", "why": { "en": "That is code signing.", "ms": "Itu ialah code signing." } },
+            { "text": "It stores input in a cookie", "why": { "en": "Cookies store data for future requests.", "ms": "Cookie menyimpan data untuk request akan datang." } }
+          ],
+          "explain": { "en": "All strings then have unique binary representations, so malicious input can be identified.", "ms": "Semua string kemudian mempunyai unique binary representation, jadi input berniat jahat dapat dikenal pasti." }
+        },
+        {
+          "id": "apps-11",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "hard",
+          "term": "cookies",
+          "question": "What should web developers use with cookies to keep them secure?",
+          "options": [
+            { "text": "HTTPS", "correct": true },
+            { "text": "HTTP", "why": { "en": "HTTP is unencrypted, so cookies could be exposed.", "ms": "HTTP tidak encrypted, jadi cookie boleh terdedah." } },
+            { "text": "Telnet", "term": "telnet" },
+            { "text": "FTP", "why": { "en": "FTP transfers files and uses a plaintext login.", "ms": "FTP memindahkan fail dan menggunakan login plaintext." } }
+          ],
+          "explain": { "en": "HTTPS stops cookies from being sent over unencrypted HTTP.", "ms": "HTTPS menghalang cookie daripada dihantar melalui HTTP yang tidak encrypted." }
+        },
+        {
+          "id": "apps-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "storedproc",
+          "question": "What is the main risk of third-party libraries and SDKs?",
+          "options": [
+            { "text": "One vulnerability can affect many applications", "correct": true },
+            { "text": "They make development slower", "why": { "en": "It is the opposite. They make development faster.", "ms": "Sebaliknya. Ia mempercepatkan pembangunan." } },
+            { "text": "They make development more expensive", "why": { "en": "It is the opposite. They make development cheaper.", "ms": "Sebaliknya. Ia menjadikan pembangunan lebih murah." } },
+            { "text": "They remove all validation rules", "why": { "en": "Libraries do not remove your rules. The risk is shared vulnerabilities.", "ms": "Library tidak membuang peraturan anda. Risikonya ialah vulnerability yang dikongsi." } }
+          ],
+          "explain": { "en": "Many apps use the same library, so one flaw can reach all of them.", "ms": "Banyak aplikasi menggunakan library yang sama, jadi satu kelemahan boleh menjejaskan semuanya." }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services & Protocols",
+      "monster": {
+        "art": "octopus",
+        "name": "Port Octopus",
+        "taunts": [
+          { "en": "Eight arms, so many open ports!", "ms": "Lapan tangan, banyak port terbuka!" },
+          { "en": "Telnet is my favorite. I can read everything!", "ms": "Telnet kegemaran saya. Semuanya boleh dibaca!" }
+        ]
+      },
+      "summary": { "en": "Open only the ports you need, and choose the encrypted protocol.", "ms": "Buka port yang perlu sahaja, dan pilih protokol yang encrypted." },
+      "lesson": [
+        { "en": "Use a port scanner to find open ports. Criminals use it too.", "ms": "Guna port scanner untuk mencari port yang terbuka. Penjenayah pun menggunakannya." },
+        { "en": "DHCP gives IP addresses. DNS turns names into IP addresses.", "ms": "DHCP memberi alamat IP. DNS menukar nama kepada alamat IP." },
+        { "en": "SSH (port 22) is encrypted. Telnet (port 23) is plaintext.", "ms": "SSH (port 22) encrypted. Telnet (port 23) plaintext." },
+        { "en": "Secure upgrades: HTTP to HTTPS, FTP to FTPS, SSL to TLS.", "ms": "Pilihan lebih selamat: HTTP kepada HTTPS, FTP kepada FTPS, SSL kepada TLS." },
+        { "en": "NTP keeps clocks correct. RIP allows a maximum of 15 hops.", "ms": "NTP memastikan jam tepat. RIP membenarkan maksimum 15 hop." }
+      ],
+      "terms": [
+        {
+          "id": "portscanner",
+          "term": "Port scanner",
+          "def": { "en": "It sends a message to each port and waits for a response, to see if the port is open.", "ms": "Ia menghantar mesej ke setiap port dan menunggu respons untuk melihat sama ada port terbuka." },
+          "creature": { "shape": "egg", "color": "#FF6B5E", "feature": "fins", "icon": "🔭" }
+        },
+        {
+          "id": "dhcp",
+          "term": "DHCP",
+          "def": { "en": "Uses a server to assign an IP address and other configuration to network devices.", "ms": "Menggunakan server untuk memberi alamat IP dan konfigurasi lain kepada peranti rangkaian." },
+          "creature": { "shape": "blob", "color": "#2FA8D8", "feature": "antenna", "icon": "🎫" }
+        },
+        {
+          "id": "dns",
+          "term": "DNS",
+          "def": { "en": "Translates a website address, such as www.cisco.com, into a numerical IP address.", "ms": "Menterjemah alamat laman web, seperti www.cisco.com, kepada alamat IP bernombor." },
+          "creature": { "shape": "star", "color": "#9CCB3B", "feature": "spikes", "icon": "📖" }
+        },
+        {
+          "id": "dnssec",
+          "term": "DNSSEC",
+          "def": { "en": "Uses digital signatures to strengthen authentication and protect DNS.", "ms": "Menggunakan digital signature untuk mengukuhkan authentication dan melindungi DNS." },
+          "creature": { "shape": "cloud", "color": "#22B5A5", "feature": "tuft", "icon": "🔏" }
+        },
+        {
+          "id": "icmp",
+          "term": "ICMP",
+          "def": { "en": "Network devices use it to send error messages. The ping command uses it.", "ms": "Peranti rangkaian menggunakannya untuk menghantar mesej ralat. Arahan ping menggunakannya." },
+          "creature": { "shape": "drop", "color": "#3DBE8B", "feature": "horns", "icon": "🏓" }
+        },
+        {
+          "id": "rip",
+          "term": "RIP",
+          "def": { "en": "A routing protocol that chooses the best route by hop count. The maximum is 15 hops.", "ms": "Routing protocol yang memilih laluan terbaik berdasarkan hop count. Maksimum 15 hop." },
+          "creature": { "shape": "ghost", "color": "#F277B0", "feature": "bow", "icon": "🐇" }
+        },
+        {
+          "id": "ntp",
+          "term": "NTP",
+          "def": { "en": "Synchronizes the clocks of network computer systems.", "ms": "Menyelaraskan jam sistem komputer dalam rangkaian." },
+          "creature": { "shape": "bell", "color": "#4C7DF0", "feature": "leaf", "icon": "⏰" }
+        },
+        {
+          "id": "ssh",
+          "term": "SSH",
+          "def": { "en": "Gives a secure, encrypted remote connection to a device. It uses TCP port 22.", "ms": "Memberi sambungan jauh yang selamat dan encrypted ke peranti. Menggunakan TCP port 22." },
+          "creature": { "shape": "cube", "color": "#FFB627", "feature": "ears", "icon": "🔐" }
+        },
+        {
+          "id": "telnet",
+          "term": "Telnet",
+          "def": { "en": "An older protocol that sends the username, password, and data in plaintext. It uses TCP port 23.", "ms": "Protokol lama yang menghantar username, kata laluan dan data dalam plaintext. Menggunakan TCP port 23." },
+          "creature": { "shape": "egg", "color": "#8E6BE8", "feature": "bow", "icon": "📢" }
+        },
+        {
+          "id": "scp",
+          "term": "SCP",
+          "def": { "en": "Securely transfers files between two remote systems. It uses SSH.", "ms": "Memindahkan fail dengan selamat antara dua sistem jauh. Ia menggunakan SSH." },
+          "creature": { "shape": "blob", "color": "#F28C38", "feature": "leaf", "icon": "📨" }
+        },
+        {
+          "id": "snmp",
+          "term": "SNMP",
+          "def": { "en": "Collects statistics from TCP/IP devices to monitor the network. SNMPv3 uses cryptography.", "ms": "Mengumpul statistik daripada peranti TCP/IP untuk memantau rangkaian. SNMPv3 menggunakan cryptography." },
+          "creature": { "shape": "star", "color": "#FF6B5E", "feature": "ears", "icon": "🌡️" }
+        },
+        {
+          "id": "tls",
+          "term": "TLS",
+          "def": { "en": "The updated, more secure replacement for SSL. It encrypts client and server communication.", "ms": "Pengganti SSL yang lebih baharu dan selamat. Ia meng-encrypt komunikasi client dan server." },
+          "creature": { "shape": "cloud", "color": "#2FA8D8", "feature": "fins", "icon": "🤝" }
+        },
+        {
+          "id": "ftps",
+          "term": "FTPS",
+          "def": { "en": "File transfer with support for TLS and SSL, to prevent eavesdropping and tampering.", "ms": "Pemindahan fail dengan sokongan TLS dan SSL untuk mengelakkan eavesdropping dan tampering." },
+          "creature": { "shape": "drop", "color": "#9CCB3B", "feature": "antenna", "icon": "🚚" }
+        },
+        {
+          "id": "smime",
+          "term": "S/MIME",
+          "def": { "en": "Sends digitally signed and encrypted email messages.", "ms": "Menghantar mesej e-mel yang encrypted dan mempunyai digital signature." },
+          "creature": { "shape": "ghost", "color": "#22B5A5", "feature": "spikes", "icon": "💌" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "services-01",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "dns",
+          "question": "Which service turns www.cisco.com into an IP address?",
+          "options": [
+            { "text": "DNS", "correct": true },
+            { "text": "DHCP", "term": "dhcp" },
+            { "text": "NTP", "term": "ntp" },
+            { "text": "SNMP", "term": "snmp" }
+          ],
+          "explain": { "en": "DNS translates names into numerical IP addresses.", "ms": "DNS menterjemah nama kepada alamat IP bernombor." }
+        },
+        {
+          "id": "services-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "ssh",
+          "question": "Which protocol should you use in place of Telnet?",
+          "options": [
+            { "text": "SSH", "correct": true },
+            { "text": "RIP", "term": "rip" },
+            { "text": "NTP", "term": "ntp" },
+            { "text": "ICMP", "term": "icmp" }
+          ],
+          "explain": { "en": "SSH gives strong encryption. Telnet sends everything in plaintext.", "ms": "SSH memberi encryption yang kuat. Telnet menghantar semuanya dalam plaintext." }
+        },
+        {
+          "id": "services-03",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "dhcp",
+          "question": "A new laptop joins the network and gets an IP address. Which service gave it?",
+          "options": [
+            { "text": "DHCP", "correct": true },
+            { "text": "DNS", "term": "dns" },
+            { "text": "ICMP", "term": "icmp" },
+            { "text": "Telnet", "term": "telnet" }
+          ],
+          "explain": { "en": "DHCP assigns an IP address, like a permission slip to use the network.", "ms": "DHCP memberi alamat IP, seperti surat kebenaran untuk menggunakan rangkaian." }
+        },
+        {
+          "id": "services-04",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "telnet",
+          "question": "Send each protocol to its port.",
+          "groups": [
+            {
+              "name": "Port 22",
+              "items": [
+                "SSH"
+              ]
+            },
+            {
+              "name": "Port 23",
+              "items": [
+                "Telnet"
+              ]
+            },
+            {
+              "name": "Port 80",
+              "items": [
+                "HTTP"
+              ]
+            },
+            {
+              "name": "Port 110",
+              "items": [
+                "POP"
+              ]
+            }
+          ],
+          "explain": { "en": "SSH is 22, Telnet is 23, HTTP is 80, and POP is 110.", "ms": "SSH ialah 22, Telnet ialah 23, HTTP ialah 80, dan POP ialah 110." }
+        },
+        {
+          "id": "services-05",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "icmp",
+          "question": "You use the ping command to test a host. Which protocol does ping use?",
+          "options": [
+            { "text": "ICMP", "correct": true },
+            { "text": "SNMP", "term": "snmp" },
+            { "text": "RIP", "term": "rip" },
+            { "text": "DNS", "term": "dns" }
+          ],
+          "explain": { "en": "Ping sends ICMP messages to the host and waits for a reply.", "ms": "Ping menghantar mesej ICMP kepada host dan menunggu balasan." }
+        },
+        {
+          "id": "services-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "rip",
+          "question": "What is the maximum number of hops in RIP?",
+          "options": [
+            { "text": "15", "correct": true },
+            { "text": "22", "why": { "en": "22 is the TCP port of SSH.", "ms": "22 ialah TCP port bagi SSH." } },
+            { "text": "80", "why": { "en": "80 is the port of HTTP.", "ms": "80 ialah port bagi HTTP." } },
+            { "text": "143", "why": { "en": "143 is the port of IMAP.", "ms": "143 ialah port bagi IMAP." } }
+          ],
+          "explain": { "en": "RIP limits the path to fifteen hops.", "ms": "RIP mengehadkan laluan kepada lima belas hop." }
+        },
+        {
+          "id": "services-07",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "tls",
+          "question": "What is the updated, more secure replacement for SSL?",
+          "options": [
+            { "text": "TLS", "correct": true },
+            { "text": "Telnet", "term": "telnet" },
+            { "text": "SCP", "term": "scp" },
+            { "text": "SNMP", "term": "snmp" }
+          ],
+          "explain": { "en": "TLS replaces SSL. With SSL/TLS, the browser shows HTTPS.", "ms": "TLS menggantikan SSL. Dengan SSL/TLS, browser memaparkan HTTPS." }
+        },
+        {
+          "id": "services-08",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "ftps",
+          "question": "Is it the more secure choice or the less secure choice?",
+          "groups": [
+            {
+              "name": "More secure",
+              "items": [
+                "SSH",
+                "FTPS",
+                "HTTPS"
+              ]
+            },
+            {
+              "name": "Less secure",
+              "items": [
+                "Telnet",
+                "FTP",
+                "HTTP"
+              ]
+            }
+          ],
+          "explain": { "en": "Telnet and FTP use plaintext logins, and HTTP is open to traffic monitoring. The others use encryption.", "ms": "Telnet dan FTP menggunakan login plaintext, dan trafik HTTP boleh dipantau. Yang lain menggunakan encryption." }
+        },
+        {
+          "id": "services-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "dhcp",
+          "question": "What stops a rogue DHCP server from giving IP addresses to clients?",
+          "options": [
+            { "text": "DHCP snooping", "correct": true },
+            { "text": "DNSSEC", "term": "dnssec" },
+            { "text": "NTP Authentication", "why": { "en": "This checks that a time server is trusted.", "ms": "Ini menyemak sama ada time server boleh dipercayai." } },
+            { "text": "Port scanner", "term": "portscanner" }
+          ],
+          "explain": { "en": "DHCP snooping validates messages from sources that are not trusted.", "ms": "DHCP snooping mengesahkan mesej daripada sumber yang tidak dipercayai." }
+        },
+        {
+          "id": "services-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "ntp",
+          "question": "Why do cybercriminals attack time servers?",
+          "options": [
+            { "text": "To hide attack information", "correct": true },
+            { "text": "To increase the hop count", "why": { "en": "Hop count belongs to RIP, not NTP.", "ms": "Hop count berkaitan RIP, bukan NTP." } },
+            { "text": "To get free phone calls", "why": { "en": "That is a reason to attack VoIP systems.", "ms": "Itu sebab untuk menyerang sistem VoIP." } },
+            { "text": "To find open ports", "why": { "en": "They use a port scanner for that.", "ms": "Mereka menggunakan port scanner untuk itu." } }
+          ],
+          "explain": { "en": "Correct timestamps help to track security events. Wrong time also disrupts digital certificates.", "ms": "Timestamp yang tepat membantu menjejak peristiwa keselamatan. Masa yang salah juga mengganggu digital certificate." }
+        },
+        {
+          "id": "services-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "smime",
+          "question": "Which protocol sends email that is both digitally signed and encrypted?",
+          "options": [
+            { "text": "S/MIME", "correct": true },
+            { "text": "POP", "why": { "en": "POP is an email protocol on port 110. It needs SSL/TLS to be secure.", "ms": "POP ialah protokol e-mel pada port 110. Ia memerlukan SSL/TLS untuk selamat." } },
+            { "text": "IMAP", "why": { "en": "IMAP is an email protocol on port 143. It needs SSL/TLS to be secure.", "ms": "IMAP ialah protokol e-mel pada port 143. Ia memerlukan SSL/TLS untuk selamat." } },
+            { "text": "MIME", "why": { "en": "MIME attaches non-text data, such as images. S/MIME is the secure version.", "ms": "MIME melampirkan data bukan teks seperti imej. S/MIME ialah versi yang selamat." } }
+          ],
+          "explain": { "en": "S/MIME gives authentication, message integrity, and nonrepudiation.", "ms": "S/MIME memberi authentication, integriti mesej dan nonrepudiation." }
+        },
+        {
+          "id": "services-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "dnssec",
+          "question": "Which action is on the DNS security checklist?",
+          "options": [
+            { "text": "Separate internal and external DNS servers", "correct": true },
+            { "text": "Show the version string to everyone", "why": { "en": "You should prevent the version string from revealing information.", "ms": "Anda perlu menghalang version string daripada mendedahkan maklumat." } },
+            { "text": "Allow all zone transfers", "why": { "en": "Zone transfers should be disabled or restricted.", "ms": "Zone transfer perlu dimatikan atau dihadkan." } },
+            { "text": "Turn off DNS logging", "why": { "en": "Logging should be on, and the logs should be analyzed.", "ms": "Logging perlu dihidupkan, dan log perlu dianalisis." } }
+          ],
+          "explain": { "en": "You should also update DNS software, use DNSSEC, and sign zones.", "ms": "Anda juga perlu mengemas kini perisian DNS, menggunakan DNSSEC dan sign zone." }
+        },
+        {
+          "id": "services-13",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "snmp",
+          "question": "What does SNMPv3 use to stop eavesdropping and tampering?",
+          "options": [
+            { "text": "Cryptography", "correct": true },
+            { "text": "A PIN code", "why": { "en": "A PIN code is used in Wi-Fi Protected Setup (WPS).", "ms": "Kod PIN digunakan dalam Wi-Fi Protected Setup (WPS)." } },
+            { "text": "A hop limit", "why": { "en": "A hop limit is part of RIP.", "ms": "Had hop ialah sebahagian daripada RIP." } },
+            { "text": "A plaintext password", "why": { "en": "Plaintext can be read by attackers. Telnet and FTP have this problem.", "ms": "Plaintext boleh dibaca oleh penyerang. Telnet dan FTP mempunyai masalah ini." } }
+          ],
+          "explain": { "en": "SNMPv3 is the current standard. Its cryptography protects data in transit.", "ms": "SNMPv3 ialah standard semasa. Cryptography melindungi data semasa penghantaran." }
+        }
+      ]
+    },
+    {
+      "id": "segment",
+      "name": "Segmentation",
+      "monster": {
+        "art": "golem",
+        "name": "Zone Golem",
+        "taunts": [
+          { "en": "You shall not pass to the next zone!", "ms": "Awak tidak boleh masuk ke zon seterusnya!" },
+          { "en": "I trust nobody. Not even you, cutie.", "ms": "Saya tak percaya sesiapa. Awak pun tidak, si comel." }
+        ]
+      },
+      "summary": { "en": "Split the network into zones, so an attacker cannot go everywhere.", "ms": "Bahagikan rangkaian kepada zon supaya penyerang tidak boleh pergi ke mana-mana sahaja." },
+      "lesson": [
+        { "en": "A VLAN uses logical connections. A LAN uses physical connections.", "ms": "VLAN berasaskan sambungan logical. LAN berasaskan sambungan fizikal." },
+        { "en": "Trunks connect switches and carry traffic from multiple VLANs.", "ms": "Trunk menyambungkan switch dan membawa trafik daripada pelbagai VLAN." },
+        { "en": "A DMZ sits between the private network and the Internet.", "ms": "DMZ terletak antara rangkaian persendirian dengan Internet." },
+        { "en": "Risk from low to high: LAN, extranet, DMZ, Internet.", "ms": "Risiko dari rendah ke tinggi: LAN, extranet, DMZ, Internet." },
+        { "en": "Zero Trust monitors everyone, whatever their status or role.", "ms": "Zero Trust memantau semua orang tanpa mengira status atau peranan." }
+      ],
+      "terms": [
+        {
+          "id": "vlan",
+          "term": "VLAN",
+          "def": { "en": "A virtual LAN that groups devices by logical connections and segments the network.", "ms": "Virtual LAN yang mengumpulkan peranti melalui sambungan logical dan membahagikan rangkaian." },
+          "creature": { "shape": "cloud", "color": "#3DBE8B", "feature": "bow", "icon": "🏘️" }
+        },
+        {
+          "id": "trunk",
+          "term": "Trunk",
+          "def": { "en": "A port that connects switches and allows traffic from multiple VLANs.", "ms": "Port yang menyambungkan switch dan membenarkan trafik daripada pelbagai VLAN." },
+          "creature": { "shape": "drop", "color": "#F277B0", "feature": "leaf", "icon": "🛤️" }
+        },
+        {
+          "id": "dmz",
+          "term": "DMZ",
+          "def": { "en": "A small network between a trusted private network and the Internet.", "ms": "Rangkaian kecil antara rangkaian persendirian yang dipercayai dengan Internet." },
+          "creature": { "shape": "ghost", "color": "#4C7DF0", "feature": "ears", "icon": "🏝️" }
+        },
+        {
+          "id": "lanzone",
+          "term": "LAN zone",
+          "def": { "en": "The trusted private zone. The risk is low and the trust is high.", "ms": "Zon persendirian yang dipercayai. Risiko rendah dan kepercayaan tinggi." },
+          "creature": { "shape": "bell", "color": "#FFB627", "feature": "fins", "icon": "🏠" }
+        },
+        {
+          "id": "extranet",
+          "term": "Extranet zone",
+          "def": { "en": "A zone with medium-low risk and medium-high trust.", "ms": "Zon dengan risiko sederhana rendah dan kepercayaan sederhana tinggi." },
+          "creature": { "shape": "cube", "color": "#8E6BE8", "feature": "antenna", "icon": "🤵" }
+        },
+        {
+          "id": "internetzone",
+          "term": "Internet zone",
+          "def": { "en": "The zone with high risk and low trust.", "ms": "Zon dengan risiko tinggi dan kepercayaan rendah." },
+          "creature": { "shape": "egg", "color": "#F28C38", "feature": "spikes", "icon": "🌊" }
+        },
+        {
+          "id": "zerotrust",
+          "term": "Zero Trust",
+          "def": { "en": "A model that constantly monitors all users, regardless of their status or role.", "ms": "Model yang sentiasa memantau semua pengguna tanpa mengira status atau peranan." },
+          "creature": { "shape": "blob", "color": "#FF6B5E", "feature": "tuft", "icon": "🕵️" }
+        },
+        {
+          "id": "eastwest",
+          "term": "East-west traffic",
+          "def": { "en": "Traffic between servers within the organization's data center.", "ms": "Trafik antara server dalam data center organisasi." },
+          "creature": { "shape": "star", "color": "#2FA8D8", "feature": "horns", "icon": "↔️" }
+        },
+        {
+          "id": "northsouth",
+          "term": "North-south traffic",
+          "def": { "en": "Data moving into and out of the organization's network.", "ms": "Data yang masuk dan keluar dari rangkaian organisasi." },
+          "creature": { "shape": "cloud", "color": "#9CCB3B", "feature": "spikes", "icon": "↕️" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "segment-01",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "vlan",
+          "question": "What are VLANs based on?",
+          "options": [
+            { "text": "Logical connections", "correct": true },
+            { "text": "Physical connections", "why": { "en": "LANs are based on physical connections.", "ms": "LAN berasaskan sambungan fizikal." } },
+            { "text": "Satellite signals", "why": { "en": "GPS uses satellites, not VLANs.", "ms": "GPS menggunakan satelit, bukan VLAN." } },
+            { "text": "Biometric data", "why": { "en": "Biometrics identify people. They do not group devices.", "ms": "Biometrics mengenal pasti orang. Ia tidak mengumpulkan peranti." } }
+          ],
+          "explain": { "en": "VLANs use logical connections, so devices on different switches can share one group.", "ms": "VLAN menggunakan sambungan logical, jadi peranti pada switch berlainan boleh berada dalam satu kumpulan." }
+        },
+        {
+          "id": "segment-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "dmz",
+          "question": "What is the small network between the private network and the Internet?",
+          "options": [
+            { "text": "DMZ", "correct": true },
+            { "text": "VLAN", "term": "vlan" },
+            { "text": "Trunk", "term": "trunk" },
+            { "text": "Extranet zone", "term": "extranet" }
+          ],
+          "explain": { "en": "The DMZ stands in the middle and protects the internal network.", "ms": "DMZ berada di tengah dan melindungi rangkaian dalaman." }
+        },
+        {
+          "id": "segment-03",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "dmz",
+          "question": "Which servers are usually placed in the DMZ?",
+          "options": [
+            { "text": "Web and mail servers", "correct": true },
+            { "text": "Servers with HR data", "why": { "en": "Sensitive HR data should be separated, for example in a VLAN.", "ms": "Data HR yang sensitif perlu diasingkan, contohnya dalam VLAN." } },
+            { "text": "DHCP servers", "why": { "en": "The checklist says to put the DHCP server behind a firewall.", "ms": "Senarai semak menyatakan DHCP server perlu diletakkan di belakang firewall." } },
+            { "text": "Internal DNS servers", "why": { "en": "Internal and external DNS servers should be kept separate.", "ms": "DNS server dalaman dan luaran perlu diasingkan." } }
+          ],
+          "explain": { "en": "Users can reach an untrusted network without compromising the internal network.", "ms": "Pengguna boleh mencapai rangkaian yang tidak dipercayai tanpa menjejaskan rangkaian dalaman." }
+        },
+        {
+          "id": "segment-04",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "vlan",
+          "question": "What can VLANs limit in a switched network?",
+          "options": [
+            { "text": "Broadcast traffic", "correct": true },
+            { "text": "Hop count", "why": { "en": "RIP limits the number of hops.", "ms": "RIP mengehadkan bilangan hop." } },
+            { "text": "Voltage", "why": { "en": "Voltage is about power systems.", "ms": "Voltan berkaitan sistem kuasa." } },
+            { "text": "Password length", "why": { "en": "Password policies set password rules.", "ms": "Password policy menetapkan peraturan kata laluan." } }
+          ],
+          "explain": { "en": "VLANs provide a way to limit broadcast traffic.", "ms": "VLAN menyediakan cara untuk mengehadkan broadcast traffic." }
+        },
+        {
+          "id": "segment-05",
+          "type": "order",
+          "difficulty": "medium",
+          "term": "lanzone",
+          "question": "Put the zones in order from the LOWEST risk to the HIGHEST risk.",
+          "steps": [
+            "LAN",
+            "Extranet",
+            "DMZ",
+            "Internet"
+          ],
+          "explain": { "en": "Low, medium-low, medium-high, high. When the risk goes up, the trust goes down.", "ms": "Rendah, sederhana rendah, sederhana tinggi, tinggi. Apabila risiko naik, kepercayaan turun." }
+        },
+        {
+          "id": "segment-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "trunk",
+          "question": "Which port connects two switches and carries traffic from many VLANs?",
+          "options": [
+            { "text": "Trunk", "correct": true },
+            { "text": "DMZ", "term": "dmz" },
+            { "text": "Extranet zone", "term": "extranet" },
+            { "text": "Zero Trust", "term": "zerotrust" }
+          ],
+          "explain": { "en": "Trunks physically connect switches and allow traffic from multiple VLANs.", "ms": "Trunk menyambungkan switch secara fizikal dan membenarkan trafik daripada pelbagai VLAN." }
+        },
+        {
+          "id": "segment-07",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "eastwest",
+          "question": "East-west or north-south? Send each traffic example to the right side.",
+          "groups": [
+            {
+              "name": "East-west",
+              "items": [
+                "Two servers in the data center talk",
+                "A server copies data to the next rack"
+              ]
+            },
+            {
+              "name": "North-south",
+              "items": [
+                "Data leaves the network",
+                "Data arrives from the Internet"
+              ]
+            }
+          ],
+          "explain": { "en": "East-west stays inside the data center. North-south goes into or out of the network.", "ms": "East-west kekal dalam data center. North-south masuk atau keluar dari rangkaian." }
+        },
+        {
+          "id": "segment-08",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "zerotrust",
+          "question": "What does Zero Trust networking do?",
+          "options": [
+            { "text": "It monitors all users all the time", "correct": true },
+            { "text": "It trusts users inside the office", "why": { "en": "Automatic trust is the risk that Zero Trust removes.", "ms": "Kepercayaan automatik ialah risiko yang dihapuskan oleh Zero Trust." } },
+            { "text": "It checks only new users", "why": { "en": "It monitors all users, regardless of status or role.", "ms": "Ia memantau semua pengguna tanpa mengira status atau peranan." } },
+            { "text": "It gives managers free access", "why": { "en": "Role does not matter in Zero Trust.", "ms": "Peranan tidak penting dalam Zero Trust." } }
+          ],
+          "explain": { "en": "It constantly monitors everyone on the network, regardless of their status or role.", "ms": "Ia sentiasa memantau semua orang dalam rangkaian tanpa mengira status atau peranan." }
+        },
+        {
+          "id": "segment-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "northsouth",
+          "question": "Which device manages both east-west and north-south traffic?",
+          "options": [
+            { "text": "Firewall", "correct": true },
+            { "text": "Bollard", "why": { "en": "A bollard stops vehicles, not data.", "ms": "Bollard menghalang kenderaan, bukan data." } },
+            { "text": "RFID reader", "why": { "en": "An RFID reader scans asset tags.", "ms": "RFID reader mengimbas asset tag." } },
+            { "text": "Time server", "why": { "en": "A time server synchronizes clocks.", "ms": "Time server menyelaraskan jam." } }
+          ],
+          "explain": { "en": "Firewalls manage traffic between servers and traffic that enters or leaves the network.", "ms": "Firewall mengurus trafik antara server serta trafik yang masuk atau keluar dari rangkaian." }
+        },
+        {
+          "id": "segment-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "vlan",
+          "question": "HR staff use different switches, but HR data is sensitive. What is the best design?",
+          "options": [
+            { "text": "One HR VLAN with trunks", "correct": true },
+            { "text": "Put HR in the DMZ", "why": { "en": "The DMZ has medium-high risk. It is a bad place for HR data.", "ms": "DMZ mempunyai risiko sederhana tinggi. Ia tidak sesuai untuk data HR." } },
+            { "text": "Put HR on the Internet zone", "why": { "en": "The Internet zone has the highest risk and the lowest trust.", "ms": "Zon Internet mempunyai risiko paling tinggi dan kepercayaan paling rendah." } },
+            { "text": "Use one network for everyone", "why": { "en": "Then HR data is not separated from other devices.", "ms": "Jika begitu, data HR tidak diasingkan daripada peranti lain." } }
+          ],
+          "explain": { "en": "A VLAN separates HR data, and trunks let HR users connect through multiple switches.", "ms": "VLAN mengasingkan data HR, dan trunk membolehkan pengguna HR bersambung melalui beberapa switch." }
+        },
+        {
+          "id": "segment-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "dmz",
+          "question": "What are the risk and trust levels of the DMZ?",
+          "options": [
+            { "text": "Risk medium-high, trust medium-low", "correct": true },
+            { "text": "Risk low, trust high", "why": { "en": "That is the LAN zone.", "ms": "Itu ialah zon LAN." } },
+            { "text": "Risk medium-low, trust medium-high", "why": { "en": "That is the extranet zone.", "ms": "Itu ialah zon extranet." } },
+            { "text": "Risk high, trust low", "why": { "en": "That is the Internet zone.", "ms": "Itu ialah zon Internet." } }
+          ],
+          "explain": { "en": "The DMZ is safer than the Internet, but riskier than the extranet.", "ms": "DMZ lebih selamat daripada Internet, tetapi lebih berisiko daripada extranet." }
+        },
+        {
+          "id": "segment-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "zerotrust",
+          "question": "Why is it risky to trust inside users automatically?",
+          "options": [
+            { "text": "They can move through the network to access data", "correct": true },
+            { "text": "They make the trunks slower", "why": { "en": "The problem is access to data, not speed.", "ms": "Masalahnya ialah akses kepada data, bukan kelajuan." } },
+            { "text": "They cannot use VLANs", "why": { "en": "Inside users can be in VLANs. That is not the risk.", "ms": "Pengguna dalaman boleh berada dalam VLAN. Itu bukan risikonya." } },
+            { "text": "They always use Telnet", "why": { "en": "Your notes do not say this. The risk is free movement.", "ms": "Nota tidak menyatakan hal ini. Risikonya ialah pergerakan bebas." } }
+          ],
+          "explain": { "en": "Trusted users can move throughout the network. This can put any network at risk.", "ms": "Pengguna yang dipercayai boleh bergerak di seluruh rangkaian. Ini boleh membahayakan mana-mana rangkaian." }
+        }
+      ]
+    },
+    {
+      "id": "wireless",
+      "name": "Wireless & Mobile",
+      "monster": {
+        "art": "bat",
+        "name": "Rogue Bat",
+        "taunts": [
+          { "en": "Free Wi-Fi here! Totally safe. Trust me!", "ms": "Wi-Fi percuma di sini! Selamat sangat. Percayalah!" },
+          { "en": "My signal is strong, but is it real?", "ms": "Isyarat saya kuat, tapi betul ke?" }
+        ]
+      },
+      "summary": { "en": "Use strong Wi-Fi security, check both sides, and protect every phone.", "ms": "Guna keselamatan Wi-Fi yang kuat, sahkan kedua-dua pihak, dan lindungi setiap telefon." },
+      "lesson": [
+        { "en": "Wi-Fi security grew in this order: WEP, WPA, WPA2, WPA3.", "ms": "Keselamatan Wi-Fi berkembang mengikut urutan: WEP, WPA, WPA2, WPA3." },
+        { "en": "Disable WPS. Its PIN can be found by brute force.", "ms": "Matikan WPS. PIN-nya boleh ditemui melalui brute force." },
+        { "en": "EAP-TLS has high security, because it needs two certificates.", "ms": "EAP-TLS mempunyai keselamatan tinggi kerana memerlukan dua certificate." },
+        { "en": "Mutual authentication can stop rogue access points.", "ms": "Mutual authentication boleh menghalang rogue access point." },
+        { "en": "Jailbreaking is for Apple, rooting is for Android, sideloading skips the approved app settings.", "ms": "Jailbreaking untuk Apple, rooting untuk Android, sideloading memintas tetapan aplikasi yang diluluskan." }
+      ],
+      "terms": [
+        {
+          "id": "wep",
+          "term": "WEP",
+          "def": { "en": "The first security protocol for wireless networks. It had weaknesses.", "ms": "Protokol keselamatan pertama untuk rangkaian tanpa wayar. Ia mempunyai kelemahan." },
+          "creature": { "shape": "bell", "color": "#8E6BE8", "feature": "spikes", "icon": "🦕" }
+        },
+        {
+          "id": "wpa",
+          "term": "WPA",
+          "def": { "en": "The response to the weaknesses of WEP. It uses 256-bit keys.", "ms": "Jawapan kepada kelemahan WEP. Ia menggunakan kunci 256-bit." },
+          "creature": { "shape": "cube", "color": "#F28C38", "feature": "tuft", "icon": "📶" }
+        },
+        {
+          "id": "wpa2",
+          "term": "WPA2",
+          "def": { "en": "Made AES mandatory and replaced TKIP with CCMP.", "ms": "Mewajibkan AES dan menggantikan TKIP dengan CCMP." },
+          "creature": { "shape": "egg", "color": "#FF6B5E", "feature": "horns", "icon": "🔒" }
+        },
+        {
+          "id": "wpa3",
+          "term": "WPA3",
+          "def": { "en": "Added more features to WPA2, such as improved key exchange.", "ms": "Menambah ciri pada WPA2, seperti key exchange yang lebih baik." },
+          "creature": { "shape": "blob", "color": "#2FA8D8", "feature": "bow", "icon": "🚀" }
+        },
+        {
+          "id": "wps",
+          "term": "WPS",
+          "def": { "en": "Uses a PIN to connect devices. It can be broken by brute force, so disable it.", "ms": "Menggunakan PIN untuk menyambungkan peranti. Boleh dipecahkan dengan brute force, jadi matikannya." },
+          "creature": { "shape": "star", "color": "#9CCB3B", "feature": "leaf", "icon": "📌" }
+        },
+        {
+          "id": "eap",
+          "term": "EAP",
+          "def": { "en": "An authentication framework used in wireless networks.", "ms": "Authentication framework yang digunakan dalam rangkaian tanpa wayar." },
+          "creature": { "shape": "cloud", "color": "#22B5A5", "feature": "ears", "icon": "🪪" }
+        },
+        {
+          "id": "rogueap",
+          "term": "Rogue access point",
+          "def": { "en": "An unauthorized access point that often imitates a real one to steal data.", "ms": "Access point tanpa kebenaran yang sering meniru access point sebenar untuk mencuri data." },
+          "creature": { "shape": "drop", "color": "#3DBE8B", "feature": "fins", "icon": "👺" }
+        },
+        {
+          "id": "mutualauth",
+          "term": "Mutual authentication",
+          "def": { "en": "Two-way authentication. Both sides check each other before they connect.", "ms": "Authentication dua hala. Kedua-dua pihak saling mengesahkan sebelum bersambung." },
+          "creature": { "shape": "ghost", "color": "#F277B0", "feature": "antenna", "icon": "🫱" }
+        },
+        {
+          "id": "nfc",
+          "term": "NFC",
+          "def": { "en": "Contactless communication between devices, used for contactless payments.", "ms": "Komunikasi tanpa sentuhan antara peranti, digunakan untuk pembayaran tanpa sentuhan." },
+          "creature": { "shape": "bell", "color": "#4C7DF0", "feature": "ears", "icon": "💳" }
+        },
+        {
+          "id": "container",
+          "term": "Containerization",
+          "def": { "en": "Keeps work content separate from personal content in an encrypted area on a device.", "ms": "Mengasingkan kandungan kerja daripada kandungan peribadi dalam ruang encrypted pada peranti." },
+          "creature": { "shape": "cube", "color": "#FFB627", "feature": "fins", "icon": "🫙" }
+        },
+        {
+          "id": "jailbreaking",
+          "term": "Jailbreaking",
+          "def": { "en": "Removes the restriction that only Apple-authorized apps may run on the device.", "ms": "Membuang sekatan yang hanya membenarkan aplikasi sah Apple berjalan pada peranti." },
+          "creature": { "shape": "egg", "color": "#8E6BE8", "feature": "antenna", "icon": "⛓️" }
+        },
+        {
+          "id": "rooting",
+          "term": "Rooting",
+          "def": { "en": "Bypasses Android's security to get complete administrative access.", "ms": "Memintas keselamatan Android untuk mendapat administrative access sepenuhnya." },
+          "creature": { "shape": "blob", "color": "#F28C38", "feature": "spikes", "icon": "🌱" }
+        },
+        {
+          "id": "sideloading",
+          "term": "Sideloading",
+          "def": { "en": "Going around the approved app settings to install unapproved apps.", "ms": "Memintas tetapan aplikasi yang diluluskan untuk memasang aplikasi yang tidak diluluskan." },
+          "creature": { "shape": "star", "color": "#FF6B5E", "feature": "tuft", "icon": "🚲" }
+        },
+        {
+          "id": "contextaware",
+          "term": "Context-aware authentication",
+          "def": { "en": "Uses machine learning to decide access from the user's normal behavior.", "ms": "Menggunakan machine learning untuk menentukan akses berdasarkan tingkah laku biasa pengguna." },
+          "creature": { "shape": "cloud", "color": "#2FA8D8", "feature": "horns", "icon": "🧠" }
+        },
+        {
+          "id": "remotewipe",
+          "term": "Remote wiping",
+          "def": { "en": "Deletes the device's data if the device is stolen or lost.", "ms": "Memadam data peranti jika peranti dicuri atau hilang." },
+          "creature": { "shape": "drop", "color": "#9CCB3B", "feature": "bow", "icon": "🧽" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "wireless-01",
+          "type": "order",
+          "difficulty": "easy",
+          "term": "wep",
+          "question": "Put the Wi-Fi security standards in order, from oldest to newest.",
+          "steps": [
+            "WEP",
+            "WPA",
+            "WPA2",
+            "WPA3"
+          ],
+          "explain": { "en": "WEP was first. WPA fixed its weaknesses, then WPA2 came in 2006, and WPA3 added more.", "ms": "WEP yang pertama. WPA memperbaiki kelemahannya, kemudian WPA2 pada 2006, dan WPA3 menambah lagi ciri." }
+        },
+        {
+          "id": "wireless-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "nfc",
+          "question": "You hold your phone near a terminal to pay. Which technology is this?",
+          "options": [
+            { "text": "NFC", "correct": true },
+            { "text": "Infrared", "why": { "en": "Infrared is short-range, for example to control a TV.", "ms": "Infrared untuk jarak dekat, contohnya mengawal TV." } },
+            { "text": "USB", "why": { "en": "USB is wired communication.", "ms": "USB ialah komunikasi berwayar." } },
+            { "text": "GPS", "why": { "en": "GPS finds the location of a device.", "ms": "GPS mencari lokasi peranti." } }
+          ],
+          "explain": { "en": "NFC chips use electromagnetic fields for contactless payments.", "ms": "Cip NFC menggunakan medan elektromagnet untuk pembayaran tanpa sentuhan." }
+        },
+        {
+          "id": "wireless-03",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "rogueap",
+          "question": "A fake access point copies the name of your office Wi-Fi. What is it?",
+          "options": [
+            { "text": "Rogue access point", "correct": true },
+            { "text": "Mutual authentication", "term": "mutualauth" },
+            { "text": "WPS", "term": "wps" },
+            { "text": "Containerization", "term": "container" }
+          ],
+          "explain": { "en": "It imitates an authorized access point, so users connect and their data may be stolen.", "ms": "Ia meniru access point yang sah, jadi pengguna bersambung dan data mereka mungkin dicuri." }
+        },
+        {
+          "id": "wireless-04",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "wps",
+          "question": "Which one should be disabled because its PIN can be found by brute force?",
+          "options": [
+            { "text": "WPS", "correct": true },
+            { "text": "WPA2", "term": "wpa2" },
+            { "text": "WPA3", "term": "wpa3" },
+            { "text": "EAP", "term": "eap" }
+          ],
+          "explain": { "en": "WPS has a major vulnerability. It should not be used.", "ms": "WPS mempunyai vulnerability yang besar. Ia tidak patut digunakan." }
+        },
+        {
+          "id": "wireless-05",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "wpa2",
+          "question": "Which standard made AES mandatory and replaced TKIP with CCMP?",
+          "options": [
+            { "text": "WPA2", "correct": true },
+            { "text": "WEP", "term": "wep" },
+            { "text": "WPA", "term": "wpa" },
+            { "text": "WPS", "term": "wps" }
+          ],
+          "explain": { "en": "WPA2 was released in 2006 with mandatory AES and CCMP.", "ms": "WPA2 dikeluarkan pada 2006 dengan AES wajib dan CCMP." }
+        },
+        {
+          "id": "wireless-06",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "mutualauth",
+          "question": "What can prevent attacks from rogue access points?",
+          "options": [
+            { "text": "Mutual authentication", "correct": true },
+            { "text": "Open system authentication", "why": { "en": "This lets any wireless device connect. It gives no protection.", "ms": "Ini membenarkan mana-mana peranti bersambung. Ia tiada perlindungan." } },
+            { "text": "Sideloading", "term": "sideloading" },
+            { "text": "NFC", "term": "nfc" }
+          ],
+          "explain": { "en": "Both sides authenticate each other before they connect, so a fake access point fails.", "ms": "Kedua-dua pihak saling mengesahkan sebelum bersambung, jadi access point palsu akan gagal." }
+        },
+        {
+          "id": "wireless-07",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "sideloading",
+          "question": "Jailbreaking, rooting, or sideloading?",
+          "groups": [
+            {
+              "name": "Jailbreaking",
+              "items": [
+                "Removes the Apple-only app rule"
+              ]
+            },
+            {
+              "name": "Rooting",
+              "items": [
+                "Gives full admin access on Android",
+                "Bypasses Android's security"
+              ]
+            },
+            {
+              "name": "Sideloading",
+              "items": [
+                "Installs apps around approved settings",
+                "Less invasive than the other two"
+              ]
+            }
+          ],
+          "explain": { "en": "Jailbreak = Apple, root = Android, sideload = install unapproved apps. All three are risks.", "ms": "Jailbreak = Apple, root = Android, sideload = pasang aplikasi tidak diluluskan. Ketiga-tiganya berisiko." }
+        },
+        {
+          "id": "wireless-08",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "remotewipe",
+          "question": "A work phone is stolen. Which safeguard deletes its data?",
+          "options": [
+            { "text": "Remote wiping", "correct": true },
+            { "text": "Screen lock", "why": { "en": "A screen lock asks for a password, PIN, or pattern. It does not delete data.", "ms": "Screen lock meminta kata laluan, PIN atau corak. Ia tidak memadam data." } },
+            { "text": "Full device encryption", "why": { "en": "Encryption scrambles the data. It does not delete it.", "ms": "Encryption mengacak data. Ia tidak memadamnya." } },
+            { "text": "Context-aware authentication", "term": "contextaware" }
+          ],
+          "explain": { "en": "Remote wiping deletes the device's data if it is lost or stolen.", "ms": "Remote wiping memadam data peranti jika ia hilang atau dicuri." }
+        },
+        {
+          "id": "wireless-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "container",
+          "question": "A phone has family photos and company files. How can you keep them separate?",
+          "options": [
+            { "text": "Containerization", "correct": true },
+            { "text": "Jailbreaking", "term": "jailbreaking" },
+            { "text": "NFC", "term": "nfc" },
+            { "text": "Rooting", "term": "rooting" }
+          ],
+          "explain": { "en": "It makes an authenticated, encrypted area for company data. IT can delete only that container.", "ms": "Ia membina ruang encrypted untuk data syarikat. IT boleh memadam container itu sahaja." }
+        },
+        {
+          "id": "wireless-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "eap",
+          "question": "Which EAP protocol needs both a client certificate and a server certificate?",
+          "options": [
+            { "text": "EAP-TLS", "correct": true },
+            { "text": "EAP-TTLS", "why": { "en": "EAP-TTLS needs only a server certificate.", "ms": "EAP-TTLS hanya memerlukan server certificate." } },
+            { "text": "PEAP", "why": { "en": "PEAP needs only a server certificate.", "ms": "PEAP hanya memerlukan server certificate." } },
+            { "text": "EAP-FAST", "why": { "en": "EAP-FAST needs no certificates.", "ms": "EAP-FAST tidak memerlukan certificate." } }
+          ],
+          "explain": { "en": "EAP-TLS needs both. It is difficult to deploy, but its security is high.", "ms": "EAP-TLS memerlukan kedua-duanya. Ia sukar di-deploy, tetapi keselamatannya tinggi." }
+        },
+        {
+          "id": "wireless-11",
+          "type": "order",
+          "difficulty": "hard",
+          "term": "eap",
+          "question": "Put the EAP login steps in order.",
+          "steps": [
+            "User asks to connect",
+            "Access point asks for the username",
+            "Server asks for proof of ID",
+            "User gives the password",
+            "Server confirms, user connects"
+          ],
+          "explain": { "en": "First who you are, then the proof, and then the server confirms.", "ms": "Mula-mula identiti anda, kemudian bukti, dan akhirnya server mengesahkan." }
+        },
+        {
+          "id": "wireless-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "contextaware",
+          "question": "What does context-aware authentication use to decide access?",
+          "options": [
+            { "text": "Machine learning and normal behavior", "correct": true },
+            { "text": "Only a fingerprint", "why": { "en": "That is biometric authentication.", "ms": "Itu ialah biometric authentication." } },
+            { "text": "A PIN on the router", "why": { "en": "That is how WPS connects devices.", "ms": "Itu cara WPS menyambungkan peranti." } },
+            { "text": "Two certificates", "why": { "en": "EAP-TLS uses two certificates.", "ms": "EAP-TLS menggunakan dua certificate." } }
+          ],
+          "explain": { "en": "It learns the user's normal behavior and uses it to determine access.", "ms": "Ia mempelajari tingkah laku biasa pengguna dan menggunakannya untuk menentukan akses." }
+        }
+      ]
+    },
+    {
+      "id": "resilience",
+      "name": "Resilience",
+      "monster": {
+        "art": "hydra",
+        "name": "N+1 Hydra",
+        "taunts": [
+          { "en": "Cut one head and the spare takes over!", "ms": "Potong satu kepala, kepala ganti ambil alih!" },
+          { "en": "My downtime? Five minutes a year, darling.", "ms": "Downtime saya? Lima minit setahun, sayang." }
+        ]
+      },
+      "summary": { "en": "Plan for failure, so the service keeps running.", "ms": "Rancang untuk kegagalan supaya perkhidmatan terus berjalan." },
+      "lesson": [
+        { "en": "High availability has three principles: remove single points of failure, have reliable crossover, detect failures.", "ms": "High availability ada tiga prinsip: hapuskan single point of failure, sediakan crossover yang boleh dipercayai, kesan kegagalan." },
+        { "en": "Five nines means 99.999% availability.", "ms": "Five nines bermaksud availability 99.999%." },
+        { "en": "RAID uses mirroring, striping, and parity. RAID 0 cannot recover a lost disk.", "ms": "RAID menggunakan mirroring, striping dan parity. RAID 0 tidak boleh memulihkan disk yang hilang." },
+        { "en": "STP blocks extra paths to stop loops, and opens them when a link fails.", "ms": "STP menyekat laluan tambahan untuk mengelakkan loop, dan membukanya apabila link gagal." },
+        { "en": "Power: a spike is short and high, a brownout is long and low, a blackout is a complete loss.", "ms": "Kuasa: spike sekejap dan tinggi, brownout lama dan rendah, blackout ialah kehilangan sepenuhnya." }
+      ],
+      "terms": [
+        {
+          "id": "highavail",
+          "term": "High availability",
+          "def": { "en": "Systems designed to avoid downtime as much as possible.", "ms": "Sistem yang direka untuk mengelakkan downtime sebanyak mungkin." },
+          "creature": { "shape": "blob", "color": "#9CCB3B", "feature": "ears", "icon": "🟢" }
+        },
+        {
+          "id": "fivenines",
+          "term": "Five nines",
+          "def": { "en": "An availability goal of 99.999%. Downtime is less than 5.26 minutes per year.", "ms": "Sasaran availability 99.999%. Downtime kurang daripada 5.26 minit setahun." },
+          "creature": { "shape": "star", "color": "#22B5A5", "feature": "fins", "icon": "9️⃣" }
+        },
+        {
+          "id": "spof",
+          "term": "Single point of failure",
+          "def": { "en": "Any part whose failure makes the entire system fail.", "ms": "Mana-mana bahagian yang jika gagal, seluruh sistem turut gagal." },
+          "creature": { "shape": "cloud", "color": "#3DBE8B", "feature": "antenna", "icon": "💔" }
+        },
+        {
+          "id": "nplus1",
+          "term": "N+1 redundancy",
+          "def": { "en": "Components (N) have at least one backup component (+1), like a spare tire.", "ms": "Komponen (N) mempunyai sekurang-kurangnya satu komponen backup (+1), seperti tayar ganti." },
+          "creature": { "shape": "drop", "color": "#F277B0", "feature": "spikes", "icon": "🛞" }
+        },
+        {
+          "id": "clustering",
+          "term": "Clustering",
+          "def": { "en": "Multiple devices grouped together that appear to users as a single entity.", "ms": "Beberapa peranti yang dikumpulkan dan kelihatan sebagai satu entiti kepada pengguna." },
+          "creature": { "shape": "ghost", "color": "#4C7DF0", "feature": "tuft", "icon": "👯" }
+        },
+        {
+          "id": "mirroring",
+          "term": "Mirroring (RAID)",
+          "def": { "en": "Stores data, then stores the same data on a second drive.", "ms": "Menyimpan data, kemudian menyimpan data yang sama pada drive kedua." },
+          "creature": { "shape": "bell", "color": "#FFB627", "feature": "horns", "icon": "🪞" }
+        },
+        {
+          "id": "striping",
+          "term": "Striping (RAID)",
+          "def": { "en": "Writes data across multiple drives, with consecutive segments on different drives.", "ms": "Menulis data merentas beberapa drive, dengan segmen berturutan pada drive yang berbeza." },
+          "creature": { "shape": "cube", "color": "#8E6BE8", "feature": "bow", "icon": "🦓" }
+        },
+        {
+          "id": "parity",
+          "term": "Parity (RAID)",
+          "def": { "en": "Striping plus checksums that check for errors. The checksums are on a third drive.", "ms": "Striping dengan checksum untuk menyemak ralat. Checksum disimpan pada drive ketiga." },
+          "creature": { "shape": "egg", "color": "#F28C38", "feature": "leaf", "icon": "⚖️" }
+        },
+        {
+          "id": "stp",
+          "term": "Spanning Tree Protocol (STP)",
+          "def": { "en": "Keeps redundant physical links loop-free, with only one logical path between destinations.", "ms": "Memastikan link fizikal tambahan bebas loop, dengan hanya satu laluan logical antara destinasi." },
+          "creature": { "shape": "blob", "color": "#FF6B5E", "feature": "horns", "icon": "🌳" }
+        },
+        {
+          "id": "firsthop",
+          "term": "First-hop redundancy",
+          "def": { "en": "The network recovers dynamically when the default gateway device fails.", "ms": "Rangkaian pulih secara dinamik apabila peranti default gateway gagal." },
+          "creature": { "shape": "star", "color": "#2FA8D8", "feature": "bow", "icon": "🦘" }
+        },
+        {
+          "id": "syncrep",
+          "term": "Synchronous replication",
+          "def": { "en": "Updates both locations in real time. It needs high bandwidth and close locations.", "ms": "Mengemas kini kedua-dua lokasi dalam masa nyata. Memerlukan bandwidth tinggi dan lokasi berdekatan." },
+          "creature": { "shape": "cloud", "color": "#9CCB3B", "feature": "leaf", "icon": "👬" }
+        },
+        {
+          "id": "asyncrep",
+          "term": "Asynchronous replication",
+          "def": { "en": "Close to real time, but not fully. It needs less bandwidth, and sites can be further apart.", "ms": "Hampir masa nyata, tetapi tidak sepenuhnya. Kurang bandwidth, dan lokasi boleh lebih jauh." },
+          "creature": { "shape": "drop", "color": "#22B5A5", "feature": "ears", "icon": "🐢" }
+        },
+        {
+          "id": "pitrep",
+          "term": "Point-in-time replication",
+          "def": { "en": "Updates the backup location periodically, at certain points in time.", "ms": "Mengemas kini lokasi backup secara berkala, pada masa tertentu." },
+          "creature": { "shape": "ghost", "color": "#3DBE8B", "feature": "fins", "icon": "📸" }
+        },
+        {
+          "id": "faulttol",
+          "term": "Fault tolerance",
+          "def": { "en": "The system continues to operate if one or more components fail.", "ms": "Sistem terus beroperasi walaupun satu atau lebih komponen gagal." },
+          "creature": { "shape": "bell", "color": "#F277B0", "feature": "antenna", "icon": "🩹" }
+        },
+        {
+          "id": "ups",
+          "term": "UPS",
+          "def": { "en": "An uninterruptible power supply that helps to shut systems down gracefully.", "ms": "Uninterruptible power supply yang membantu menutup sistem dengan teratur." },
+          "creature": { "shape": "cube", "color": "#4C7DF0", "feature": "spikes", "icon": "🔋" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "resilience-01",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "fivenines",
+          "question": "With \"five nines\", how much downtime is allowed per year?",
+          "options": [
+            { "text": "Less than 5.26 minutes", "correct": true },
+            { "text": "Less than 5.26 hours", "why": { "en": "That is too much. 99.999% leaves only minutes.", "ms": "Itu terlalu banyak. 99.999% hanya meninggalkan beberapa minit." } },
+            { "text": "Less than 99 minutes", "why": { "en": "The 99 comes from the percentage, not from minutes.", "ms": "99 itu daripada peratusan, bukan minit." } },
+            { "text": "Less than 9 days", "why": { "en": "That is far too much downtime for 99.999%.", "ms": "Itu terlalu lama untuk 99.999%." } }
+          ],
+          "explain": { "en": "99.999% availability means less than 5.26 minutes of downtime per year.", "ms": "Availability 99.999% bermaksud downtime kurang daripada 5.26 minit setahun." }
+        },
+        {
+          "id": "resilience-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "spof",
+          "question": "If this one part fails, the entire system fails. What is it?",
+          "options": [
+            { "text": "Single point of failure", "correct": true },
+            { "text": "N+1 redundancy", "term": "nplus1" },
+            { "text": "Clustering", "term": "clustering" },
+            { "text": "Mirroring (RAID)", "term": "mirroring" }
+          ],
+          "explain": { "en": "It is a weak link in the chain. Redundant components can fix it.", "ms": "Ia mata rantai yang lemah. Komponen redundant boleh menyelesaikannya." }
+        },
+        {
+          "id": "resilience-03",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "nplus1",
+          "question": "A car has four tires and one spare tire. Which idea does this show?",
+          "options": [
+            { "text": "N+1 redundancy", "correct": true },
+            { "text": "Five nines", "term": "fivenines" },
+            { "text": "Parity (RAID)", "term": "parity" },
+            { "text": "Spanning Tree Protocol (STP)", "term": "stp" }
+          ],
+          "explain": { "en": "The four tires are N and the spare tire is +1.", "ms": "Empat tayar ialah N dan tayar ganti ialah +1." }
+        },
+        {
+          "id": "resilience-04",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "mirroring",
+          "question": "Match each action with its RAID method.",
+          "groups": [
+            {
+              "name": "Mirroring",
+              "items": [
+                "Saves the same data on a second drive"
+              ]
+            },
+            {
+              "name": "Striping",
+              "items": [
+                "Writes segments across drives"
+              ]
+            },
+            {
+              "name": "Parity",
+              "items": [
+                "Adds checksums to find errors",
+                "Keeps checksums on a third drive"
+              ]
+            }
+          ],
+          "explain": { "en": "Mirror = copy, stripe = spread, parity = spread and check.", "ms": "Mirror = salin, stripe = sebar, parity = sebar dan semak." }
+        },
+        {
+          "id": "resilience-05",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "striping",
+          "question": "Which RAID choice cannot recover your data if one disk is lost?",
+          "options": [
+            { "text": "RAID 0", "correct": true },
+            { "text": "Mirroring", "why": { "en": "The same data is on a second drive, so you can recover it.", "ms": "Data yang sama ada pada drive kedua, jadi ia boleh dipulihkan." } },
+            { "text": "All RAID types", "why": { "en": "Only RAID 0 is named as the exception.", "ms": "Hanya RAID 0 dinyatakan sebagai pengecualian." } },
+            { "text": "No RAID type", "why": { "en": "There is one exception: RAID 0.", "ms": "Ada satu pengecualian: RAID 0." } }
+          ],
+          "explain": { "en": "Except for RAID 0, data can be recovered from the other disks.", "ms": "Kecuali RAID 0, data boleh dipulihkan daripada disk yang lain." }
+        },
+        {
+          "id": "resilience-06",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "stp",
+          "question": "What does STP do with redundant paths?",
+          "options": [
+            { "text": "It blocks them until they are needed", "correct": true },
+            { "text": "It uses all paths at once", "why": { "en": "That would create loops on the network.", "ms": "Itu akan menyebabkan loop dalam rangkaian." } },
+            { "text": "It encrypts them", "why": { "en": "STP prevents loops. It does not encrypt data.", "ms": "STP mengelakkan loop. Ia tidak meng-encrypt data." } },
+            { "text": "It deletes them", "why": { "en": "The paths stay ready. STP unblocks them when a link fails.", "ms": "Laluan itu kekal bersedia. STP membukanya apabila link gagal." } }
+          ],
+          "explain": { "en": "STP keeps one logical path. If a cable or switch fails, it unblocks the redundant path.", "ms": "STP mengekalkan satu laluan logical. Jika kabel atau switch gagal, ia membuka laluan redundant." }
+        },
+        {
+          "id": "resilience-07",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "firsthop",
+          "question": "The standby router stops receiving messages from the forwarding router. What does it do?",
+          "options": [
+            { "text": "It takes the forwarding role", "correct": true },
+            { "text": "It shuts down too", "why": { "en": "Then nobody would forward traffic. Its job is to take over.", "ms": "Jika begitu, tiada siapa akan menghantar trafik. Tugasnya ialah mengambil alih." } },
+            { "text": "It removes the virtual IP", "why": { "en": "End devices still need the virtual IP as their default gateway.", "ms": "End device masih memerlukan virtual IP sebagai default gateway." } },
+            { "text": "It waits for an administrator", "why": { "en": "The recovery is dynamic. It does not wait for a person.", "ms": "Pemulihan berlaku secara dinamik. Ia tidak menunggu orang." } }
+          ],
+          "explain": { "en": "It sees that it is the only router available, so it becomes the forwarding router.", "ms": "Ia sedar bahawa hanya ia yang tinggal, jadi ia menjadi forwarding router." }
+        },
+        {
+          "id": "resilience-08",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "ups",
+          "question": "Send each power event to the right group.",
+          "groups": [
+            {
+              "name": "Power excess",
+              "items": [
+                "Spike",
+                "Surge"
+              ]
+            },
+            {
+              "name": "Power loss",
+              "items": [
+                "Fault",
+                "Blackout"
+              ]
+            },
+            {
+              "name": "Power degradation",
+              "items": [
+                "Sag",
+                "Brownout"
+              ]
+            }
+          ],
+          "explain": { "en": "Excess is too much voltage, loss is no power, and degradation is low voltage.", "ms": "Excess ialah voltan terlalu tinggi, loss ialah tiada kuasa, dan degradation ialah voltan rendah." }
+        },
+        {
+          "id": "resilience-09",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "ups",
+          "question": "What is the job of a UPS?",
+          "options": [
+            { "text": "To shut down systems gracefully", "correct": true },
+            { "text": "To control humidity", "why": { "en": "HVAC systems control temperature, humidity, and airflow.", "ms": "Sistem HVAC mengawal suhu, kelembapan dan aliran udara." } },
+            { "text": "To stop network loops", "why": { "en": "STP stops network loops.", "ms": "STP menghalang network loop." } },
+            { "text": "To store backups off-site", "why": { "en": "Off-site storage is part of a backup plan.", "ms": "Storan off-site ialah sebahagian daripada pelan backup." } }
+          ],
+          "explain": { "en": "A UPS gives power for long enough to shut systems down in a safe way.", "ms": "UPS memberi kuasa yang cukup untuk menutup sistem dengan selamat." }
+        },
+        {
+          "id": "resilience-10",
+          "type": "sort",
+          "difficulty": "hard",
+          "term": "syncrep",
+          "question": "Which type of replication is it?",
+          "groups": [
+            {
+              "name": "Synchronous",
+              "items": [
+                "Both sites update in real time",
+                "Needs high bandwidth"
+              ]
+            },
+            {
+              "name": "Asynchronous",
+              "items": [
+                "Close to real time, less bandwidth"
+              ]
+            },
+            {
+              "name": "Point-in-time",
+              "items": [
+                "Updates at certain times",
+                "No constant connection needed"
+              ]
+            }
+          ],
+          "explain": { "en": "Synchronous is live, asynchronous has a small delay, and point-in-time is periodic.", "ms": "Synchronous berlaku secara langsung, asynchronous ada sedikit kelewatan, dan point-in-time secara berkala." }
+        },
+        {
+          "id": "resilience-11",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "hard",
+          "term": "ups",
+          "question": "The voltage stays low for a long time. What is this called?",
+          "options": [
+            { "text": "Brownout", "correct": true },
+            { "text": "Spike", "why": { "en": "A spike is momentary high voltage.", "ms": "Spike ialah voltan tinggi seketika." } },
+            { "text": "Surge", "why": { "en": "A surge is prolonged high voltage.", "ms": "Surge ialah voltan tinggi yang berpanjangan." } },
+            { "text": "Sag", "why": { "en": "A sag is low voltage for only a moment.", "ms": "Sag ialah voltan rendah untuk seketika sahaja." } }
+          ],
+          "explain": { "en": "A brownout is prolonged low voltage. A sag is the short version.", "ms": "Brownout ialah voltan rendah yang berpanjangan. Sag ialah versi yang singkat." }
+        },
+        {
+          "id": "resilience-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "faulttol",
+          "question": "What is the downside of many partial backups?",
+          "options": [
+            { "text": "Restoring the data takes longer", "correct": true },
+            { "text": "Each backup takes longer", "why": { "en": "Partial backups are quicker to make than full backups.", "ms": "Partial backup lebih cepat dibuat berbanding full backup." } },
+            { "text": "Passwords stop working", "why": { "en": "Backups can still be protected with passwords.", "ms": "Backup masih boleh dilindungi dengan kata laluan." } },
+            { "text": "The data cannot be checked", "why": { "en": "You should always validate backups, and you can.", "ms": "Backup sentiasa perlu disahkan, dan ia boleh dilakukan." } }
+          ],
+          "explain": { "en": "You must restore the full backup and then many partial ones, so it takes more time.", "ms": "Anda perlu memulihkan full backup dan kemudian banyak partial backup, jadi ia lebih lama." }
+        }
+      ]
+    },
+    {
+      "id": "iot",
+      "name": "Embedded & IoT",
+      "monster": {
+        "art": "toaster",
+        "name": "Botnet Toaster",
+        "taunts": [
+          { "en": "Ding! Your data is toast.", "ms": "Ding! Data awak dah hangus." },
+          { "en": "I joined a DDoS. I thought it was a party!", "ms": "Saya join DDoS. Ingatkan itu parti!" }
+        ]
+      },
+      "summary": { "en": "Small smart devices make the attack surface bigger. Protect them, and trick the attackers.", "ms": "Peranti pintar yang kecil membesarkan attack surface. Lindungi peranti itu, dan perdaya penyerang." },
+      "lesson": [
+        { "en": "Stuxnet attacked SCADA systems, which control industrial processes.", "ms": "Stuxnet menyerang sistem SCADA yang mengawal proses industri." },
+        { "en": "Keep the SCADA network separate from the LAN.", "ms": "Asingkan rangkaian SCADA daripada LAN." },
+        { "en": "IoT apps use an RTOS, which focuses on timing.", "ms": "Aplikasi IoT menggunakan RTOS yang menumpukan pada masa (timing)." },
+        { "en": "VoIP is only as secure as the network under it.", "ms": "VoIP hanya selamat jika rangkaian di bawahnya selamat." },
+        { "en": "Honeypots, honeynets, and honeyfiles are fake targets that distract attackers.", "ms": "Honeypot, honeynet dan honeyfile ialah sasaran palsu yang mengalihkan perhatian penyerang." }
+      ],
+      "terms": [
+        {
+          "id": "scada",
+          "term": "SCADA",
+          "def": { "en": "Systems used to control and monitor industrial processes.", "ms": "Sistem yang digunakan untuk mengawal dan memantau proses industri." },
+          "creature": { "shape": "drop", "color": "#4C7DF0", "feature": "horns", "icon": "🏭" }
+        },
+        {
+          "id": "stuxnet",
+          "term": "Stuxnet",
+          "def": { "en": "A worm that targeted SCADA systems and proved malware can damage critical infrastructure.", "ms": "Worm yang menyasarkan sistem SCADA dan membuktikan malware boleh merosakkan critical infrastructure." },
+          "creature": { "shape": "ghost", "color": "#FFB627", "feature": "bow", "icon": "🪱" }
+        },
+        {
+          "id": "iot",
+          "term": "Internet of Things (IoT)",
+          "def": { "en": "Technologies that let various devices connect to the Internet.", "ms": "Teknologi yang membolehkan pelbagai peranti bersambung ke Internet." },
+          "creature": { "shape": "bell", "color": "#8E6BE8", "feature": "leaf", "icon": "💡" }
+        },
+        {
+          "id": "timing",
+          "term": "Timing attack",
+          "def": { "en": "Attackers study how long a system takes to respond to different inputs.", "ms": "Penyerang mengkaji tempoh sistem bertindak balas terhadap input yang berbeza." },
+          "creature": { "shape": "cube", "color": "#F28C38", "feature": "ears", "icon": "⏱️" }
+        },
+        {
+          "id": "soc",
+          "term": "System on Chip (SoC)",
+          "def": { "en": "A small module with a processor and peripherals, such as a GPU or Wi-Fi module.", "ms": "Modul kecil yang mengandungi processor dan peripheral, seperti GPU atau modul Wi-Fi." },
+          "creature": { "shape": "egg", "color": "#FF6B5E", "feature": "fins", "icon": "🧩" }
+        },
+        {
+          "id": "rtos",
+          "term": "RTOS",
+          "def": { "en": "A small operating system that switches tasks rapidly and focuses on timing.", "ms": "Sistem operasi kecil yang bertukar tugas dengan pantas dan menumpukan pada masa." },
+          "creature": { "shape": "blob", "color": "#2FA8D8", "feature": "antenna", "icon": "🎼" }
+        },
+        {
+          "id": "zigbee",
+          "term": "Zigbee",
+          "def": { "en": "A set of wireless protocols for Wireless Personal Area Networks (WPANs).", "ms": "Satu set protokol tanpa wayar untuk Wireless Personal Area Network (WPAN)." },
+          "creature": { "shape": "star", "color": "#9CCB3B", "feature": "spikes", "icon": "🐝" }
+        },
+        {
+          "id": "shodan",
+          "term": "Shodan",
+          "def": { "en": "An IoT scanner that shows if a home automation device is vulnerable.", "ms": "IoT scanner yang menunjukkan sama ada peranti automasi rumah mudah diserang." },
+          "creature": { "shape": "cloud", "color": "#22B5A5", "feature": "tuft", "icon": "🛰️" }
+        },
+        {
+          "id": "voip",
+          "term": "VoIP",
+          "def": { "en": "Uses the Internet to make and receive phone calls.", "ms": "Menggunakan Internet untuk membuat dan menerima panggilan telefon." },
+          "creature": { "shape": "drop", "color": "#3DBE8B", "feature": "antenna", "icon": "☎️" }
+        },
+        {
+          "id": "honeypot",
+          "term": "Honeypot",
+          "def": { "en": "A decoy system that mimics a server and is left exposed to lure attackers.", "ms": "Sistem umpan yang meniru server dan sengaja didedahkan untuk menarik penyerang." },
+          "creature": { "shape": "ghost", "color": "#F277B0", "feature": "spikes", "icon": "🍯" }
+        },
+        {
+          "id": "honeynet",
+          "term": "Honeynet",
+          "def": { "en": "A collection of honeypots that mimics the organization's network.", "ms": "Sekumpulan honeypot yang meniru rangkaian organisasi." },
+          "creature": { "shape": "bell", "color": "#4C7DF0", "feature": "tuft", "icon": "🕸️" }
+        },
+        {
+          "id": "honeyfile",
+          "term": "Honeyfiles",
+          "def": { "en": "Dummy files that attract an attacker but have no real information.", "ms": "Fail palsu yang menarik penyerang tetapi tiada maklumat sebenar." },
+          "creature": { "shape": "cube", "color": "#FFB627", "feature": "horns", "icon": "🗃️" }
+        },
+        {
+          "id": "sinkhole",
+          "term": "DNS sinkhole",
+          "def": { "en": "Stops the resolution of hostnames for specified URLs, to keep users from malicious resources.", "ms": "Menghalang resolution hostname bagi URL tertentu supaya pengguna jauh daripada sumber berbahaya." },
+          "creature": { "shape": "egg", "color": "#8E6BE8", "feature": "bow", "icon": "🚰" }
+        }
+      ],
+      "questions": [
+        {
+          "id": "iot-01",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "stuxnet",
+          "question": "Which systems did the Stuxnet worm target?",
+          "options": [
+            { "text": "SCADA systems", "correct": true },
+            { "text": "Smart TVs", "why": { "en": "Smart TVs use embedded systems, but Stuxnet targeted industrial control.", "ms": "Smart TV menggunakan embedded system, tetapi Stuxnet menyasarkan kawalan industri." } },
+            { "text": "Drones", "why": { "en": "Drones face hijacking and GPS spoofing. They were not the target of Stuxnet.", "ms": "Drone berdepan hijacking dan GPS spoofing. Ia bukan sasaran Stuxnet." } },
+            { "text": "VoIP phones", "why": { "en": "VoIP faces eavesdropping and call hijacking, not Stuxnet.", "ms": "VoIP berdepan eavesdropping dan call hijacking, bukan Stuxnet." } }
+          ],
+          "explain": { "en": "Stuxnet targeted SCADA, which controls and monitors industrial processes.", "ms": "Stuxnet menyasarkan SCADA yang mengawal dan memantau proses industri." }
+        },
+        {
+          "id": "iot-02",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "honeypot",
+          "question": "What is a decoy system that mimics a server to lure attackers?",
+          "options": [
+            { "text": "Honeypot", "correct": true },
+            { "text": "SCADA", "term": "scada" },
+            { "text": "VoIP", "term": "voip" },
+            { "text": "RTOS", "term": "rtos" }
+          ],
+          "explain": { "en": "The attacker wastes time there, and all their activities are logged.", "ms": "Penyerang membuang masa di situ, dan semua aktivitinya direkodkan." }
+        },
+        {
+          "id": "iot-03",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "easy",
+          "term": "iot",
+          "question": "How do IoT devices change the attack surface?",
+          "options": [
+            { "text": "They make it much bigger", "correct": true },
+            { "text": "They make it smaller", "why": { "en": "More devices mean more targets, not fewer.", "ms": "Lebih banyak peranti bermaksud lebih banyak sasaran." } },
+            { "text": "They do not change it", "why": { "en": "Thousands of new devices need network access, so it changes a lot.", "ms": "Beribu-ribu peranti baharu memerlukan akses rangkaian, jadi perubahannya besar." } },
+            { "text": "They remove it completely", "why": { "en": "Every connected device is a possible target.", "ms": "Setiap peranti yang bersambung ialah sasaran yang mungkin." } }
+          ],
+          "explain": { "en": "IoT devices greatly expand the attack surface. Some were used in very large DDoS attacks.", "ms": "Peranti IoT sangat membesarkan attack surface. Ada yang digunakan dalam serangan DDoS yang sangat besar." }
+        },
+        {
+          "id": "iot-04",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "easy",
+          "term": "zigbee",
+          "question": "Which set of wireless protocols is made for WPANs?",
+          "options": [
+            { "text": "Zigbee", "correct": true },
+            { "text": "VoIP", "term": "voip" },
+            { "text": "RTOS", "term": "rtos" },
+            { "text": "Shodan", "term": "shodan" }
+          ],
+          "explain": { "en": "Zigbee is for Wireless Personal Area Networks.", "ms": "Zigbee digunakan untuk Wireless Personal Area Network." }
+        },
+        {
+          "id": "iot-05",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "honeynet",
+          "question": "Match each trick with the right deception technology.",
+          "groups": [
+            {
+              "name": "Honeypot",
+              "items": [
+                "One fake server"
+              ]
+            },
+            {
+              "name": "Honeynet",
+              "items": [
+                "A group of decoys like a full network"
+              ]
+            },
+            {
+              "name": "Honeyfile",
+              "items": [
+                "A dummy file with no real data"
+              ]
+            },
+            {
+              "name": "DNS sinkhole",
+              "items": [
+                "Stops a bad hostname from resolving"
+              ]
+            }
+          ],
+          "explain": { "en": "Pot = one system, net = many pots, file = fake file, sinkhole = blocks bad names.", "ms": "Pot = satu sistem, net = banyak pot, file = fail palsu, sinkhole = menyekat nama berbahaya." }
+        },
+        {
+          "id": "iot-06",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "scada",
+          "question": "How can you prevent attacks on SCADA systems?",
+          "options": [
+            { "text": "Separate the SCADA network from the LAN", "correct": true },
+            { "text": "Connect SCADA directly to the Internet", "why": { "en": "SCADA was not designed with Internet security in mind.", "ms": "SCADA tidak direka dengan mengambil kira keselamatan Internet." } },
+            { "text": "Put all devices on one network", "why": { "en": "Then an attacker on the LAN could reach SCADA.", "ms": "Jika begitu, penyerang dalam LAN boleh mencapai SCADA." } },
+            { "text": "Replace SCADA with VoIP", "why": { "en": "VoIP is for phone calls, not industrial control.", "ms": "VoIP untuk panggilan telefon, bukan kawalan industri." } }
+          ],
+          "explain": { "en": "Segregate internal and external networks, so SCADA stays away from the LAN.", "ms": "Asingkan rangkaian dalaman dan luaran supaya SCADA terpisah daripada LAN." }
+        },
+        {
+          "id": "iot-07",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "timing",
+          "question": "An attacker measures how long a device takes to answer. Which attack is this?",
+          "options": [
+            { "text": "Timing attack", "correct": true },
+            { "text": "Call hijacking", "why": { "en": "Call hijacking reroutes phone calls.", "ms": "Call hijacking melencongkan panggilan telefon." } },
+            { "text": "GPS spoofing", "why": { "en": "GPS spoofing is an attack on drones.", "ms": "GPS spoofing ialah serangan terhadap drone." } },
+            { "text": "Registration spoofing", "why": { "en": "This routes a victim's incoming calls to the attacker.", "ms": "Ini menghalakan panggilan masuk mangsa kepada penyerang." } }
+          ],
+          "explain": { "en": "The response time can reveal vulnerabilities. It is a side-channel attack.", "ms": "Masa tindak balas boleh mendedahkan vulnerability. Ia ialah side-channel attack." }
+        },
+        {
+          "id": "iot-08",
+          "type": "choice",
+          "show": "creatures",
+          "difficulty": "medium",
+          "term": "rtos",
+          "question": "What does a Real-Time Operating System (RTOS) focus on?",
+          "options": [
+            { "text": "Timing", "correct": true },
+            { "text": "Throughput", "why": { "en": "It is the opposite. An RTOS focuses on timing rather than throughput.", "ms": "Sebaliknya. RTOS mementingkan timing berbanding throughput." } },
+            { "text": "Storage space", "why": { "en": "Storage is not its focus. It is a small operating system.", "ms": "Storan bukan tumpuannya. Ia sistem operasi yang kecil." } },
+            { "text": "Voice quality", "why": { "en": "Voice calls are about VoIP.", "ms": "Panggilan suara berkaitan VoIP." } }
+          ],
+          "explain": { "en": "An RTOS switches tasks rapidly, with a focus on timing.", "ms": "RTOS bertukar tugas dengan pantas, dengan tumpuan pada timing." }
+        },
+        {
+          "id": "iot-09",
+          "type": "sort",
+          "difficulty": "medium",
+          "term": "iot",
+          "question": "Which sector has this risk?",
+          "groups": [
+            {
+              "name": "Medical",
+              "items": [
+                "Medical record leaks",
+                "Patient safety issues"
+              ]
+            },
+            {
+              "name": "Automotive",
+              "items": [
+                "Car speed and location are tracked"
+              ]
+            },
+            {
+              "name": "Aviation",
+              "items": [
+                "Hard-coded logon credentials",
+                "Drone hijacking"
+              ]
+            }
+          ],
+          "explain": { "en": "Medical devices affect patients, cars can be tracked, and aircraft and drones can be attacked.", "ms": "Peranti perubatan menjejaskan pesakit, kereta boleh dijejak, dan pesawat serta drone boleh diserang." }
+        },
+        {
+          "id": "iot-10",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "medium",
+          "term": "voip",
+          "question": "How can you protect VoIP calls from eavesdropping?",
+          "options": [
+            { "text": "Encrypt the voice message packets", "correct": true },
+            { "text": "Keep the default passwords", "why": { "en": "All default passwords should be changed.", "ms": "Semua kata laluan default perlu ditukar." } },
+            { "text": "Use Telnet for the gateways", "why": { "en": "You should use SSH to protect gateways and switches.", "ms": "Anda perlu menggunakan SSH untuk melindungi gateway dan switch." } },
+            { "text": "Turn off the firewall", "why": { "en": "You should use firewalls that recognize VoIP.", "ms": "Anda perlu menggunakan firewall yang mengenali VoIP." } }
+          ],
+          "explain": { "en": "If packets are encrypted, an attacker cannot listen to the call.", "ms": "Jika packet encrypted, penyerang tidak boleh mendengar panggilan itu." }
+        },
+        {
+          "id": "iot-11",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "timing",
+          "question": "What is a side-channel attack based on?",
+          "options": [
+            { "text": "Information from how the system is implemented", "correct": true },
+            { "text": "Weaknesses in the software", "why": { "en": "It does not use software weaknesses. It uses leaks like time, power, or sound.", "ms": "Ia tidak menggunakan kelemahan perisian. Ia menggunakan kebocoran seperti masa, kuasa atau bunyi." } },
+            { "text": "A stolen smart card", "why": { "en": "That is a threat to e-banking customers.", "ms": "Itu ancaman kepada pelanggan e-banking." } },
+            { "text": "A fake access point", "why": { "en": "That is a rogue access point attack.", "ms": "Itu serangan rogue access point." } }
+          ],
+          "explain": { "en": "Timing, power use, electromagnetic leaks, or even sound can give information.", "ms": "Masa, penggunaan kuasa, kebocoran elektromagnet atau bunyi boleh memberi maklumat." }
+        },
+        {
+          "id": "iot-12",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "rtos",
+          "question": "What is \"priority inversion\" in an RTOS?",
+          "options": [
+            { "text": "A low-priority task pushes out a high-priority task", "correct": true },
+            { "text": "A high-priority task runs first", "why": { "en": "That is the normal order, not an inversion.", "ms": "Itu urutan biasa, bukan inversion." } },
+            { "text": "An attacker floods the device", "why": { "en": "That is a DoS attack.", "ms": "Itu ialah serangan DoS." } },
+            { "text": "An attacker adds bad code", "why": { "en": "That is code injection.", "ms": "Itu ialah code injection." } }
+          ],
+          "explain": { "en": "A higher priority task is pre-empted by a lower priority task. It is an RTOS vulnerability.", "ms": "Tugas keutamaan tinggi digantikan oleh tugas keutamaan rendah. Ia ialah vulnerability RTOS." }
+        },
+        {
+          "id": "iot-13",
+          "type": "choice",
+          "show": "buttons",
+          "difficulty": "hard",
+          "term": "soc",
+          "question": "Why do many SoC devices need \"implied trust\"?",
+          "options": [
+            { "text": "No formal program verifies their security controls", "correct": true },
+            { "text": "They always get automatic patches", "why": { "en": "Many of them cannot be upgraded or patched.", "ms": "Banyak daripadanya tidak boleh di-upgrade atau di-patch." } },
+            { "text": "They have very strong authentication", "why": { "en": "Many of them have poor authentication.", "ms": "Banyak daripadanya mempunyai authentication yang lemah." } },
+            { "text": "They never connect to a network", "why": { "en": "They can include a Wi-Fi module.", "ms": "Ia boleh mengandungi modul Wi-Fi." } }
+          ],
+          "explain": { "en": "There is no formal check, so you must trust them to some degree. That is a risk.", "ms": "Tiada pemeriksaan formal, jadi anda terpaksa mempercayainya pada tahap tertentu. Itu satu risiko." }
+        }
+      ]
+    }
+  ]
+}
